@@ -92,3 +92,16 @@ summary:focus-visible, .subject-card:focus-visible, .crumbs a:focus-visible { ou
   .subject-stats dd { font-size: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .subject-card { transition: none; } }
+
+/* new password page */
+.reset { padding-top: 30px; padding-bottom: 90px; }
+.reset > div { max-width: 440px; }
+.reset h1 { margin: 0 0 14px; font-size: clamp(30px, 4vw, 42px); line-height: 1.15; letter-spacing: -1px; }
+.reset p { font-size: 17px; line-height: 1.6; }
+.reset-form { display: grid; gap: 16px; }
+.reset-form label { display: grid; gap: 6px; font-weight: 700; }
+.reset-form input { min-height: 52px; padding: 0 14px; border: 2px solid var(--line); border-radius: 13px; background: var(--card); color: var(--ink); }
+.reset-form input:focus-visible { outline: none; border-color: var(--red); }
+.reset-form .reset-error { margin: 0; color: var(--red); font-weight: 700; font-size: 15px; }
+.reset-form .reset-error:empty { display: none; }
+.reset-form button:disabled { opacity: .6; cursor: default; }

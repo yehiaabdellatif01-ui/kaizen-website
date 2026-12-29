@@ -16,7 +16,7 @@ const badges = (cls = '') => `<div class="store-row ${cls}">
             <a class="app-store-badge-link play-badge-link" href="${PLAY}" target="_blank" rel="noopener noreferrer" aria-label="Get Kaizen on Google Play"><img class="play-badge play-badge-hero" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="196" height="76" /></a>
           </div>`;
 
-function shell({ url, title, desc, crumbs, body, ld = [] }) {
+function shell({ url, title, desc, crumbs, body, ld = [], noindex, script }) {
   const trail = [['Home', '/'], ...crumbs];
   const graph = [{ '@type': 'BreadcrumbList', itemListElement: trail.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })) }, ...ld];
   return `<!doctype html>
@@ -27,7 +27,7 @@ function shell({ url, title, desc, crumbs, body, ld = [] }) {
     <meta name="theme-color" content="#F6F1E6" />
     <title>${e(title)}</title>
     <meta name="description" content="${e(desc)}" />
-    <link rel="canonical" href="${SITE}${url}" />
+    ${noindex ? '<meta name="robots" content="noindex" />\n    <meta name="referrer" content="no-referrer" />' : `<link rel="canonical" href="${SITE}${url}" />`}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kaizen" />
     <meta property="og:title" content="${e(title)}" />
@@ -45,7 +45,7 @@ function shell({ url, title, desc, crumbs, body, ld = [] }) {
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/styles.css" />
     <link rel="stylesheet" href="/assets/subjects.css" />
-    <script src="/assets/app.js" defer></script>
+    <script src="/assets/app.js" defer></script>${script ? `\n    <script src="${script}" defer></script>` : ''}
     <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
   </head>
   <body>
@@ -97,7 +97,7 @@ const faq = (items) => `      <section class="subject-block section-shell">
       </section>`;
 
 const pages = [];
-const add = (p) => { pages.push(p.url); const d = path.join(DIST, p.url); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), shell(p)); };
+const add = (p) => { if (!p.noindex) pages.push(p.url); const d = path.join(DIST, p.url); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), shell(p)); };
 
 for (const s of subjects) {
   const isI = igcse.includes(s), isB = bac.includes(s), units = topics[s.id];
@@ -229,6 +229,32 @@ add({
   url: '/privacy/', title: 'Kaizen Privacy Policy', desc: 'How the Kaizen app collects, uses, protects and deletes your data, including advertising, children and your rights.',
   crumbs: [['Privacy policy', '/privacy/']],
   body: `      <article class="legal section-shell">\n${fs.readFileSync(path.join(__dirname, '../content/privacy.html'), 'utf8')}      </article>`,
+});
+
+// Opened from the "forgot password" email; kept out of search and the sitemap.
+add({
+  url: '/reset-password/', title: 'Choose a new Kaizen password', desc: 'Set a new password for your Kaizen account.',
+  crumbs: [['New password', '/reset-password/']], noindex: true, script: '/assets/reset-password.js',
+  body: `      <section class="reset section-shell">
+        <div data-step="form" hidden>
+          <h1>Choose a new password</h1>
+          <form class="reset-form" data-reset-form>
+            <label>New password<input type="password" name="password" autocomplete="new-password" minlength="6" required /></label>
+            <label>Repeat it<input type="password" name="repeat" autocomplete="new-password" minlength="6" required /></label>
+            <p class="reset-error" data-reset-error role="alert"></p>
+            <button class="button button-primary" type="submit">Save new password</button>
+          </form>
+        </div>
+        <div data-step="done" role="status" hidden>
+          <h1>Password changed</h1>
+          <p>Open the Kaizen app and sign in with your new password.</p>
+        </div>
+        <div data-step="expired" hidden>
+          <h1>This link no longer works</h1>
+          <p>Reset links work once and only for a short time. Open the Kaizen app, tap “Forgot password?” and use the newest email.</p>
+        </div>
+        <noscript><p>Please turn on JavaScript to choose a new password.</p></noscript>
+      </section>`,
 });
 
 const all = ['/', ...['/study-app/', '/subjects/', '/igcse/'], ...pages.filter((p) => !['/study-app/', '/subjects/', '/igcse/'].includes(p)), '/collaborations/', '/contact/'];
