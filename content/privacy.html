@@ -1,17 +1,23 @@
   <h1>Kaizen Privacy Policy</h1>
-  <p class="muted">Effective date: 18 July 2026 · Applies to the Kaizen web app and the Kaizen mobile apps (Google Play / App Store)</p>
+  <p class="muted">Effective date: 29 December 2026 · Applies to the Kaizen web app and the Kaizen mobile apps (Google Play / App Store)</p>
 
   <h2>Who we are</h2>
   <p>Kaizen is a learning app for school students, operated by its developer, Yehia Abdellatif ("we", "us"). For anything in this policy, contact us at <a href="mailto:yehia.abdellatif01@gmail.com">yehia.abdellatif01@gmail.com</a>.</p>
 
   <h2>What we collect</h2>
   <ul>
-    <li><b>Account details</b> you provide when registering: name, email address, school name, mobile number, and an optional avatar (a photo you upload or a cartoon character you build).</li>
-    <li><b>Learning data</b> created as you use the app: XP, streaks, answered questions, scores, badges and progress per subject.</li>
+    <li><b>Account details</b> you provide when registering or editing your profile: name, email address, school name, mobile number, school year, date of birth, and an optional avatar (a photo you upload or a cartoon character you build).</li>
+    <li><b>Sign in with Apple or Google</b>: if you choose one of these, we receive your name, your email address (or Apple's private relay address) and an account identifier from Apple or Google. We never see your Apple or Google password. For Apple we also keep a token that lets us disconnect the sign-in when you delete your account.</li>
+    <li><b>Guest use</b>: you can try the app before making an account. Your guest progress stays on your device and moves to your account only if you sign up.</li>
+    <li><b>Learning data</b> created as you use the app: XP, streaks, answered questions, scores, badges and progress per subject. For each answer we store the question, the answer you gave, whether it was correct and how long it took. We also store when you start and stop using the app, your app version and whether you use iOS, Android or the web.</li>
+    <li><b>Teachers you choose</b>: if you pick a teacher for a subject, we store that link.</li>
+    <li><b>Group games</b> (Ding and Class mode): the games you host or join, your answers and your score. In Class mode you can join without an account by typing a nickname.</li>
+    <li><b>Feedback and question reports</b> you send us, with your name.</li>
+    <li><b>Purchases</b> (mobile apps): if you buy Premium, Apple or Google takes the payment. We receive your subscription status, never your card details.</li>
     <li><b>Parent view data</b>: if a parent uses a child's access code, we store the parent's name, mobile number and optional email alongside that link.</li>
     <li><b>Crash and error data</b>: when something in the app breaks we record the error message, the screen it happened on, your account email (if signed in) and the browser/device type, solely to fix bugs.</li>
     <li><b>Push notification token</b> (mobile apps): if you allow notifications, we store your device's push token so we can send you reminders. Declining notifications does not limit the app.</li>
-    <li><b>Advertising identifier</b> (mobile apps): the mobile apps show ads served by Google AdMob. If you grant the iOS tracking permission, AdMob may use your device's advertising identifier (IDFA) to show more relevant ads. If you decline, ads are still shown but are non-personalised. See "Advertising" below.</li>
+    <li><b>Advertising identifier</b> (mobile apps): the mobile apps show ads served by Google AdMob. If you grant the iOS tracking permission, AdMob may use your device's advertising identifier (IDFA) to show more relevant ads. If you decline, and always on Android from app version 1.1.9, we ask Google for non-personalised ads. See "Advertising" below.</li>
   </ul>
   <p>Outside of the advertising described below, we do <b>not</b> collect location data, contacts, photos beyond the avatar you choose, or any data from your device in the background.</p>
 
@@ -19,16 +25,20 @@
   <ul>
     <li>To run the app: save your progress, keep your streak, and restore your account across devices.</li>
     <li>Leaderboards: your display name, XP, streak, league and avatar are visible to other students. Your email, school and mobile number are never shown to other users.</li>
+    <li>Teacher reports: a teacher you choose can see your name, school, school year, your answers, results and study time in the subjects linked to that teacher. Teachers do not see your email, mobile number or date of birth.</li>
+    <li>Group games: your name or nickname and your score are visible to the other players. In Class mode the host also sees each player's answers.</li>
+    <li>Reminders: if you allow notifications, we use your streak and activity to decide when to send one.</li>
     <li>Parent access: a parent with your access code can view your name, XP, streak and progress (read-only).</li>
-    <li>AI explanations: the AI tutor and study reports send the current question text and your recent mistakes to our AI provider to generate an explanation. No account details are included.</li>
+    <li>AI explanations: the AI tutor and study reports send the current question, your recent mistakes and any message you type to the tutor to our AI provider to generate a reply. We do not add your account details, so please do not type personal information into the chat.</li>
     <li>We do <b>not</b> sell or rent your data. The only third-party advertising in Kaizen is the Google AdMob ads described below; we never hand your account details (name, email, school, progress) to advertisers.</li>
   </ul>
 
   <h2>Advertising (mobile apps)</h2>
-  <p>The Kaizen mobile apps are free and supported by ads: a full-screen Google AdMob ad may appear after you finish a lesson. The web app shows no ads.</p>
+  <p>The Kaizen mobile apps are free and supported by ads: a full-screen Google AdMob ad may appear after you finish a lesson, and you can choose to watch an ad for a reward such as an extra heart. Premium removes the ads. The web app shows no ads.</p>
   <ul>
     <li>On iOS, the app first asks for tracking permission (App Tracking Transparency). If you allow it, Google may use your device's advertising identifier to personalise ads and measure their performance across apps.</li>
-    <li>If you decline (or on devices where the identifier is unavailable), ads are non-personalised and no cross-app tracking takes place.</li>
+    <li>If you decline, we ask Google for non-personalised ads and no cross-app tracking takes place.</li>
+    <li>On Android, the app asks Google for non-personalised ads from version 1.1.9. In earlier versions Google may use your device's advertising ID to personalise ads. You can delete or reset that ID in your device settings.</li>
     <li>Ad serving is handled by Google under its own privacy policy — see <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> and <a href="https://support.google.com/admob/answer/6128543">how Google uses data in AdMob</a>.</li>
     <li>Kaizen never sends your account details (name, email, school, learning data) to Google or any advertiser.</li>
   </ul>
@@ -37,10 +47,12 @@
   <div class="table-scroll"><table>
     <tr><th>Service</th><th>Purpose</th><th>Data involved</th></tr>
     <tr><td>Supabase</td><td>Database, authentication, file storage</td><td>All account and learning data</td></tr>
-    <tr><td>Groq</td><td>AI-generated explanations</td><td>Question text and recent mistakes only</td></tr>
+    <tr><td>Groq</td><td>AI-generated explanations</td><td>Question text, recent mistakes and messages you type to the AI tutor</td></tr>
     <tr><td>Tencent EdgeOne Pages</td><td>Hosting / content delivery</td><td>Standard web-server logs (IP, request)</td></tr>
-    <tr><td>Google AdMob (mobile apps only)</td><td>In-app advertising</td><td>Advertising identifier (with your consent on iOS), device information, ad interaction data</td></tr>
-    <tr><td>Apple Push Notification service (iOS app only)</td><td>Delivering notifications</td><td>Device push token</td></tr>
+    <tr><td>Google AdMob (mobile apps only)</td><td>In-app advertising</td><td>Advertising identifier (on iOS only with your consent), device information, ad interaction data</td></tr>
+    <tr><td>Apple Push Notification service (iOS) and Google Firebase Cloud Messaging (Android)</td><td>Delivering notifications</td><td>Device push token and the notification text</td></tr>
+    <tr><td>Apple and Google sign-in (only if you use them)</td><td>Signing you in</td><td>Name, email address, account identifier</td></tr>
+    <tr><td>RevenueCat, Apple App Store and Google Play (mobile apps only)</td><td>Premium subscriptions</td><td>Your Kaizen account identifier, purchase history and device information. Card details stay with Apple or Google.</td></tr>
   </table></div>
   <p>Each processor handles data under its own security and privacy commitments. We share data with no one else, unless required by law.</p>
 
@@ -51,7 +63,7 @@
   <p>The app stores data on your device (localStorage / IndexedDB / service-worker cache) to work offline and load fast: your session token, cached lessons, recent answers and settings. This stays on your device and is removed when you delete the app or clear its data. The website uses no third-party advertising or analytics cookies; in the mobile apps, Google AdMob may store identifiers on the device for ad serving as described under "Advertising".</p>
 
   <h2>Data retention</h2>
-  <p>We keep your data for as long as your account exists. When you delete your account, your profile and learning data are removed immediately and permanently. Error logs are kept for up to 12 months. Anonymous, aggregated statistics (e.g. how many students answered a question) may be retained.</p>
+  <p>We keep your data for as long as your account exists. When you delete your account, your profile and learning data are removed immediately and permanently. Class mode games are cleared after about 30 days. Error logs are kept for up to 12 months. Anonymous, aggregated statistics (e.g. how many students answered a question) may be retained.</p>
 
   <h2>Account and data deletion</h2>
   <ul>
@@ -61,7 +73,7 @@
   </ul>
 
   <h2>Children</h2>
-  <p>Kaizen is designed for school-age students, including children under 13 used with a parent or school's knowledge. We collect only what the app needs to function. The mobile apps show ads via Google AdMob; ads are personalised only where the user has explicitly granted the tracking permission, and are otherwise non-personalised. A parent or guardian can review a child's progress in the app with the child's access code, and can contact us at the address above to review or delete their child's data.</p>
+  <p>Kaizen is designed for school-age students, including children under 13 used with a parent or school's knowledge. We collect only what the app needs to function. The mobile apps show ads via Google AdMob; from app version 1.1.9 ads are personalised only where the user has explicitly granted the iOS tracking permission, and are otherwise non-personalised. A parent or guardian can review a child's progress in the app with the child's access code, and can contact us at the address above to review or delete their child's data.</p>
 
   <h2>Your rights</h2>
   <p>Depending on your country you may have rights to access, correct, export or erase your personal data, and to object to or restrict processing. Exercise any of these through the in-app controls above or by emailing us; we respond within 30 days.</p>
