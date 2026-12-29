@@ -11,6 +11,8 @@ const PLAY = 'https://play.google.com/store/apps/details?id=com.kaizen.igcse';
 const twin = Object.fromEntries(arabic.flatMap((a) => [[a.url, a], [a.en, a]])); // pages that exist in both languages
 const today = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Topic text: a number stays on the same line as its unit.
+const u = (s) => e(s).replace(/(\d) (?=(?:[kcmdµ]?m|k?g|mg|[kM]?J|[kM]?Pa|k?N|k?W|[kcm]?m|dm|mol|ms|s|h|min|V|A|Hz|Ω|°C|%)(?![a-z]))/g, '$1\u00a0');
 const sat = subjects.find((s) => s.id === 'sat'), as = subjects.find((s) => s.id === 'as-level-physics');
 const igcse = subjects.filter((s) => s.url.startsWith('/igcse/')), bac = subjects.filter((s) => s.url.startsWith('/egyptian-baccalaureate/'));
 
@@ -176,6 +178,49 @@ ${cta(s.soon ? 'Start with Physics or Business today.' : `Start ${s.short} with 
   });
 }
 
+// All fixed words of a topic page, one set per language.
+const TOPIC = {
+  en: {
+    jump: 'Go to the questions', read: 'Read the notes', notes: 'What you need to know', example: 'Worked example', mistakes: 'Common mistakes',
+    questions: (name) => `${name} questions`, pick: 'Pick an answer and see why it is right.', more: (subject) => `More ${subject} topics`, all: (subject) => `Practise all of ${subject}`,
+    ctaTitle: (name) => `Get more ${name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} practice in the app.`, ctaText: 'Short levels, instant explanations, and questions that come back before you forget.',
+  },
+};
+const topicBody = (t, s, lang = 'en') => {
+  const w = TOPIC[lang];
+  return `      <article class="topic" style="--c:${s.color}">
+      <header class="topic-hero section-shell">
+        <div>
+          <span class="section-kicker">${e(s.name.toUpperCase())}</span>
+          <h1>${e(t.name)}</h1>
+          <p class="hero-lede">${e(t.lede)}</p>
+          <p class="topic-jump"><a class="button button-primary" href="#questions">${w.jump}</a><a class="button button-quiet" href="#notes">${w.read}</a></p>
+        </div>
+        ${faces(FACES[t.subject])}
+      </header>
+      <section class="topic-part section-shell" id="notes">
+        <h2>${w.notes}</h2>${t.table ? `\n          ${tableHtml(t.table)}` : ''}${t.figure ? `\n          <div class="topic-figure-card">${t.figure()}</div>` : ''}
+        <dl class="topic-notes${t.notes.length % 2 ? ' is-odd' : ''}">${t.notes.map(([h, p]) => `<div><dt>${e(h)}</dt><dd>${u(p)}</dd></div>`).join('')}</dl>
+      </section>
+      <section class="topic-part section-shell">
+        <h2>${w.example}</h2>
+        <div class="topic-example"><p><strong>${u(t.example[0])}</strong></p><ol>${t.example[1].map((l) => `<li><span>${u(l)}</span></li>`).join('')}</ol></div>
+      </section>
+      <section class="topic-part section-shell">
+        <h2>${w.mistakes}</h2>
+        <ul class="topic-mistakes">${t.mistakes.map((m) => `<li>${u(m)}</li>`).join('')}</ul>
+      </section>
+    </article>
+    <section class="subject-block topic-questions section-shell" id="questions">
+      <h2>${e(w.questions(t.name))}</h2>
+      <p class="block-lede">${w.pick}</p>
+      ${samples(t.qs, lang === 'ar')}
+    </section>
+${topicLinks(t.subject, w.more(s.name), '', t)}
+    <section class="subject-block section-shell"><h2>${e(w.all(s.name))}</h2><div class="subject-grid">${card(s)}</div></section>
+${cta(w.ctaTitle(t.name), w.ctaText).replace('/download/', `/download/?utm_source=website&utm_medium=topic&utm_campaign=${t.slug}`)}`;
+};
+
 // Free topic pages: /igcse/<subject>/<topic>/
 for (const t of practice) {
   const s = igcse.find((x) => x.id === t.subject), url = topicUrl(t);
@@ -183,26 +228,7 @@ for (const t of practice) {
     url, title: t.title, desc: t.desc,
     crumbs: [['IGCSE', '/igcse/'], [s.short, s.url], [t.name, url]],
     ld: [{ '@type': 'LearningResource', name: t.title, description: t.desc, url: SITE + url, inLanguage: 'en', isAccessibleForFree: true, learningResourceType: 'Practice questions', educationalLevel: 'IGCSE', about: t.name, provider: { '@type': 'Organization', name: 'Kaizen', url: SITE + '/' } }],
-    body: `      <article class="topic section-shell" style="--c:${s.color}">
-        <span class="section-kicker">${e(s.name.toUpperCase())}</span>
-        <h1>${e(t.name)}</h1>
-        <p class="hero-lede">${e(t.lede)}</p>
-        <p class="topic-jump"><a class="button button-primary" href="#questions">Go to the questions</a></p>
-        <h2>What you need to know</h2>${t.table ? `\n        ${tableHtml(t.table)}` : ''}${t.figure ? `\n        ${t.figure()}` : ''}
-        <dl class="topic-notes">${t.notes.map(([h, p]) => `<div><dt>${e(h)}</dt><dd>${e(p)}</dd></div>`).join('')}</dl>
-        <h2>Worked example</h2>
-        <div class="topic-example"><p><strong>${e(t.example[0])}</strong></p><ol>${t.example[1].map((l) => `<li>${e(l)}</li>`).join('')}</ol></div>
-        <h2>Common mistakes</h2>
-        <ul class="topic-mistakes">${t.mistakes.map((m) => `<li>${e(m)}</li>`).join('')}</ul>
-      </article>
-      <section class="subject-block section-shell" id="questions">
-        <h2>${e(t.name)} questions</h2>
-        <p class="block-lede">Pick an answer and see why it is right.</p>
-        ${samples(t.qs)}
-      </section>
-${topicLinks(t.subject, `More ${s.name} topics`, '', t)}
-      <section class="subject-block section-shell"><h2>Practise all of ${e(s.name)}</h2><div class="subject-grid">${card(s)}</div></section>
-${cta(`Get more ${t.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} practice in the app.`, 'Short levels, instant explanations, and questions that come back before you forget.').replace('/download/', `/download/?utm_source=website&utm_medium=topic&utm_campaign=${t.slug}`)}`,
+    body: topicBody(t, s),
   });
 }
 
@@ -352,6 +378,19 @@ add({
         <noscript><p>Please turn on JavaScript to choose a new password.</p></noscript>
       </section>`,
 });
+
+// The host lets browsers keep some styles for a year, so each link carries a stamp that changes with the file.
+const stamp = (f) => require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8);
+(function walk(dir) {
+  for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, f.name);
+    if (f.isDirectory()) { if (f.name !== 'class') walk(p); continue; } // class/ is built elsewhere and already has stamped names
+    if (!f.name.endsWith('.html')) continue;
+    const html = fs.readFileSync(p, 'utf8');
+    const next = html.replace(/((?:href|src)=")((?:\.\.\/|\/)?assets\/[\w./-]+\.(?:css|js))(?:\?v=\w+)?"/g, (m, attr, u) => `${attr}${u}?v=${stamp(path.join(DIST, u.replace(/^(\.\.)?\//, '')))}"`);
+    if (next !== html) fs.writeFileSync(p, next);
+  }
+})(DIST);
 
 const all = ['/', ...['/study-app/', '/subjects/', '/igcse/'], ...pages.filter((p) => !['/study-app/', '/subjects/', '/igcse/'].includes(p)), '/collaborations/', '/contact/'];
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);

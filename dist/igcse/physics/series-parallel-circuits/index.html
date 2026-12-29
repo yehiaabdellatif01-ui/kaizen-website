@@ -22,11 +22,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/styles.css" />
-    <link rel="stylesheet" href="/assets/subjects.css" />
+    <link rel="stylesheet" href="/assets/styles.css?v=e2488923" />
+    <link rel="stylesheet" href="/assets/subjects.css?v=b591012c" />
     <script>document.documentElement.classList.add("js")</script>
-    <script src="/assets/app.js" defer></script>
-    <script src="/assets/pages.js" defer></script>
+    <script src="/assets/app.js?v=2904ec76" defer></script>
+    <script src="/assets/pages.js?v=bd0fcc8a" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thekaizenapp.com/"},{"@type":"ListItem","position":2,"name":"IGCSE","item":"https://thekaizenapp.com/igcse/"},{"@type":"ListItem","position":3,"name":"Physics","item":"https://thekaizenapp.com/igcse/physics/"},{"@type":"ListItem","position":4,"name":"Series and parallel circuits","item":"https://thekaizenapp.com/igcse/physics/series-parallel-circuits/"}]},{"@type":"LearningResource","name":"Series & Parallel Circuits: IGCSE Physics Questions","description":"Series and parallel circuits for IGCSE Physics: current, voltage and resistance rules, a worked example and free practice questions with answers.","url":"https://thekaizenapp.com/igcse/physics/series-parallel-circuits/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Practice questions","educationalLevel":"IGCSE","about":"Series and parallel circuits","provider":{"@type":"Organization","name":"Kaizen","url":"https://thekaizenapp.com/"}}]}</script>
   </head>
   <body>
@@ -46,29 +46,40 @@
     </header>
     <main id="main" class="subject-main">
       <nav class="crumbs section-shell" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><a href="/igcse/">IGCSE</a><i aria-hidden="true">/</i><a href="/igcse/physics/">Physics</a><i aria-hidden="true">/</i><span aria-current="page">Series and parallel circuits</span></nav>
-      <article class="topic section-shell" style="--c:#2D4A78">
-        <span class="section-kicker">IGCSE PHYSICS</span>
-        <h1>Series and parallel circuits</h1>
-        <p class="hero-lede">Learn what current and potential difference do in each type of circuit, and most circuit questions become short sums.</p>
-        <p class="topic-jump"><a class="button button-primary" href="#questions">Go to the questions</a></p>
+      <article class="topic" style="--c:#2D4A78">
+      <header class="topic-hero section-shell">
+        <div>
+          <span class="section-kicker">IGCSE PHYSICS</span>
+          <h1>Series and parallel circuits</h1>
+          <p class="hero-lede">Learn what current and potential difference do in each type of circuit, and most circuit questions become short sums.</p>
+          <p class="topic-jump"><a class="button button-primary" href="#questions">Go to the questions</a><a class="button button-quiet" href="#notes">Read the notes</a></p>
+        </div>
+        <div class="hero-faces" aria-hidden="true"><i></i><img src="/assets/home/fig/newton.svg" alt="" width="120" height="152" /><img src="/assets/home/fig/einstein.svg" alt="" width="120" height="152" /><span><b>Correct!</b><em>+20</em></span></div>
+      </header>
+      <section class="topic-part section-shell" id="notes">
         <h2>What you need to know</h2>
-        <div class="table-scroll"><table class="topic-table"><thead><tr><th scope="col"></th><th scope="col">Series</th><th scope="col">Parallel</th></tr></thead><tbody><tr><th scope="row">Current</th><td>Same everywhere</td><td>Splits between branches</td></tr><tr><th scope="row">Potential difference</th><td>Shared between components</td><td>Same across each branch</td></tr><tr><th scope="row">Total resistance</th><td>R₁ + R₂</td><td>Less than the smallest branch</td></tr></tbody></table></div>
+          <div class="table-scroll"><table class="topic-table"><thead><tr><th scope="col"></th><th scope="col">Series</th><th scope="col">Parallel</th></tr></thead><tbody><tr><th scope="row">Current</th><td>Same everywhere</td><td>Splits between branches</td></tr><tr><th scope="row">Potential difference</th><td>Shared between components</td><td>Same across each branch</td></tr><tr><th scope="row">Total resistance</th><td>R₁ + R₂</td><td>Less than the smallest branch</td></tr></tbody></table></div>
         <dl class="topic-notes"><div><dt>Ohm’s law calculations</dt><dd>R = V ÷ I. Use the voltage across that component and the current through it.</dd></div><div><dt>Two resistors in parallel</dt><dd>1 ÷ R = 1 ÷ R₁ + 1 ÷ R₂. Remember to turn the answer upside down at the end.</dd></div><div><dt>Meters</dt><dd>An ammeter goes in series. A voltmeter goes in parallel with the component.</dd></div><div><dt>Why houses use parallel circuits</dt><dd>Each appliance gets the full voltage, can be switched on its own, and keeps working if another one fails.</dd></div></dl>
+      </section>
+      <section class="topic-part section-shell">
         <h2>Worked example</h2>
-        <div class="topic-example"><p><strong>A 4 Ω resistor is in series with a parallel pair, 3 Ω and 6 Ω. The battery is 12 V. Find the total resistance, the battery current and the voltage across the pair.</strong></p><ol><li>Parallel pair: 1 ÷ R = 1/3 + 1/6 = 1/2, so R = 2 Ω.</li><li>Total resistance = 4 + 2 = 6 Ω.</li><li>Battery current = 12 ÷ 6 = 2 A.</li><li>Voltage across the pair = 2 × 2 = 4 V. The 4 Ω resistor takes the other 8 V.</li></ol></div>
+        <div class="topic-example"><p><strong>A 4 Ω resistor is in series with a parallel pair, 3 Ω and 6 Ω. The battery is 12 V. Find the total resistance, the battery current and the voltage across the pair.</strong></p><ol><li><span>Parallel pair: 1 ÷ R = 1/3 + 1/6 = 1/2, so R = 2 Ω.</span></li><li><span>Total resistance = 4 + 2 = 6 Ω.</span></li><li><span>Battery current = 12 ÷ 6 = 2 A.</span></li><li><span>Voltage across the pair = 2 × 2 = 4 V. The 4 Ω resistor takes the other 8 V.</span></li></ol></div>
+      </section>
+      <section class="topic-part section-shell">
         <h2>Common mistakes</h2>
         <ul class="topic-mistakes"><li>Using the battery voltage for one resistor in a series circuit.</li><li>Forgetting the last step, turning 1 ÷ R into R.</li><li>Saying current is “used up” as it goes around.</li></ul>
-      </article>
-      <section class="subject-block section-shell" id="questions">
-        <h2>Series and parallel circuits questions</h2>
-        <p class="block-lede">Pick an answer and see why it is right.</p>
-        <ol class="sample-list" data-samples><li data-answer="3"><h3>Two 10 Ω resistors are connected in parallel. What is their combined resistance?</h3><ul><li><b>A</b> 20 Ω</li><li><b>B</b> 10 Ω</li><li><b>C</b> 0.2 Ω</li><li><b>D</b> 5 Ω</li></ul><details><summary>Show the answer</summary><p><strong>D. 5 Ω</strong><br />1 ÷ R = 1/10 + 1/10 = 1/5, so R = 5 Ω.</p></details></li><li data-answer="2"><h3>A 9 V battery is in series with 2 Ω and 4 Ω. What is the voltage across the 4 Ω resistor?</h3><ul><li><b>A</b> 3 V</li><li><b>B</b> 4.5 V</li><li><b>C</b> 6 V</li><li><b>D</b> 9 V</li></ul><details><summary>Show the answer</summary><p><strong>C. 6 V</strong><br />Current = 9 ÷ 6 = 1.5 A, and V = 1.5 × 4 = 6 V.</p></details></li><li data-answer="0"><h3>Another lamp is added in parallel. What happens to the current from the battery?</h3><ul><li><b>A</b> It increases</li><li><b>B</b> It decreases</li><li><b>C</b> It stays the same</li><li><b>D</b> It becomes zero</li></ul><details><summary>Show the answer</summary><p><strong>A. It increases</strong><br />A new branch lowers the total resistance, so more current flows from the battery.</p></details></li><li data-answer="1"><h3>How is a voltmeter connected?</h3><ul><li><b>A</b> In series with the battery</li><li><b>B</b> In parallel with the component</li><li><b>C</b> In series with the component</li><li><b>D</b> In place of the component</li></ul><details><summary>Show the answer</summary><p><strong>B. In parallel with the component</strong><br />It compares two points, so it is connected across the component.</p></details></li><li data-answer="2"><h3>A current of 0.50 A flows for 2 minutes. How much charge passes?</h3><ul><li><b>A</b> 1 C</li><li><b>B</b> 4 C</li><li><b>C</b> 60 C</li><li><b>D</b> 240 C</li></ul><details><summary>Show the answer</summary><p><strong>C. 60 C</strong><br />Q = I × t = 0.50 × 120 = 60 C. Change minutes to seconds first.</p></details></li><li data-answer="1"><h3>One lamp in a series circuit breaks. What happens to the others?</h3><ul><li><b>A</b> They get brighter</li><li><b>B</b> They go out</li><li><b>C</b> They get dimmer</li><li><b>D</b> Nothing changes</li></ul><details><summary>Show the answer</summary><p><strong>B. They go out</strong><br />There is only one path. A break anywhere stops the current everywhere.</p></details></li></ol>
       </section>
+    </article>
+    <section class="subject-block topic-questions section-shell" id="questions">
+      <h2>Series and parallel circuits questions</h2>
+      <p class="block-lede">Pick an answer and see why it is right.</p>
+      <ol class="sample-list" data-samples><li data-answer="3"><h3>Two 10 Ω resistors are connected in parallel. What is their combined resistance?</h3><ul><li><b>A</b> 20 Ω</li><li><b>B</b> 10 Ω</li><li><b>C</b> 0.2 Ω</li><li><b>D</b> 5 Ω</li></ul><details><summary>Show the answer</summary><p><strong>D. 5 Ω</strong><br />1 ÷ R = 1/10 + 1/10 = 1/5, so R = 5 Ω.</p></details></li><li data-answer="2"><h3>A 9 V battery is in series with 2 Ω and 4 Ω. What is the voltage across the 4 Ω resistor?</h3><ul><li><b>A</b> 3 V</li><li><b>B</b> 4.5 V</li><li><b>C</b> 6 V</li><li><b>D</b> 9 V</li></ul><details><summary>Show the answer</summary><p><strong>C. 6 V</strong><br />Current = 9 ÷ 6 = 1.5 A, and V = 1.5 × 4 = 6 V.</p></details></li><li data-answer="0"><h3>Another lamp is added in parallel. What happens to the current from the battery?</h3><ul><li><b>A</b> It increases</li><li><b>B</b> It decreases</li><li><b>C</b> It stays the same</li><li><b>D</b> It becomes zero</li></ul><details><summary>Show the answer</summary><p><strong>A. It increases</strong><br />A new branch lowers the total resistance, so more current flows from the battery.</p></details></li><li data-answer="1"><h3>How is a voltmeter connected?</h3><ul><li><b>A</b> In series with the battery</li><li><b>B</b> In parallel with the component</li><li><b>C</b> In series with the component</li><li><b>D</b> In place of the component</li></ul><details><summary>Show the answer</summary><p><strong>B. In parallel with the component</strong><br />It compares two points, so it is connected across the component.</p></details></li><li data-answer="2"><h3>A current of 0.50 A flows for 2 minutes. How much charge passes?</h3><ul><li><b>A</b> 1 C</li><li><b>B</b> 4 C</li><li><b>C</b> 60 C</li><li><b>D</b> 240 C</li></ul><details><summary>Show the answer</summary><p><strong>C. 60 C</strong><br />Q = I × t = 0.50 × 120 = 60 C. Change minutes to seconds first.</p></details></li><li data-answer="1"><h3>One lamp in a series circuit breaks. What happens to the others?</h3><ul><li><b>A</b> They get brighter</li><li><b>B</b> They go out</li><li><b>C</b> They get dimmer</li><li><b>D</b> Nothing changes</li></ul><details><summary>Show the answer</summary><p><strong>B. They go out</strong><br />There is only one path. A break anywhere stops the current everywhere.</p></details></li></ol>
+    </section>
       <section class="subject-block section-shell">
         <h2>More IGCSE Physics topics</h2>
         <ul class="topic-links"><li><a href="/igcse/physics/moments/">Moments</a></li><li><a href="/igcse/physics/speed-time-graphs/">Speed–time graphs</a></li><li><a href="/igcse/physics/density/">Density</a></li><li><a href="/igcse/physics/pressure/">Pressure</a></li><li><a href="/igcse/physics/specific-heat-capacity/">Specific heat capacity</a></li><li><a href="/igcse/physics/refraction-total-internal-reflection/">Refraction and total internal reflection</a></li><li><a href="/igcse/physics/half-life/">Half-life</a></li></ul>
       </section>
-      <section class="subject-block section-shell"><h2>Practise all of IGCSE Physics</h2><div class="subject-grid"><a class="subject-card" href="/igcse/physics/" style="--c:#2D4A78"><span class="subject-icon" aria-hidden="true">⚛️</span><span class="subject-card-text"><strong>IGCSE Physics</strong><small>1,800+ questions · 127 levels</small></span><span class="subject-go" aria-hidden="true">→</span></a></div></section>
+    <section class="subject-block section-shell"><h2>Practise all of IGCSE Physics</h2><div class="subject-grid"><a class="subject-card" href="/igcse/physics/" style="--c:#2D4A78"><span class="subject-icon" aria-hidden="true">⚛️</span><span class="subject-card-text"><strong>IGCSE Physics</strong><small>1,800+ questions · 127 levels</small></span><span class="subject-go" aria-hidden="true">→</span></a></div></section>
       <section class="closing-cta section-shell">
         <div><span class="section-kicker">START TODAY</span><h2>Get more series and parallel circuits practice in the app.</h2><p>Short levels, instant explanations, and questions that come back before you forget.</p></div>
         <a class="button button-light" href="/download/?utm_source=website&utm_medium=topic&utm_campaign=series-parallel-circuits">Get Kaizen <span aria-hidden="true">↗</span></a>

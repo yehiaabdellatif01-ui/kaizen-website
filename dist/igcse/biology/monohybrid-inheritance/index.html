@@ -22,11 +22,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/styles.css" />
-    <link rel="stylesheet" href="/assets/subjects.css" />
+    <link rel="stylesheet" href="/assets/styles.css?v=e2488923" />
+    <link rel="stylesheet" href="/assets/subjects.css?v=b591012c" />
     <script>document.documentElement.classList.add("js")</script>
-    <script src="/assets/app.js" defer></script>
-    <script src="/assets/pages.js" defer></script>
+    <script src="/assets/app.js?v=2904ec76" defer></script>
+    <script src="/assets/pages.js?v=bd0fcc8a" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thekaizenapp.com/"},{"@type":"ListItem","position":2,"name":"IGCSE","item":"https://thekaizenapp.com/igcse/"},{"@type":"ListItem","position":3,"name":"Biology","item":"https://thekaizenapp.com/igcse/biology/"},{"@type":"ListItem","position":4,"name":"Monohybrid inheritance","item":"https://thekaizenapp.com/igcse/biology/monohybrid-inheritance/"}]},{"@type":"LearningResource","name":"Punnett Squares & Inheritance: IGCSE Biology Questions","description":"Monohybrid inheritance for IGCSE Biology: genetic terms, Punnett squares, test crosses, a worked example and free practice questions with answers.","url":"https://thekaizenapp.com/igcse/biology/monohybrid-inheritance/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Practice questions","educationalLevel":"IGCSE","about":"Monohybrid inheritance","provider":{"@type":"Organization","name":"Kaizen","url":"https://thekaizenapp.com/"}}]}</script>
   </head>
   <body>
@@ -46,29 +46,40 @@
     </header>
     <main id="main" class="subject-main">
       <nav class="crumbs section-shell" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><a href="/igcse/">IGCSE</a><i aria-hidden="true">/</i><a href="/igcse/biology/">Biology</a><i aria-hidden="true">/</i><span aria-current="page">Monohybrid inheritance</span></nav>
-      <article class="topic section-shell" style="--c:#3F7A52">
-        <span class="section-kicker">IGCSE BIOLOGY</span>
-        <h1>Monohybrid inheritance</h1>
-        <p class="hero-lede">Learn five words, draw one square, and genetics questions become steady marks.</p>
-        <p class="topic-jump"><a class="button button-primary" href="#questions">Go to the questions</a></p>
+      <article class="topic" style="--c:#3F7A52">
+      <header class="topic-hero section-shell">
+        <div>
+          <span class="section-kicker">IGCSE BIOLOGY</span>
+          <h1>Monohybrid inheritance</h1>
+          <p class="hero-lede">Learn five words, draw one square, and genetics questions become steady marks.</p>
+          <p class="topic-jump"><a class="button button-primary" href="#questions">Go to the questions</a><a class="button button-quiet" href="#notes">Read the notes</a></p>
+        </div>
+        <div class="hero-faces" aria-hidden="true"><i></i><img src="/assets/home/fig/darwin.svg" alt="" width="120" height="152" /><img src="/assets/home/fig/ibnsina.svg" alt="" width="120" height="152" /><span><b>Correct!</b><em>+20</em></span></div>
+      </header>
+      <section class="topic-part section-shell" id="notes">
         <h2>What you need to know</h2>
-        <div class="table-scroll"><table class="topic-table"><thead><tr><th scope="col">Tt × Tt</th><th scope="col">T</th><th scope="col">t</th></tr></thead><tbody><tr><th scope="row">T</th><td>TT tall</td><td>Tt tall</td></tr><tr><th scope="row">t</th><td>Tt tall</td><td>tt short</td></tr></tbody></table></div>
-        <dl class="topic-notes"><div><dt>Allele</dt><dd>A version of a gene.</dd></div><div><dt>Genotype and phenotype</dt><dd>The genotype is the alleles, such as Tt. The phenotype is the feature you can observe, such as tall.</dd></div><div><dt>Homozygous and heterozygous</dt><dd>Two identical alleles, or two different alleles.</dd></div><div><dt>Dominant and recessive</dt><dd>A dominant allele shows if it is present. A recessive one shows only when there is no dominant allele.</dd></div><div><dt>Test cross</dt><dd>Cross the unknown with a homozygous recessive. Any recessive offspring means the unknown is heterozygous.</dd></div></dl>
+          <div class="table-scroll"><table class="topic-table"><thead><tr><th scope="col">Tt × Tt</th><th scope="col">T</th><th scope="col">t</th></tr></thead><tbody><tr><th scope="row">T</th><td>TT tall</td><td>Tt tall</td></tr><tr><th scope="row">t</th><td>Tt tall</td><td>tt short</td></tr></tbody></table></div>
+        <dl class="topic-notes is-odd"><div><dt>Allele</dt><dd>A version of a gene.</dd></div><div><dt>Genotype and phenotype</dt><dd>The genotype is the alleles, such as Tt. The phenotype is the feature you can observe, such as tall.</dd></div><div><dt>Homozygous and heterozygous</dt><dd>Two identical alleles, or two different alleles.</dd></div><div><dt>Dominant and recessive</dt><dd>A dominant allele shows if it is present. A recessive one shows only when there is no dominant allele.</dd></div><div><dt>Test cross</dt><dd>Cross the unknown with a homozygous recessive. Any recessive offspring means the unknown is heterozygous.</dd></div></dl>
+      </section>
+      <section class="topic-part section-shell">
         <h2>Worked example</h2>
-        <div class="topic-example"><p><strong>In pea plants, tall (T) is dominant to short (t). Two heterozygous plants are crossed. Find the expected ratio, and how many of 120 offspring should be short.</strong></p><ol><li>Parents: Tt × Tt. Gametes from each: T and t.</li><li>Offspring: TT, Tt, Tt, tt.</li><li>Phenotypes: 3 tall to 1 short.</li><li>Short plants: ¼ × 120 = 30, on average.</li></ol></div>
+        <div class="topic-example"><p><strong>In pea plants, tall (T) is dominant to short (t). Two heterozygous plants are crossed. Find the expected ratio, and how many of 120 offspring should be short.</strong></p><ol><li><span>Parents: Tt × Tt. Gametes from each: T and t.</span></li><li><span>Offspring: TT, Tt, Tt, tt.</span></li><li><span>Phenotypes: 3 tall to 1 short.</span></li><li><span>Short plants: ¼ × 120 = 30, on average.</span></li></ol></div>
+      </section>
+      <section class="topic-part section-shell">
         <h2>Common mistakes</h2>
         <ul class="topic-mistakes"><li>Giving genotypes when the question asks for phenotypes.</li><li>Treating the ratio as a promise. It is a probability, and small families often differ.</li><li>Using two different letters for the two alleles. Use T and t.</li></ul>
-      </article>
-      <section class="subject-block section-shell" id="questions">
-        <h2>Monohybrid inheritance questions</h2>
-        <p class="block-lede">Pick an answer and see why it is right.</p>
-        <ol class="sample-list" data-samples><li data-answer="1"><h3>Bb is crossed with bb. What percentage of offspring should be bb?</h3><ul><li><b>A</b> 25%</li><li><b>B</b> 50%</li><li><b>C</b> 75%</li><li><b>D</b> 100%</li></ul><details><summary>Show the answer</summary><p><strong>B. 50%</strong><br />The offspring are Bb and bb in equal numbers.</p></details></li><li data-answer="3"><h3>Which genotype is homozygous recessive?</h3><ul><li><b>A</b> RR</li><li><b>B</b> Rr</li><li><b>C</b> R</li><li><b>D</b> rr</li></ul><details><summary>Show the answer</summary><p><strong>D. rr</strong><br />Two identical recessive alleles.</p></details></li><li data-answer="1"><h3>Two healthy parents both carry a recessive disease allele. What is the chance that a child has the disease?</h3><ul><li><b>A</b> 0%</li><li><b>B</b> 25%</li><li><b>C</b> 50%</li><li><b>D</b> 75%</li></ul><details><summary>Show the answer</summary><p><strong>B. 25%</strong><br />Aa × Aa gives one aa in four.</p></details></li><li data-answer="0"><h3>A tall plant of unknown genotype is crossed with a short plant. Some offspring are short. What is the unknown?</h3><ul><li><b>A</b> Tt</li><li><b>B</b> TT</li><li><b>C</b> tt</li><li><b>D</b> It cannot be known</li></ul><details><summary>Show the answer</summary><p><strong>A. Tt</strong><br />Short offspring need a t from each parent, so the tall parent must carry t.</p></details></li><li data-answer="2"><h3>Parents have blood group genotypes IᴬIᴮ and IᴼIᴼ. Which groups can their children have?</h3><ul><li><b>A</b> AB only</li><li><b>B</b> O only</li><li><b>C</b> A or B</li><li><b>D</b> A, B, AB or O</li></ul><details><summary>Show the answer</summary><p><strong>C. A or B</strong><br />Each child gets Iᴼ from one parent and either Iᴬ or Iᴮ from the other.</p></details></li><li data-answer="0"><h3>What is a phenotype?</h3><ul><li><b>A</b> An observable feature</li><li><b>B</b> A pair of alleles</li><li><b>C</b> A type of gamete</li><li><b>D</b> A length of DNA</li></ul><details><summary>Show the answer</summary><p><strong>A. An observable feature</strong><br />For example, tall stems or blue eyes.</p></details></li></ol>
       </section>
+    </article>
+    <section class="subject-block topic-questions section-shell" id="questions">
+      <h2>Monohybrid inheritance questions</h2>
+      <p class="block-lede">Pick an answer and see why it is right.</p>
+      <ol class="sample-list" data-samples><li data-answer="1"><h3>Bb is crossed with bb. What percentage of offspring should be bb?</h3><ul><li><b>A</b> 25%</li><li><b>B</b> 50%</li><li><b>C</b> 75%</li><li><b>D</b> 100%</li></ul><details><summary>Show the answer</summary><p><strong>B. 50%</strong><br />The offspring are Bb and bb in equal numbers.</p></details></li><li data-answer="3"><h3>Which genotype is homozygous recessive?</h3><ul><li><b>A</b> RR</li><li><b>B</b> Rr</li><li><b>C</b> R</li><li><b>D</b> rr</li></ul><details><summary>Show the answer</summary><p><strong>D. rr</strong><br />Two identical recessive alleles.</p></details></li><li data-answer="1"><h3>Two healthy parents both carry a recessive disease allele. What is the chance that a child has the disease?</h3><ul><li><b>A</b> 0%</li><li><b>B</b> 25%</li><li><b>C</b> 50%</li><li><b>D</b> 75%</li></ul><details><summary>Show the answer</summary><p><strong>B. 25%</strong><br />Aa × Aa gives one aa in four.</p></details></li><li data-answer="0"><h3>A tall plant of unknown genotype is crossed with a short plant. Some offspring are short. What is the unknown?</h3><ul><li><b>A</b> Tt</li><li><b>B</b> TT</li><li><b>C</b> tt</li><li><b>D</b> It cannot be known</li></ul><details><summary>Show the answer</summary><p><strong>A. Tt</strong><br />Short offspring need a t from each parent, so the tall parent must carry t.</p></details></li><li data-answer="2"><h3>Parents have blood group genotypes IᴬIᴮ and IᴼIᴼ. Which groups can their children have?</h3><ul><li><b>A</b> AB only</li><li><b>B</b> O only</li><li><b>C</b> A or B</li><li><b>D</b> A, B, AB or O</li></ul><details><summary>Show the answer</summary><p><strong>C. A or B</strong><br />Each child gets Iᴼ from one parent and either Iᴬ or Iᴮ from the other.</p></details></li><li data-answer="0"><h3>What is a phenotype?</h3><ul><li><b>A</b> An observable feature</li><li><b>B</b> A pair of alleles</li><li><b>C</b> A type of gamete</li><li><b>D</b> A length of DNA</li></ul><details><summary>Show the answer</summary><p><strong>A. An observable feature</strong><br />For example, tall stems or blue eyes.</p></details></li></ol>
+    </section>
       <section class="subject-block section-shell">
         <h2>More IGCSE Biology topics</h2>
         <ul class="topic-links"><li><a href="/igcse/biology/osmosis/">Osmosis</a></li><li><a href="/igcse/biology/enzymes/">Enzymes</a></li><li><a href="/igcse/biology/photosynthesis/">Photosynthesis</a></li></ul>
       </section>
-      <section class="subject-block section-shell"><h2>Practise all of IGCSE Biology</h2><div class="subject-grid"><a class="subject-card" href="/igcse/biology/" style="--c:#3F7A52"><span class="subject-icon" aria-hidden="true">🧬</span><span class="subject-card-text"><strong>IGCSE Biology</strong><small>2,000+ questions · 158 levels</small></span><span class="subject-go" aria-hidden="true">→</span></a></div></section>
+    <section class="subject-block section-shell"><h2>Practise all of IGCSE Biology</h2><div class="subject-grid"><a class="subject-card" href="/igcse/biology/" style="--c:#3F7A52"><span class="subject-icon" aria-hidden="true">🧬</span><span class="subject-card-text"><strong>IGCSE Biology</strong><small>2,000+ questions · 158 levels</small></span><span class="subject-go" aria-hidden="true">→</span></a></div></section>
       <section class="closing-cta section-shell">
         <div><span class="section-kicker">START TODAY</span><h2>Get more monohybrid inheritance practice in the app.</h2><p>Short levels, instant explanations, and questions that come back before you forget.</p></div>
         <a class="button button-light" href="/download/?utm_source=website&utm_medium=topic&utm_campaign=monohybrid-inheritance">Get Kaizen <span aria-hidden="true">↗</span></a>

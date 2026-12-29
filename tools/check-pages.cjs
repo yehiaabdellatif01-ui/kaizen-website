@@ -12,6 +12,7 @@ for (const f of files) {
     const t = u.startsWith(SITE) ? u.slice(SITE.length) || '/' : new URL(u, 'http://x' + dir).pathname;
     if (!fs.existsSync(file(t))) bad.push(`${rel}: broken link ${u}`);
   }
+  if (!rel.startsWith('class')) for (const [, u] of h.matchAll(/(?:href|src)="([^"]*assets\/[^"]+\.(?:css|js))"/g)) bad.push(`${rel}: ${u} has no version stamp`);
   for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) if (!h.includes(`id="${id}"`)) bad.push(`${rel}: missing #${id}`);
   if (/name="robots" content="noindex/.test(h) || rel.startsWith('class')) continue;
   const title = (h.match(/<title>(.*?)<\/title>/) || [])[1] || '', desc = (h.match(/name="description" content="([^"]*)"/) || [])[1] || '';
