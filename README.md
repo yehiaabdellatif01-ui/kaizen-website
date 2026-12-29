@@ -14,6 +14,10 @@ Then open `http://localhost:4173`.
 
 Connect this repository and use `dist` as the output directory. No build command is required.
 
+## Class game join page
+
+`dist/class/` is built from the app repo (`npm run class:join` there). Do not edit it by hand.
+
 ## Contact actions
 
 - Email: `yehia.abdellatif01@gmail.com`
