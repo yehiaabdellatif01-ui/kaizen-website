@@ -53,49 +53,6 @@
   steps.forEach((s) => mid.observe(s));
   new MutationObserver(() => show(current)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-  // Playable questions (taken from the app's own banks)
-  const questions = [
-    { s: "Chemistry", who: "ibhayyan", q: "Why can a liquid be poured but a solid cannot?", o: ["Liquid particles can move past each other", "Solid particles are bigger", "Liquid particles are far apart", "Liquids have no forces"], a: 0, e: "Particles in a solid are held in fixed positions." },
-    { s: "Physics", who: "newton", q: "Why time 20 oscillations instead of one?", o: ["It removes parallax", "The period gets longer", "The pendulum swings faster", "It reduces the reaction-time effect"], a: 3, e: "The same reaction error is spread over 20 swings." },
-    { s: "Chemistry", who: "mendeleev", q: "Why doesn’t sulfur conduct electricity?", o: ["It has no electrons", "It has no mobile ions or electrons", "Its ions are fixed", "It is too hard"], a: 1, e: "Its electrons are there, but held in bonds." },
-  ];
-  const quiz = $("[data-quiz]"), dots = $$("[data-try-dots] i"), xpEl = $("[data-try-xp]");
-  let n = 0, xp = 0, right = 0;
-  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
-  const face = (id, w) => Object.assign(el("img"), { src: `/assets/home/fig/${id}.svg`, alt: "", width: w, height: Math.round(w * 1.22) });
-
-  function ask(focus) {
-    const q = questions[n]; quiz.replaceChildren();
-    const top = el("div", "q-top"), bubble = el("div", "q-bubble");
-    bubble.append(el("small", "", q.s), q.q); bubble.tabIndex = -1; top.append(face(q.who, 88), bubble);
-    const opts = el("div", "q-opts"), foot = el("div", "q-foot"); foot.setAttribute("aria-live", "polite");
-    q.o.forEach((text, i) => {
-      const b = el("button", "", text); b.type = "button";
-      b.addEventListener("click", () => {
-        const ok = i === q.a, buttons = [...opts.children];
-        buttons.forEach((x) => { x.disabled = true; });
-        buttons[q.a].classList.add("ok"); buttons[q.a].append(el("span", "", "✓"));
-        if (!ok) { b.classList.add("no"); b.append(el("span", "", "✕")); }
-        dots[n].className = ok ? "ok" : "no";
-        if (ok) { xp += 20; right += 1; xpEl.textContent = xp + " XP"; }
-        foot.classList.add(ok ? "ok" : "no");
-        const msg = el("div"); msg.append(el("b", "", ok ? "Correct! +20" : "Not quite, and that’s fine."), el("span", "", q.e));
-        const next = el("button", "q-next", n < questions.length - 1 ? "Continue" : "Finish"); next.type = "button";
-        next.addEventListener("click", () => { n += 1; n < questions.length ? ask(true) : done(); });
-        foot.append(msg, next); next.focus({ preventScroll: true });
-      });
-      opts.append(b);
-    });
-    quiz.append(top, opts, foot); if (focus) bubble.focus({ preventScroll: true });
-  }
-  function done() {
-    const box = el("div", "q-done"), again = el("button", "q-next", "Try again");
-    box.append(face("einstein", 130), el("h3", "", right === 3 ? "Three out of three." : right + " out of 3. Good start."), el("p", "", "There are more than 26,000 more waiting in the app."));
-    again.type = "button"; again.addEventListener("click", () => { n = xp = right = 0; xpEl.textContent = "0 XP"; dots.forEach((d) => { d.className = ""; }); ask(true); });
-    box.append(again); quiz.replaceChildren(box); again.focus({ preventScroll: true });
-  }
-  if (quiz) ask(false);
-
   // 1% curve
   const curve = $("[data-curve]");
   if (curve) {

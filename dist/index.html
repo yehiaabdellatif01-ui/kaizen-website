@@ -28,6 +28,7 @@
     <script>document.documentElement.classList.add("js")</script>
     <script src="assets/app.js" defer></script>
     <script src="assets/home.js" defer></script>
+    <script src="assets/trial.js" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://thekaizenapp.com/#org", "name": "Kaizen", "alternateName": "The Kaizen App", "url": "https://thekaizenapp.com/", "logo": "https://thekaizenapp.com/assets/kaizen-icon.png", "sameAs": ["https://apps.apple.com/us/app/kaizen-learning-with-a-twist/id6792099629", "https://play.google.com/store/apps/details?id=com.kaizen.igcse", "https://www.instagram.com/kaizen_app_/"]}, {"@type": "WebSite", "@id": "https://thekaizenapp.com/#site", "name": "Kaizen", "alternateName": ["The Kaizen App", "thekaizenapp.com"], "url": "https://thekaizenapp.com/", "publisher": {"@id": "https://thekaizenapp.com/#org"}}, {"@type": "MobileApplication", "name": "Kaizen: Learning with a Twist", "applicationCategory": "EducationalApplication", "operatingSystem": "iOS, Android", "url": "https://thekaizenapp.com/", "installUrl": ["https://apps.apple.com/us/app/kaizen-learning-with-a-twist/id6792099629", "https://play.google.com/store/apps/details?id=com.kaizen.igcse"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://thekaizenapp.com/#org"}}]}</script>
   </head>
   <body>
@@ -103,9 +104,12 @@
       </section>
 
       <section class="h-try" id="try">
-        <div class="section-shell h-try-grid">
-          <div class="h-try-copy" data-rise><h2>Go on, try three.</h2><p>Real questions from the app. No account, no download.</p><div class="h-try-score" aria-live="polite"><span data-try-dots><i></i><i></i><i></i></span><b data-try-xp>0 XP</b></div></div>
-          <div class="h-quiz" data-quiz data-rise></div>
+        <div class="section-shell" data-trial>
+          <div class="h-try-copy" data-rise><h2>Go on, try it.</h2><p>Pick a subject and answer eight different kinds of question. They all come from the app. No account, no download.</p><b class="h-try-xp" data-trial-xp aria-live="polite">0 XP</b></div>
+          <div class="h-try-grid">
+            <div class="t-subjects" data-trial-subjects role="group" aria-label="Choose a subject"></div>
+            <div class="t-main"><div class="t-types" data-trial-types role="group" aria-label="Choose a question type"></div><div class="h-quiz" data-trial-card></div></div>
+          </div>
         </div>
       </section>
 
