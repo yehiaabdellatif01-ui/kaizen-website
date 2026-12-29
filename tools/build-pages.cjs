@@ -45,7 +45,9 @@ function shell({ url, title, desc, crumbs, body, ld = [], noindex, script }) {
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/styles.css" />
     <link rel="stylesheet" href="/assets/subjects.css" />
-    <script src="/assets/app.js" defer></script>${script ? `\n    <script src="${script}" defer></script>` : ''}
+    <script>document.documentElement.classList.add("js")</script>
+    <script src="/assets/app.js" defer></script>
+    <script src="/assets/pages.js" defer></script>${script ? `\n    <script src="${script}" defer></script>` : ''}
     <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
   </head>
   <body>
@@ -78,7 +80,17 @@ ${body}
 `;
 }
 
-const hero = ({ kicker, h1, lede, stats }) => `      <section class="subject-hero section-shell">
+// Characters shown beside each page title (exported from the app into dist/assets/home/fig).
+const FACES = {
+  physics: ['newton', 'einstein'], chemistry: ['mendeleev', 'curie'], biology: ['darwin', 'ibnsina'], maths: ['alkhwarizmi', 'pythagoras'],
+  economics: ['smith', 'ibnkhaldun'], business: ['keynes', 'smith'], accounting: ['pacioli', 'lovelace'], 'computer-science': ['turing', 'hopper'],
+  'combined-science': ['curie', 'newton'], 'as-level-physics': ['tesla', 'bohr'], sat: ['feynman', 'lovelace'],
+  'bac-physics': ['alhaytham', 'newton'], 'bac-business': ['ibnkhaldun', 'keynes'], 'bac-chemistry': ['ibhayyan', 'curie'],
+};
+const faces = (ids) => `<div class="hero-faces" aria-hidden="true"><i></i>${ids.map((id) => `<img src="/assets/home/fig/${id}.svg" alt="" width="120" height="152" />`).join('')}<span><b>Correct!</b><em>+20</em></span></div>`;
+const phone = (img, alt) => `<div class="hero-faces hero-phone"><i></i><div><img src="/assets/home/${img}.webp" width="720" height="1558" alt="${e(alt)}" /></div></div>`;
+const hero = ({ kicker, h1, lede, stats, side, color }) => `      <section class="subject-hero section-shell${side ? ' has-side' : ''}"${color ? ` style="--c:${color}"` : ''}>
+        ${side || ''}
         <span class="section-kicker">${e(kicker)}</span>
         <h1>${e(h1)}</h1>
         <p class="hero-lede">${e(lede)}</p>
@@ -106,11 +118,11 @@ for (const s of subjects) {
     url: s.url, title: s.title, desc: s.desc,
     crumbs: isB ? [['Egyptian Baccalaureate', '/egyptian-baccalaureate/'], [s.short, s.url]] : isI ? [['IGCSE', '/igcse/'], [s.short, s.url]] : [['Subjects', '/subjects/'], [s.short, s.url]],
     ld: [{ '@type': 'Course', name: `${s.name} practice`, description: s.desc, url: SITE + s.url, inLanguage: 'en', provider: { '@type': 'Organization', name: 'Kaizen', url: SITE + '/' } }],
-    body: `${hero({ kicker: s.soon ? 'COMING SOON' : isB ? '2ND SECONDARY · ENGLISH' : isI ? 'IGCSE REVISION' : 'EXAM PRACTICE', h1: `${s.name} practice, one step at a time.`, lede: s.lede, stats: [[s.count, 'practice questions'], [s.levels, 'short levels'], [units.length, 'units']] })}
+    body: `${hero({ kicker: s.soon ? 'COMING SOON' : isB ? '2ND SECONDARY · ENGLISH' : isI ? 'IGCSE REVISION' : 'EXAM PRACTICE', h1: `${s.name} practice, one step at a time.`, lede: s.lede, stats: [[s.count, 'practice questions'], [s.levels, 'short levels'], [units.length, 'units']], side: faces(FACES[s.id]), color: s.color })}
       <section class="subject-block section-shell">
         <h2>Try these ${e(s.name)} questions</h2>
-        <p class="block-lede">Pick an answer in your head, then open it to check.</p>
-        <ol class="sample-list">${s.qs.map(([q, o, a, x]) => `<li><h3>${e(q)}</h3><ul>${o.map((t, i) => `<li><b>${'ABCD'[i]}</b> ${e(t)}</li>`).join('')}</ul><details><summary>Show the answer</summary><p><strong>${'ABCD'[a]}. ${e(o[a])}</strong><br />${e(x)}</p></details></li>`).join('')}</ol>
+        <p class="block-lede">Pick an answer and see why it is right.</p>
+        <ol class="sample-list" data-samples>${s.qs.map(([q, o, a, x]) => `<li data-answer="${a}"><h3>${e(q)}</h3><ul>${o.map((t, i) => `<li><b>${'ABCD'[i]}</b> ${e(t)}</li>`).join('')}</ul><details><summary>Show the answer</summary><p><strong>${'ABCD'[a]}. ${e(o[a])}</strong><br />${e(x)}</p></details></li>`).join('')}</ol>
       </section>
       <section class="subject-block section-shell">
         <h2>${e(s.name)} topics in Kaizen</h2>
@@ -138,7 +150,7 @@ ${cta(s.soon ? 'Start with Physics or Business today.' : `Start ${s.short} with 
 add({
   url: '/igcse/', title: 'IGCSE Revision App: Practice Questions by Subject', desc: 'IGCSE revision in small steps: Physics, Chemistry, Biology, Maths, Economics, Business, Accounting and Computer Science practice with an AI tutor.',
   crumbs: [['IGCSE', '/igcse/']],
-  body: `${hero({ kicker: 'IGCSE REVISION', h1: 'IGCSE revision that fits in your day.', lede: 'Choose a subject, learn one idea, answer a few questions, and see exactly which topics need more work.', stats: [['11,000+', 'practice questions'], [igcse.length, 'subjects'], [igcse.reduce((a, s) => a + s.levels, 0), 'short levels']] })}
+  body: `${hero({ kicker: 'IGCSE REVISION', h1: 'IGCSE revision that fits in your day.', side: faces(['einstein', 'curie']), color: '#C73E26', lede: 'Choose a subject, learn one idea, answer a few questions, and see exactly which topics need more work.', stats: [['11,000+', 'practice questions'], [igcse.length, 'subjects'], [igcse.reduce((a, s) => a + s.levels, 0), 'short levels']] })}
       <section class="subject-block section-shell"><h2>Choose your IGCSE subject</h2><div class="subject-grid">${igcse.map((s) => card(s)).join('')}</div></section>
       <section class="subject-block section-shell"><h2>A simple IGCSE revision plan</h2><div class="tip-grid">
         <article><span>1</span><h3>Find the gaps</h3><p>Take the Diagnostic Check on a topic before you study it. Spend your time where the marks are missing.</p></article>
@@ -156,7 +168,7 @@ const live = bac.filter((s) => !s.soon);
 add({
   url: '/egyptian-baccalaureate/', title: 'Egyptian Baccalaureate Study App – 2nd Secondary, English', desc: 'Study the Egyptian Baccalaureate (البكالوريا المصرية) in English: second secondary Physics and Business Administration, with Chemistry coming soon.',
   crumbs: [['Egyptian Baccalaureate', '/egyptian-baccalaureate/']],
-  body: `${hero({ kicker: '2ND SECONDARY · ENGLISH', h1: 'Egyptian Baccalaureate, one small step at a time.', lede: 'Second secondary subjects in English, split into short levels with practice, calculations and written answers.', stats: [['1,850+', 'practice questions live'], [live.reduce((a, s) => a + s.levels, 0), 'short levels live'], [bac.length, 'subjects built']] })}
+  body: `${hero({ kicker: '2ND SECONDARY · ENGLISH', h1: 'Egyptian Baccalaureate, one small step at a time.', side: faces(['alhaytham', 'ibnsina']), color: '#C73E26', lede: 'Second secondary subjects in English, split into short levels with practice, calculations and written answers.', stats: [['1,850+', 'practice questions live'], [live.reduce((a, s) => a + s.levels, 0), 'short levels live'], [bac.length, 'subjects built']] })}
       <section class="subject-block section-shell"><p class="arabic-line" lang="ar" dir="rtl">البكالوريا المصرية: الصف الثاني الثانوي، الفيزياء وإدارة الأعمال باللغة الإنجليزية، والكيمياء قريبًا.</p></section>
       <section class="subject-block section-shell"><h2>Choose your subject</h2><div class="subject-grid">${bac.map((s) => card(s, s.short)).join('')}</div></section>
       ${bac.map((s) => `<section class="subject-block section-shell"><h2><a href="${s.url}">${e(s.short)}</a>${s.soon ? ' <span class="soon-tag">Coming soon</span>' : ''}</h2><p class="block-lede">${topics[s.id].length} units, ${s.levels} short levels and ${s.count} questions.</p><div class="unit-grid">${topics[s.id].map((u) => `<article class="unit-card"><h3>${e(u.title)}</h3><ul>${u.topics.map((t) => `<li>${e(t)}</li>`).join('')}</ul></article>`).join('')}</div></section>`).join('\n      ')}
@@ -173,7 +185,7 @@ const G = [1, 2, 3, 4, 5, 6];
 add({
   url: '/primary-school/', title: 'Primary School Math, Science & English Practice', desc: 'Friendly practice for Grades 1 to 6 in Math, Science and English: short lessons, simple questions and progress parents can follow.',
   crumbs: [['Subjects', '/subjects/'], ['Primary school', '/primary-school/']],
-  body: `${hero({ kicker: 'GRADES 1 TO 6', h1: 'Math, Science and English for primary school.', lede: 'Short, friendly levels that children can finish in minutes. Parents can see how their child is doing.', stats: [['3,300+', 'practice questions'], [6, 'grades'], [3, 'subjects']] })}
+  body: `${hero({ kicker: 'GRADES 1 TO 6', h1: 'Math, Science and English for primary school.', side: faces(['skye', 'ace']), color: '#C77B2B', lede: 'Short, friendly levels that children can finish in minutes. Parents can see how their child is doing.', stats: [['3,300+', 'practice questions'], [6, 'grades'], [3, 'subjects']] })}
       <section class="subject-block section-shell"><h2>What each grade covers</h2><div class="unit-grid grade-grid">${G.map((g) => `<article class="unit-card"><h3>Grade ${g}</h3>${['Math', 'Science', 'English'].map((s) => `<h4>${s}</h4><p>${topics[`primary-${g}-${s}`].map((u) => e(u.title)).join(' · ')}</p>`).join('')}</article>`).join('')}</div></section>
       <section class="subject-block section-shell"><h2>Helping your child practise</h2><div class="tip-grid">
         <article><span>1</span><h3>Keep it short</h3><p>One level is enough for a day. Stop while it is still fun.</p></article>
@@ -189,7 +201,7 @@ ${cta('Five minutes. One small win.', 'Start with the grade that feels comfortab
 add({
   url: '/study-app/', title: 'AI Study App for Students: Lessons, Quizzes & Tutor', desc: 'Kaizen is an AI study app for iPhone and Android with short lessons, quizzes, smart review and an AI tutor for IGCSE, SAT, school and university.',
   crumbs: [['AI study app', '/study-app/']],
-  body: `${hero({ kicker: 'AI STUDY APP', h1: 'A study app that teaches, tests and reminds you what you forgot.', lede: 'Kaizen is an education app built on small steps. Learn one idea, practise it, get help from the AI tutor when you are stuck, and see your progress topic by topic.' })}
+  body: `${hero({ kicker: 'AI STUDY APP', h1: 'A study app that teaches, tests and reminds you what you forgot.', side: phone('tutor', 'The AI tutor in the Kaizen app, ready to explain the question on screen'), color: '#2D4A78', lede: 'Kaizen is an education app built on small steps. Learn one idea, practise it, get help from the AI tutor when you are stuck, and see your progress topic by topic.' })}
       <section class="subject-block section-shell"><h2>What the app does</h2><div class="tip-grid feature-grid">
         <article><span>💬</span><h3>AI tutor in the lesson</h3><p>Ask about the question on your screen. The tutor already knows what you are working on, so you do not have to type it out.</p></article>
         <article><span>🃏</span><h3>Short lessons first</h3><p>A few small cards teach the idea before you are asked about it.</p></article>
@@ -213,7 +225,7 @@ ${cta('Try one level today.', 'Small steps, every day. That is kaizen.')}`,
 add({
   url: '/subjects/', title: 'All Subjects: IGCSE, SAT, AS Level & Primary School', desc: 'Every subject you can study in the Kaizen app: IGCSE, Egyptian Baccalaureate, AS Level Physics, Digital SAT, primary school and more.',
   crumbs: [['Subjects', '/subjects/']],
-  body: `${hero({ kicker: 'ALL SUBJECTS', h1: 'Choose what to learn next.', lede: 'Every course is split into short levels, so there is always a next step you can finish today.' })}
+  body: `${hero({ kicker: 'ALL SUBJECTS', h1: 'Choose what to learn next.', side: phone('subjects', 'IGCSE subjects in the Kaizen app, each with its own character'), color: '#3F7A52', lede: 'Every course is split into short levels, so there is always a next step you can finish today.' })}
       <section class="subject-block section-shell"><h2><a href="/igcse/">IGCSE</a></h2><div class="subject-grid">${igcse.map((s) => card(s)).join('')}</div></section>
       <section class="subject-block section-shell"><h2><a href="/egyptian-baccalaureate/">Egyptian Baccalaureate</a></h2><div class="subject-grid">${bac.map((s) => card(s, s.short)).join('')}</div></section>
       <section class="subject-block section-shell"><h2>AS Level and SAT</h2><div class="subject-grid">${card(as)}${card(sat)}</div></section>

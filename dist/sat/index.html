@@ -24,7 +24,9 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/styles.css" />
     <link rel="stylesheet" href="/assets/subjects.css" />
+    <script>document.documentElement.classList.add("js")</script>
     <script src="/assets/app.js" defer></script>
+    <script src="/assets/pages.js" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thekaizenapp.com/"},{"@type":"ListItem","position":2,"name":"Subjects","item":"https://thekaizenapp.com/subjects/"},{"@type":"ListItem","position":3,"name":"Digital SAT","item":"https://thekaizenapp.com/sat/"}]},{"@type":"Course","name":"Digital SAT practice","description":"Prepare for the Digital SAT with short lessons and 950+ practice questions in Math, Reading and Writing, plus an AI tutor and progress reports.","url":"https://thekaizenapp.com/sat/","inLanguage":"en","provider":{"@type":"Organization","name":"Kaizen","url":"https://thekaizenapp.com/"}}]}</script>
   </head>
   <body>
@@ -44,7 +46,8 @@
     </header>
     <main id="main" class="subject-main">
       <nav class="crumbs section-shell" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><a href="/subjects/">Subjects</a><i aria-hidden="true">/</i><span aria-current="page">Digital SAT</span></nav>
-      <section class="subject-hero section-shell">
+      <section class="subject-hero section-shell has-side" style="--c:#C73E26">
+        <div class="hero-faces" aria-hidden="true"><i></i><img src="/assets/home/fig/feynman.svg" alt="" width="120" height="152" /><img src="/assets/home/fig/lovelace.svg" alt="" width="120" height="152" /><span><b>Correct!</b><em>+20</em></span></div>
         <span class="section-kicker">EXAM PRACTICE</span>
         <h1>Digital SAT practice, one step at a time.</h1>
         <p class="hero-lede">Digital SAT prep in small steps. Learn one skill, practise it, then mix skills together as you would on test day.</p>
@@ -56,8 +59,8 @@
       </section>
       <section class="subject-block section-shell">
         <h2>Try these Digital SAT questions</h2>
-        <p class="block-lede">Pick an answer in your head, then open it to check.</p>
-        <ol class="sample-list"><li><h3>The points (1, 3), (3, 7) and (10, t) lie on the same line. What is t?</h3><ul><li><b>A</b> 17</li><li><b>B</b> 20</li><li><b>C</b> 21</li><li><b>D</b> 23</li></ul><details><summary>Show the answer</summary><p><strong>C. 21</strong><br />The slope is (7 − 3)/(3 − 1) = 2. From x = 1 to x = 10 is 9 steps, so t = 3 + 18 = 21.</p></details></li><li><h3>N = 500(1.2)ᵗ models bacteria after t hours. What does 500 represent?</h3><ul><li><b>A</b> The growth rate</li><li><b>B</b> The number at the start</li><li><b>C</b> The increase each hour</li><li><b>D</b> The number after 1 hour</li></ul><details><summary>Show the answer</summary><p><strong>B. The number at the start</strong><br />At t = 0 the factor is 1, so N = 500.</p></details></li><li><h3>If (x + 3)² − (x − 3)² = 60, what is x?</h3><ul><li><b>A</b> 2.5</li><li><b>B</b> 5</li><li><b>C</b> 10</li><li><b>D</b> 30</li></ul><details><summary>Show the answer</summary><p><strong>B. 5</strong><br />The squares cancel and leave 12x = 60, so x = 5.</p></details></li><li><h3>A triangle has angles (2x + 10)°, (3x − 5)° and (x + 25)°. What is x?</h3><ul><li><b>A</b> 25</li><li><b>B</b> 30</li><li><b>C</b> 35</li><li><b>D</b> 60</li></ul><details><summary>Show the answer</summary><p><strong>A. 25</strong><br />The angles add to 6x + 30 = 180, so x = 25.</p></details></li></ol>
+        <p class="block-lede">Pick an answer and see why it is right.</p>
+        <ol class="sample-list" data-samples><li data-answer="2"><h3>The points (1, 3), (3, 7) and (10, t) lie on the same line. What is t?</h3><ul><li><b>A</b> 17</li><li><b>B</b> 20</li><li><b>C</b> 21</li><li><b>D</b> 23</li></ul><details><summary>Show the answer</summary><p><strong>C. 21</strong><br />The slope is (7 − 3)/(3 − 1) = 2. From x = 1 to x = 10 is 9 steps, so t = 3 + 18 = 21.</p></details></li><li data-answer="1"><h3>N = 500(1.2)ᵗ models bacteria after t hours. What does 500 represent?</h3><ul><li><b>A</b> The growth rate</li><li><b>B</b> The number at the start</li><li><b>C</b> The increase each hour</li><li><b>D</b> The number after 1 hour</li></ul><details><summary>Show the answer</summary><p><strong>B. The number at the start</strong><br />At t = 0 the factor is 1, so N = 500.</p></details></li><li data-answer="1"><h3>If (x + 3)² − (x − 3)² = 60, what is x?</h3><ul><li><b>A</b> 2.5</li><li><b>B</b> 5</li><li><b>C</b> 10</li><li><b>D</b> 30</li></ul><details><summary>Show the answer</summary><p><strong>B. 5</strong><br />The squares cancel and leave 12x = 60, so x = 5.</p></details></li><li data-answer="0"><h3>A triangle has angles (2x + 10)°, (3x − 5)° and (x + 25)°. What is x?</h3><ul><li><b>A</b> 25</li><li><b>B</b> 30</li><li><b>C</b> 35</li><li><b>D</b> 60</li></ul><details><summary>Show the answer</summary><p><strong>A. 25</strong><br />The angles add to 6x + 30 = 180, so x = 25.</p></details></li></ol>
       </section>
       <section class="subject-block section-shell">
         <h2>Digital SAT topics in Kaizen</h2>

@@ -24,7 +24,9 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/styles.css" />
     <link rel="stylesheet" href="/assets/subjects.css" />
+    <script>document.documentElement.classList.add("js")</script>
     <script src="/assets/app.js" defer></script>
+    <script src="/assets/pages.js" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thekaizenapp.com/"},{"@type":"ListItem","position":2,"name":"IGCSE","item":"https://thekaizenapp.com/igcse/"},{"@type":"ListItem","position":3,"name":"Computer Science","item":"https://thekaizenapp.com/igcse/computer-science/"}]},{"@type":"Course","name":"IGCSE Computer Science practice","description":"Revise IGCSE Computer Science 0478 with short lessons and 800+ practice questions on binary, networks, pseudocode, SQL and logic gates.","url":"https://thekaizenapp.com/igcse/computer-science/","inLanguage":"en","provider":{"@type":"Organization","name":"Kaizen","url":"https://thekaizenapp.com/"}}]}</script>
   </head>
   <body>
@@ -44,7 +46,8 @@
     </header>
     <main id="main" class="subject-main">
       <nav class="crumbs section-shell" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><a href="/igcse/">IGCSE</a><i aria-hidden="true">/</i><span aria-current="page">Computer Science</span></nav>
-      <section class="subject-hero section-shell">
+      <section class="subject-hero section-shell has-side" style="--c:#27566B">
+        <div class="hero-faces" aria-hidden="true"><i></i><img src="/assets/home/fig/turing.svg" alt="" width="120" height="152" /><img src="/assets/home/fig/hopper.svg" alt="" width="120" height="152" /><span><b>Correct!</b><em>+20</em></span></div>
         <span class="section-kicker">IGCSE REVISION</span>
         <h1>IGCSE Computer Science practice, one step at a time.</h1>
         <p class="hero-lede">IGCSE Computer Science (0478), from binary to pseudocode. Short levels for the theory, plus trace tables and code-reading practice.</p>
@@ -56,8 +59,8 @@
       </section>
       <section class="subject-block section-shell">
         <h2>Try these IGCSE Computer Science questions</h2>
-        <p class="block-lede">Pick an answer in your head, then open it to check.</p>
-        <ol class="sample-list"><li><h3>An 8-bit two’s complement number starts with 1. What do you know about it?</h3><ul><li><b>A</b> It is zero</li><li><b>B</b> It is positive</li><li><b>C</b> It is negative</li><li><b>D</b> It has overflowed</li></ul><details><summary>Show the answer</summary><p><strong>C. It is negative</strong><br />In 8-bit two’s complement the first bit is worth −128, so the number must be negative.</p></details></li><li><h3>The byte 10110101 arrives at a computer using even parity. Is there an error?</h3><ul><li><b>A</b> No, it has an even number of 1s</li><li><b>B</b> Yes, it has an odd number of 1s</li><li><b>C</b> Yes, it is too long</li><li><b>D</b> You cannot tell</li></ul><details><summary>Show the answer</summary><p><strong>B. Yes, it has an odd number of 1s</strong><br />There are five 1s. Even parity needs an even number, so a bit changed during transmission.</p></details></li><li><h3>A user types the correct web address of their bank but lands on a fake site. Which attack is this?</h3><ul><li><b>A</b> Phishing</li><li><b>B</b> Pharming</li><li><b>C</b> DDoS</li><li><b>D</b> Brute force</li></ul><details><summary>Show the answer</summary><p><strong>B. Pharming</strong><br />Pharming redirects the user even with the right address. Phishing relies on a fake message or link.</p></details></li><li><h3>A NAND gate has inputs A = 0 and B = 1. What is the output?</h3><ul><li><b>A</b> 0</li><li><b>B</b> 1</li><li><b>C</b> Undefined</li><li><b>D</b> An error</li></ul><details><summary>Show the answer</summary><p><strong>B. 1</strong><br />AND would give 0. NAND is the opposite, so the output is 1.</p></details></li></ol>
+        <p class="block-lede">Pick an answer and see why it is right.</p>
+        <ol class="sample-list" data-samples><li data-answer="2"><h3>An 8-bit two’s complement number starts with 1. What do you know about it?</h3><ul><li><b>A</b> It is zero</li><li><b>B</b> It is positive</li><li><b>C</b> It is negative</li><li><b>D</b> It has overflowed</li></ul><details><summary>Show the answer</summary><p><strong>C. It is negative</strong><br />In 8-bit two’s complement the first bit is worth −128, so the number must be negative.</p></details></li><li data-answer="1"><h3>The byte 10110101 arrives at a computer using even parity. Is there an error?</h3><ul><li><b>A</b> No, it has an even number of 1s</li><li><b>B</b> Yes, it has an odd number of 1s</li><li><b>C</b> Yes, it is too long</li><li><b>D</b> You cannot tell</li></ul><details><summary>Show the answer</summary><p><strong>B. Yes, it has an odd number of 1s</strong><br />There are five 1s. Even parity needs an even number, so a bit changed during transmission.</p></details></li><li data-answer="1"><h3>A user types the correct web address of their bank but lands on a fake site. Which attack is this?</h3><ul><li><b>A</b> Phishing</li><li><b>B</b> Pharming</li><li><b>C</b> DDoS</li><li><b>D</b> Brute force</li></ul><details><summary>Show the answer</summary><p><strong>B. Pharming</strong><br />Pharming redirects the user even with the right address. Phishing relies on a fake message or link.</p></details></li><li data-answer="1"><h3>A NAND gate has inputs A = 0 and B = 1. What is the output?</h3><ul><li><b>A</b> 0</li><li><b>B</b> 1</li><li><b>C</b> Undefined</li><li><b>D</b> An error</li></ul><details><summary>Show the answer</summary><p><strong>B. 1</strong><br />AND would give 0. NAND is the opposite, so the output is 1.</p></details></li></ol>
       </section>
       <section class="subject-block section-shell">
         <h2>IGCSE Computer Science topics in Kaizen</h2>

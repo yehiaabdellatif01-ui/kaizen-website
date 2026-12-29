@@ -24,7 +24,9 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/styles.css" />
     <link rel="stylesheet" href="/assets/subjects.css" />
+    <script>document.documentElement.classList.add("js")</script>
     <script src="/assets/app.js" defer></script>
+    <script src="/assets/pages.js" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thekaizenapp.com/"},{"@type":"ListItem","position":2,"name":"IGCSE","item":"https://thekaizenapp.com/igcse/"}]}]}</script>
   </head>
   <body>
@@ -44,7 +46,8 @@
     </header>
     <main id="main" class="subject-main">
       <nav class="crumbs section-shell" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><span aria-current="page">IGCSE</span></nav>
-      <section class="subject-hero section-shell">
+      <section class="subject-hero section-shell has-side" style="--c:#C73E26">
+        <div class="hero-faces" aria-hidden="true"><i></i><img src="/assets/home/fig/einstein.svg" alt="" width="120" height="152" /><img src="/assets/home/fig/curie.svg" alt="" width="120" height="152" /><span><b>Correct!</b><em>+20</em></span></div>
         <span class="section-kicker">IGCSE REVISION</span>
         <h1>IGCSE revision that fits in your day.</h1>
         <p class="hero-lede">Choose a subject, learn one idea, answer a few questions, and see exactly which topics need more work.</p>

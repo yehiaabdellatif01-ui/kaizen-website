@@ -24,7 +24,9 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/styles.css" />
     <link rel="stylesheet" href="/assets/subjects.css" />
+    <script>document.documentElement.classList.add("js")</script>
     <script src="/assets/app.js" defer></script>
+    <script src="/assets/pages.js" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thekaizenapp.com/"},{"@type":"ListItem","position":2,"name":"AI study app","item":"https://thekaizenapp.com/study-app/"}]}]}</script>
   </head>
   <body>
@@ -44,7 +46,8 @@
     </header>
     <main id="main" class="subject-main">
       <nav class="crumbs section-shell" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><span aria-current="page">AI study app</span></nav>
-      <section class="subject-hero section-shell">
+      <section class="subject-hero section-shell has-side" style="--c:#2D4A78">
+        <div class="hero-faces hero-phone"><i></i><div><img src="/assets/home/tutor.webp" width="720" height="1558" alt="The AI tutor in the Kaizen app, ready to explain the question on screen" /></div></div>
         <span class="section-kicker">AI STUDY APP</span>
         <h1>A study app that teaches, tests and reminds you what you forgot.</h1>
         <p class="hero-lede">Kaizen is an education app built on small steps. Learn one idea, practise it, get help from the AI tutor when you are stuck, and see your progress topic by topic.</p>

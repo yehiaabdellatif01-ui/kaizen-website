@@ -24,7 +24,9 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/styles.css" />
     <link rel="stylesheet" href="/assets/subjects.css" />
+    <script>document.documentElement.classList.add("js")</script>
     <script src="/assets/app.js" defer></script>
+    <script src="/assets/pages.js" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thekaizenapp.com/"},{"@type":"ListItem","position":2,"name":"IGCSE","item":"https://thekaizenapp.com/igcse/"},{"@type":"ListItem","position":3,"name":"Combined Science","item":"https://thekaizenapp.com/igcse/combined-science/"}]},{"@type":"Course","name":"IGCSE Combined Science practice","description":"Revise IGCSE Combined Science 0653: biology, chemistry and physics in one course, with short lessons and 1,200+ practice questions.","url":"https://thekaizenapp.com/igcse/combined-science/","inLanguage":"en","provider":{"@type":"Organization","name":"Kaizen","url":"https://thekaizenapp.com/"}}]}</script>
   </head>
   <body>
@@ -44,7 +46,8 @@
     </header>
     <main id="main" class="subject-main">
       <nav class="crumbs section-shell" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><a href="/igcse/">IGCSE</a><i aria-hidden="true">/</i><span aria-current="page">Combined Science</span></nav>
-      <section class="subject-hero section-shell">
+      <section class="subject-hero section-shell has-side" style="--c:#2E8B6F">
+        <div class="hero-faces" aria-hidden="true"><i></i><img src="/assets/home/fig/curie.svg" alt="" width="120" height="152" /><img src="/assets/home/fig/newton.svg" alt="" width="120" height="152" /><span><b>Correct!</b><em>+20</em></span></div>
         <span class="section-kicker">IGCSE REVISION</span>
         <h1>IGCSE Combined Science practice, one step at a time.</h1>
         <p class="hero-lede">IGCSE Combined Science (0653) puts three sciences in one exam. Kaizen keeps them in one path, so you can switch subjects without losing track.</p>
@@ -56,8 +59,8 @@
       </section>
       <section class="subject-block section-shell">
         <h2>Try these IGCSE Combined Science questions</h2>
-        <p class="block-lede">Pick an answer in your head, then open it to check.</p>
-        <ol class="sample-list"><li><h3>Removing urea from the body is an example of…</h3><ul><li><b>A</b> Egestion</li><li><b>B</b> Excretion</li><li><b>C</b> Nutrition</li><li><b>D</b> Growth</li></ul><details><summary>Show the answer</summary><p><strong>B. Excretion</strong><br />Excretion removes waste made by metabolism. Egestion removes undigested food.</p></details></li><li><h3>Iodine solution is added to food and turns blue-black. What is present?</h3><ul><li><b>A</b> Protein</li><li><b>B</b> Starch</li><li><b>C</b> Fat</li><li><b>D</b> Reducing sugar</li></ul><details><summary>Show the answer</summary><p><strong>B. Starch</strong><br />Blue-black with iodine solution is the positive result for starch.</p></details></li><li><h3>A plant in bright light and warm air has very little carbon dioxide. What limits photosynthesis?</h3><ul><li><b>A</b> Light</li><li><b>B</b> Temperature</li><li><b>C</b> Carbon dioxide</li><li><b>D</b> Oxygen</li></ul><details><summary>Show the answer</summary><p><strong>C. Carbon dioxide</strong><br />The limiting factor is the one in shortest supply.</p></details></li><li><h3>What happens to a plant cell placed in pure water?</h3><ul><li><b>A</b> It becomes turgid</li><li><b>B</b> It bursts</li><li><b>C</b> It becomes flaccid</li><li><b>D</b> Nothing</li></ul><details><summary>Show the answer</summary><p><strong>A. It becomes turgid</strong><br />Water enters by osmosis. The cell wall stops the cell from bursting, so it becomes firm.</p></details></li></ol>
+        <p class="block-lede">Pick an answer and see why it is right.</p>
+        <ol class="sample-list" data-samples><li data-answer="1"><h3>Removing urea from the body is an example of…</h3><ul><li><b>A</b> Egestion</li><li><b>B</b> Excretion</li><li><b>C</b> Nutrition</li><li><b>D</b> Growth</li></ul><details><summary>Show the answer</summary><p><strong>B. Excretion</strong><br />Excretion removes waste made by metabolism. Egestion removes undigested food.</p></details></li><li data-answer="1"><h3>Iodine solution is added to food and turns blue-black. What is present?</h3><ul><li><b>A</b> Protein</li><li><b>B</b> Starch</li><li><b>C</b> Fat</li><li><b>D</b> Reducing sugar</li></ul><details><summary>Show the answer</summary><p><strong>B. Starch</strong><br />Blue-black with iodine solution is the positive result for starch.</p></details></li><li data-answer="2"><h3>A plant in bright light and warm air has very little carbon dioxide. What limits photosynthesis?</h3><ul><li><b>A</b> Light</li><li><b>B</b> Temperature</li><li><b>C</b> Carbon dioxide</li><li><b>D</b> Oxygen</li></ul><details><summary>Show the answer</summary><p><strong>C. Carbon dioxide</strong><br />The limiting factor is the one in shortest supply.</p></details></li><li data-answer="0"><h3>What happens to a plant cell placed in pure water?</h3><ul><li><b>A</b> It becomes turgid</li><li><b>B</b> It bursts</li><li><b>C</b> It becomes flaccid</li><li><b>D</b> Nothing</li></ul><details><summary>Show the answer</summary><p><strong>A. It becomes turgid</strong><br />Water enters by osmosis. The cell wall stops the cell from bursting, so it becomes firm.</p></details></li></ol>
       </section>
       <section class="subject-block section-shell">
         <h2>IGCSE Combined Science topics in Kaizen</h2>
