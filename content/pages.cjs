@@ -188,4 +188,55 @@ module.exports.subjects = [
       ['A triangle has angles (2x + 10)°, (3x − 5)° and (x + 25)°. What is x?', ['25', '30', '35', '60'], 0, 'The angles add to 6x + 30 = 180, so x = 25.'],
     ],
   },
+  {
+    id: 'bac-physics', url: '/egyptian-baccalaureate/physics/', name: 'Egyptian Baccalaureate Physics', short: 'Physics', icon: '⚛️', color: '#2D4A78', count: '960+', levels: 60,
+    title: 'Egyptian Baccalaureate Physics (English) – 2nd Secondary',
+    desc: 'Second secondary Physics in English for the Egyptian Baccalaureate: 7 units, 60 short levels and 960+ practice questions in the Kaizen study app.',
+    lede: 'Second secondary Physics in English, from projectile motion to quantum physics. Each lesson becomes a short level with practice, calculations and written answers.',
+    tips: [
+      ['Draw it first', 'Projectiles, forces and circuits are easier once you have a labelled sketch. Mark directions before you write an equation.'],
+      ['Write the law, then the numbers', 'State the equation, substitute with units, then answer. It keeps long calculations tidy and easy to check.'],
+      ['Practise explaining in English', 'Say the definition out loud, then write it in one sentence. Written answers need clear wording, not only the right idea.'],
+    ],
+    qs: [
+      ['In a vertical circle on a string, where is the ball fastest?', ['At the side', 'At the bottom', 'At the top', 'The speed is the same everywhere'], 1, 'At the bottom the ball has lost the most height, so the most potential energy has become kinetic energy.'],
+      ['The molecules of a gas move twice as fast. What happens to the pressure on the walls?', ['It halves', 'It doubles', 'It stays the same', 'It becomes four times as big'], 3, 'The hits are harder and more frequent. Pressure depends on the square of the speed, so 2² = 4.'],
+      ['A listener runs towards a source that is not moving. What happens to the wavelength in the air?', ['It gets shorter', 'It gets longer', 'It becomes zero', 'It does not change'], 3, 'The source sets the wavelength. The listener only meets the wave crests more often, so the pitch sounds higher.'],
+      ['When is the force on a current in a magnetic field greatest?', ['When they are parallel', 'When they are opposite', 'At 30°', 'When they are perpendicular'], 3, 'F = BIL sin θ, and sin θ is largest, equal to 1, at 90°.'],
+    ],
+  },
+  {
+    id: 'bac-business', url: '/egyptian-baccalaureate/business/', name: 'Egyptian Baccalaureate Business Administration', short: 'Business Administration', icon: '💼', color: '#5B4A8F', count: '890+', levels: 56,
+    title: 'Egyptian Baccalaureate Business Administration (English)',
+    desc: 'Second secondary Business Administration in English for the Egyptian Baccalaureate: 11 units, 56 short levels and 890+ practice questions.',
+    lede: 'Second secondary Business Administration in English. Learn the terms, apply them to real situations, and practise justifying a decision.',
+    tips: [
+      ['Learn terms in pairs', 'Fixed and variable costs, needs and wants, primary and secondary stakeholders. Knowing the difference is half the answer.'],
+      ['Justify every choice', 'Give your judgement, the reason, and the evidence from the case. One without the others is an unfinished answer.'],
+      ['Practise break-even', 'Do a few break-even and cash flow calculations each week, then explain in words what the number means for the owner.'],
+    ],
+    qs: [
+      ['What is the liability of a sole trader?', ['Zero', 'Limited', 'Shared with directors', 'Unlimited'], 3, 'The owner and the business are the same in law, so personal belongings can be used to pay business debts.'],
+      ['A bakery makes 50 croissants, then switches to 50 muffins. Which production method is this?', ['Flow production', 'Job production', 'Primary production', 'Batch production'], 3, 'Identical items are made together in groups, then the equipment is changed for the next group.'],
+      ['More people exercise at home with apps instead of going to studios. Which external factor is this mainly?', ['Social', 'Economic', 'Political', 'Environmental'], 0, 'It is a change in how people live, although technology makes it possible.'],
+      ['In Herzberg’s theory, what is pay?', ['A segment', 'A motivator', 'A hygiene factor', 'A strength'], 2, 'Fair pay prevents dissatisfaction. On its own it does not create lasting motivation.'],
+    ],
+  },
+  {
+    id: 'bac-chemistry', url: '/egyptian-baccalaureate/chemistry/', name: 'Egyptian Baccalaureate Chemistry', short: 'Chemistry', icon: '🧪', color: '#2E8B6F', count: '990+', levels: 64, soon: true,
+    title: 'Egyptian Baccalaureate Chemistry (English) – Coming Soon',
+    desc: 'Second secondary Chemistry in English for the Egyptian Baccalaureate, coming soon to Kaizen: 4 units, 64 short levels and 990+ practice questions.',
+    lede: 'Second secondary Chemistry in English is written and on its way to the app. See the full list of topics and try some questions now.',
+    tips: [
+      ['Start with the particles', 'Boiling points, vapour pressure and gas laws all make sense once you can picture what the particles are doing.'],
+      ['Build a reaction map', 'In organic chemistry, draw arrows between alkenes, alcohols, aldehydes, acids and esters. Add the reagent to each arrow.'],
+      ['Learn colours and precipitates early', 'Tests for metal ions are quick marks. Review a few each day instead of all at once.'],
+    ],
+    qs: [
+      ['Which 0.1 mol/kg solution has the highest boiling point?', ['CaCl₂', 'Glucose', 'NaCl', 'Al₂(SO₄)₃'], 3, 'Boiling point rises with the number of dissolved particles. Al₂(SO₄)₃ gives five ions from each formula unit.'],
+      ['A cucumber shrinks in strong salt water. Why?', ['Water moves out by osmosis', 'Water evaporates', 'Water moves in by osmosis', 'Water reacts with the salt'], 0, 'Water passes through the membranes towards the more concentrated solution outside.'],
+      ['What forms when ethene reacts with bromine?', ['1,2-dibromoethane', '1,1-dibromoethane', 'Bromoethane', 'Ethyne'], 0, 'One bromine atom adds to each carbon of the double bond.'],
+      ['Why is carbon monoxide dangerous?', ['It is acidic', 'It is heavy', 'It has a strong smell', 'It binds strongly to haemoglobin'], 3, 'Once carbon monoxide is attached, haemoglobin can carry less oxygen around the body.'],
+    ],
+  },
 ];

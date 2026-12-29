@@ -1362,6 +1362,256 @@
    ]
   }
  ],
+ "bac-physics": [
+  {
+   "title": "Mechanics",
+   "topics": [
+    "Velocity Vectors and Relative Velocity",
+    "Horizontal Projectile Motion",
+    "Projectile Motion at an Angle",
+    "Moment of a Force",
+    "Equilibrium of Forces",
+    "Power and Efficiency",
+    "Momentum and Impulse",
+    "The Law of Conservation of Momentum",
+    "Momentum and Mechanical Energy",
+    "Uniform Circular Motion and Centripetal Force",
+    "Circular Motion: Horizontal and Vertical",
+    "Kepler's Laws and Universal Gravitation"
+   ]
+  },
+  {
+   "title": "Oscillations and Waves",
+   "topics": [
+    "Simple Harmonic Motion",
+    "The Mass–Spring Oscillator",
+    "The Simple Pendulum",
+    "Sine Waves",
+    "Wave Interference and Standing Waves",
+    "Refraction of Waves",
+    "Interference of Sound",
+    "The Doppler Effect",
+    "Refraction and Total Internal Reflection of Light",
+    "Lenses and Images",
+    "Young's Double-Slit Experiment"
+   ]
+  },
+  {
+   "title": "Gases and Heat",
+   "topics": [
+    "Boyle-Charles's Law",
+    "Equation of State for an Ideal Gas",
+    "Motion of Gas Molecules",
+    "Internal Energy of a Gas",
+    "Changes in the State of a Gas: Heat and Work",
+    "Molar Heat Capacity"
+   ]
+  },
+  {
+   "title": "Static Electricity",
+   "topics": [
+    "Coulomb's Law",
+    "Electric Field",
+    "Electric Potential",
+    "Uniform Electric Field and Potential Difference",
+    "Motion of Charges in an Electric Field",
+    "Capacitor"
+   ]
+  },
+  {
+   "title": "Electric Current and Circuits",
+   "topics": [
+    "Resistors, Ohm's Law and Power",
+    "Ammeter and Voltmeter",
+    "Kirchhoff's Laws"
+   ]
+  },
+  {
+   "title": "Magnetism and Electromagnetic Induction",
+   "topics": [
+    "Magnetic Field Created by a Current",
+    "Force on a Current in a Magnetic Field",
+    "Motion of Charged Particles in a Magnetic Field",
+    "Electromagnetic Induction",
+    "Self-Induction"
+   ]
+  },
+  {
+   "title": "The Quantum Nature of Light and Matter",
+   "topics": [
+    "Particle Nature of Light",
+    "X-Rays",
+    "Matter Waves"
+   ]
+  }
+ ],
+ "bac-business": [
+  {
+   "title": "Introduction to Business & Purpose",
+   "topics": [
+    "Hobby or Business?",
+    "Needs, Wants, Goods and Services",
+    "Stakeholders and Impact",
+    "Sectors of Industry and Value Creation"
+   ]
+  },
+  {
+   "title": "Types of Business Organizations",
+   "topics": [
+    "Sole Trader",
+    "Partnership",
+    "Company",
+    "Choosing a Structure"
+   ]
+  },
+  {
+   "title": "Business Objectives & Stakeholders",
+   "topics": [
+    "Business Objectives",
+    "Primary and Secondary Stakeholders",
+    "Ethics and Social Responsibility"
+   ]
+  },
+  {
+   "title": "External & Internal Environment",
+   "topics": [
+    "Internal Factors",
+    "External Factors: PESTEL",
+    "Opportunities and Threats"
+   ]
+  },
+  {
+   "title": "Management & Leadership",
+   "topics": [
+    "The Four Functions of Management",
+    "Leadership Styles",
+    "Decision-Making in Management"
+   ]
+  },
+  {
+   "title": "Marketing",
+   "topics": [
+    "Market Research",
+    "Segmentation and Targeting",
+    "The Marketing Mix (4Ps)"
+   ]
+  },
+  {
+   "title": "Operations Management",
+   "topics": [
+    "Production Methods",
+    "Productivity, Quality and Scale",
+    "Supply Chain and Cost Control"
+   ]
+  },
+  {
+   "title": "Human Resource Management",
+   "topics": [
+    "Recruitment, Selection and Training",
+    "Motivation: Maslow's Hierarchy",
+    "Motivation: Herzberg's Two Factors",
+    "Performance Management"
+   ]
+  },
+  {
+   "title": "Finance & Business Performance",
+   "topics": [
+    "Revenue, Costs and Profit",
+    "Break-Even: Calculating",
+    "Break-Even: Changes and Meaning",
+    "Cash Flow, Budgets and Tax"
+   ]
+  },
+  {
+   "title": "Strategy, Analysis & Decision-Making",
+   "topics": [
+    "SWOT Analysis",
+    "Decision Frameworks and Risk",
+    "Limits of Data and Strategic Thinking"
+   ]
+  },
+  {
+   "title": "Exam Skills: Justify & Reason",
+   "topics": [
+    "Judgment, Reasoning, Evidence",
+    "JRE Practice Across the Course"
+   ]
+  }
+ ],
+ "bac-chemistry": [
+  {
+   "title": "States of Matter",
+   "topics": [
+    "Changes of State",
+    "Vapour–Liquid Equilibrium and Vapour Pressure",
+    "Phase Diagrams",
+    "Gas Laws",
+    "The Ideal Gas Equation",
+    "Total Pressure and Partial Pressure",
+    "Ideal Gas and Real Gas",
+    "Properties of Solutions",
+    "Boiling Point Elevation and Freezing Point Depression",
+    "Osmotic Pressure",
+    "Colloids",
+    "Structure of Metallic Crystals",
+    "Structure of Ionic Crystals"
+   ]
+  },
+  {
+   "title": "Change and Equilibrium of Matter",
+   "topics": [
+    "Chemical Reactions and Enthalpy Changes",
+    "Hess's Law",
+    "Electrochemical Cells (1): the Daniell Cell",
+    "Electrochemical Cells (2): Various Cells",
+    "Electrolysis (1): Reactions at Electrodes",
+    "Electrolysis (2): Quantity of Electricity",
+    "Rate of Reaction",
+    "Factors Affecting the Rate of Reaction",
+    "Chemical Equilibrium",
+    "Le Chatelier's Principle",
+    "Ionisation Equilibrium and pH",
+    "Salts and Aqueous Solutions",
+    "Solubility Product"
+   ]
+  },
+  {
+   "title": "Inorganic Substances",
+   "topics": [
+    "Hydrogen and Noble Gases",
+    "Halogens and Their Compounds",
+    "Oxygen, Sulfur and Their Compounds",
+    "Nitrogen, Phosphorus and Their Compounds",
+    "Carbon, Silicon and Their Compounds",
+    "Alkali Metals and Their Compounds",
+    "Alkaline Earth Metals and Their Compounds",
+    "Aluminium, Zinc, Tin and Lead",
+    "Transition Elements (1): Iron, Copper, Silver",
+    "Transition Elements (2): Gold, Chromium, Manganese",
+    "Precipitation Reactions and Separation of Metal Ions"
+   ]
+  },
+  {
+   "title": "Organic Compounds",
+   "topics": [
+    "Covalent Bonds",
+    "Characteristics and Structures of Organic Compounds",
+    "Determination of Structural Formulas",
+    "Saturated Hydrocarbons (Alkanes)",
+    "Unsaturated Hydrocarbons (1): Alkenes",
+    "Unsaturated Hydrocarbons (2): Alkynes",
+    "Alcohols and Ethers",
+    "Aldehydes and Ketones",
+    "Carboxylic Acids and Enantiomers",
+    "Esters",
+    "Fats, Oils and Soap",
+    "Aromatic Hydrocarbons",
+    "Phenols and Aromatic Carboxylic Acids",
+    "Aromatic Amines and Azo Compounds",
+    "Separation of Aromatic Compounds"
+   ]
+  }
+ ],
  "primary-1-Math": [
   {
    "title": "Numbers to 100",

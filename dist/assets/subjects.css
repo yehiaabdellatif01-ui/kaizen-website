@@ -74,6 +74,8 @@ summary:focus-visible, .subject-card:focus-visible, .crumbs a:focus-visible { ou
 .legal table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px; }
 .legal th, .legal td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
 .legal th { background: var(--card); }
+.arabic-line { max-width: 760px; margin: 0; padding: 18px 22px; border-radius: 16px; background: var(--red-soft); font-family: "Geeza Pro", "Noto Naskh Arabic", Tahoma, sans-serif; font-size: 20px; line-height: 1.8; }
+.soon-tag { display: inline-block; margin-left: 8px; padding: 5px 12px; border-radius: 999px; background: var(--red-soft); color: var(--red); font-size: 14px; letter-spacing: 0; vertical-align: middle; }
 @media (max-width: 980px) {
   .unit-grid { columns: 2; }
   .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
