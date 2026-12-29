@@ -31,7 +31,7 @@ const UI = {
     legal: 'كايزن. جميع الحقوق محفوظة. IGCSE وSAT علامتان تجاريتان لأصحابهما، ولا علاقة لهم بكايزن ولا يرعونه.' },
 };
 
-function shell({ url, title, desc, crumbs, body, ld = [], noindex, script, lang = 'en' }) {
+function shell({ url, title, desc, crumbs, body, ld = [], noindex, script, plain, lang = 'en' }) {
   const ui = UI[lang], pair = twin[url], other = pair && (lang === 'ar' ? pair.en : pair.url);
   const here = (u) => (u === url || (u === '/igcse/' && url.startsWith('/igcse/')) ? ' aria-current="page"' : '');
   const trail = url === '/ar/' ? [[ui.home, ui.root]] : [[ui.home, ui.root], ...crumbs];
@@ -65,20 +65,20 @@ function shell({ url, title, desc, crumbs, body, ld = [], noindex, script, lang 
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900${lang === 'ar' ? '&family=Cairo:wght@400;600;700;800;900' : ''}&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/styles.css" />
     <link rel="stylesheet" href="/assets/subjects.css" />
-    <script>document.documentElement.classList.add("js")</script>
+${plain ? '' : `    <script>document.documentElement.classList.add("js")</script>
     <script src="/assets/app.js" defer></script>
     <script src="/assets/pages.js" defer></script>${script ? `\n    <script src="${script}" defer></script>` : ''}
-    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
+`}    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
   </head>
   <body>
     <a class="skip-link" href="#main">${ui.skip}</a>
     <header class="site-header">
       <a class="brand" href="${ui.root}" aria-label="Kaizen"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">Kaizen</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><span class="sr-only">${ui.menu}</span></button>
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+${plain ? '' : `      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><span class="sr-only">${ui.menu}</span></button>
+`}      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         ${ui.nav.map(([u, n]) => `<a href="${u}"${here(u)}>${n}</a>`).join('\n        ')}
-        ${other ? `<a href="${other}" lang="${lang === 'ar' ? 'en' : 'ar'}" hreflang="${lang === 'ar' ? 'en' : 'ar'}">${lang === 'ar' ? 'English' : 'العربية'}</a>\n        ` : ''}<a class="button button-primary nav-get" href="/download/">${ui.get}</a>
-        <button class="theme-toggle" type="button" aria-label="Switch to dark theme"><span class="theme-icon" aria-hidden="true">◐</span></button>
+        ${other ? `<a href="${other}" lang="${lang === 'ar' ? 'en' : 'ar'}" hreflang="${lang === 'ar' ? 'en' : 'ar'}">${lang === 'ar' ? 'English' : 'العربية'}</a>\n        ` : ''}<a class="button button-primary nav-get" href="/download/">${ui.get}</a>${plain ? '' : `
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme"><span class="theme-icon" aria-hidden="true">◐</span></button>`}
       </nav>
     </header>
     <main id="main" class="subject-main">
@@ -89,7 +89,7 @@ ${body}
       <a class="brand" href="${ui.root}"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">Kaizen</span></a>
       <p>${ui.motto}</p>
       <nav aria-label="Footer navigation">${ui.foot.map(([u, n]) => `<a href="${u}">${n}</a>`).join('')}${lang === 'ar' ? '<a href="/" lang="en" hreflang="en">English</a>' : '<a href="/ar/" lang="ar" hreflang="ar">العربية</a>'}</nav>
-      <small>© <span data-year></span> ${ui.legal}</small>
+      <small>© <span data-year>${plain ? today.slice(0, 4) : ''}</span> ${ui.legal}</small>
     </footer>
   </body>
 </html>
@@ -218,9 +218,10 @@ ${cta(a.cta[0], a.cta[1]).replace('START TODAY', 'ابدأ اليوم').replace(
   });
 }
 
-// Shown by the host with status 404 for any address that does not exist.
+// Shown by the host with status 404 for any address that does not exist. It must load no scripts:
+// EdgeOne ignores a 404.html that has any and answers with the home page and status 200 instead.
 fs.writeFileSync(path.join(DIST, '404.html'), shell({
-  url: '/404.html', title: 'Page not found | Kaizen', desc: 'This page does not exist.', crumbs: [['Page not found', '/404.html']], noindex: true,
+  url: '/404.html', title: 'Page not found | Kaizen', desc: 'This page does not exist.', crumbs: [['Page not found', '/404.html']], noindex: true, plain: true,
   body: `      <section class="reset section-shell"><div>
         <h1>This page does not exist</h1>
         <p>The link may be old or mistyped. Try one of these instead.</p>

@@ -23,6 +23,7 @@ for (const f of files) {
   const canon = (h.match(/rel="canonical" href="([^"]*)"/) || [])[1];
   for (const [, l, u] of h.matchAll(/hreflang="(en|ar)" href="(https[^"]*)"/g)) if (u !== canon && !fs.readFileSync(file(u.slice(SITE.length)), 'utf8').includes(`href="${canon}" />`)) bad.push(`${rel}: ${l} page does not link back`);
 }
+if (/<script[^>]*src=/.test(fs.readFileSync(path.join(DIST, '404.html'), 'utf8'))) bad.push('404.html loads a script, so the host would ignore it');
 const sets = [...require('../content/practice-science.cjs'), ...require('../content/practice-maths.cjs')], seen = new Set();
 for (const t of sets) {
   let run = 0, last = -1;
