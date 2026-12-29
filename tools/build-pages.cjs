@@ -464,13 +464,18 @@ add({
 
 // The host lets browsers keep some styles for a year, so each link carries a stamp that changes with the file.
 const stamp = (f) => require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8);
+// Free, cookie-free visitor counter (Cloudflare Web Analytics). Not on the password page, the class page or the
+// not-found page: the host answers 200 instead of 404 when that page loads a script.
+const COUNTER = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "1d42b6ab0bb34962811d56f12f501d43"}'></script>`;
+const NOT_COUNTED = ['404.html', 'reset-password/index.html'];
 (function walk(dir) {
   for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, f.name);
     if (f.isDirectory()) { if (f.name !== 'class') walk(p); continue; } // class/ is built elsewhere and already has stamped names
     if (!f.name.endsWith('.html')) continue;
     const html = fs.readFileSync(p, 'utf8');
-    const next = html.replace(/((?:href|src)=")((?:\.\.\/|\/)?assets\/[\w./-]+\.(?:css|js))(?:\?v=\w+)?"/g, (m, attr, u) => `${attr}${u}?v=${stamp(path.join(DIST, u.replace(/^(\.\.)?\//, '')))}"`);
+    let next = html.replace(/((?:href|src)=")((?:\.\.\/|\/)?assets\/[\w./-]+\.(?:css|js))(?:\?v=\w+)?"/g, (m, attr, u) => `${attr}${u}?v=${stamp(path.join(DIST, u.replace(/^(\.\.)?\//, '')))}"`);
+    if (!NOT_COUNTED.includes(path.relative(DIST, p)) && !next.includes(COUNTER)) next = next.replace('</body>', () => `  ${COUNTER}\n  </body>`);
     if (next !== html) fs.writeFileSync(p, next);
   }
 })(DIST);
