@@ -1,0 +1,191 @@
+// Text for the subject pages. Unit and topic names come from topics.json.
+// Question counts are the live app counts read on 2026-12-29, rounded down.
+module.exports.subjects = [
+  {
+    id: 'physics', url: '/igcse/physics/', name: 'IGCSE Physics', short: 'Physics', icon: '⚛️', color: '#2D4A78', count: '1,800+', levels: 127,
+    title: 'IGCSE Physics 0625 Practice Questions & Revision',
+    desc: 'Revise IGCSE Physics 0625 topic by topic: short lessons, 1,800+ practice questions, instant explanations and an AI tutor in the Kaizen study app.',
+    lede: 'Work through IGCSE Physics (0625) one small idea at a time, from motion and forces to space physics, with practice that shows you why each answer is right.',
+    tips: [
+      ['Learn the definitions exactly', 'Marks are often lost on wording. "Force per unit area" earns the mark for pressure. "How hard something pushes" does not.'],
+      ['Write the equation before the numbers', 'In calculations, state the equation, substitute, then answer with a unit. You can still collect marks when the arithmetic goes wrong.'],
+      ['Practise reading graphs', 'Know what the gradient and the area mean on distance–time and speed–time graphs. The same skill returns in thermal, electrical and radioactivity questions.'],
+    ],
+    qs: [
+      ['A ball is whirled in a horizontal circle on a string. The string snaps. Which way does the ball move at that moment?', ['Directly outwards', 'Along the tangent to the circle', 'Towards the centre', 'In a spiral'], 1, 'With no string there is no inward force, so the ball carries on in the direction it was already moving, which is along the tangent.'],
+      ['Ice is melting at 0 °C while energy is supplied. What does the energy do?', ['Raises the temperature', 'Increases the mass', 'Overcomes the forces between molecules', 'Is destroyed'], 2, 'During a change of state the temperature stays constant. The energy is used to overcome the forces holding the molecules in place.'],
+      ['Radiation passes through paper but is stopped by 5 mm of aluminium. What is it?', ['Alpha', 'Beta', 'Gamma', 'Alpha and gamma'], 1, 'Alpha is stopped by paper. Gamma passes through thin aluminium. Beta sits between the two.'],
+      ['A planet has a gravitational field strength of 3.7 N/kg. What does a 10 kg rover weigh there?', ['3.7 N', '37 N', '98 N', '370 N'], 1, 'W = mg = 10 × 3.7 = 37 N. The mass is still 10 kg.'],
+    ],
+  },
+  {
+    id: 'chemistry', url: '/igcse/chemistry/', name: 'IGCSE Chemistry', short: 'Chemistry', icon: '🧪', color: '#2E8B6F', count: '1,700+', levels: 132,
+    title: 'IGCSE Chemistry 0620 Practice Questions & Revision',
+    desc: 'Revise IGCSE Chemistry 0620 with short lessons and 1,700+ practice questions on moles, bonding, electrolysis, organic chemistry and more.',
+    lede: 'IGCSE Chemistry (0620) broken into short levels, so moles, electrolysis and organic chemistry stop feeling like one big wall.',
+    tips: [
+      ['Convert cm³ to dm³ first', 'Forgetting to divide by 1000 is one of the most common mistakes in concentration questions. Make it your first step.'],
+      ['Learn tests as pairs', 'For ion and gas tests, learn the test and the result together. A test without its result rarely earns full marks.'],
+      ['Explain with particles', 'Rate and state questions want particle language: more frequent collisions, more energy, overcoming forces of attraction.'],
+    ],
+    qs: [
+      ['Gas pressure is caused by particles…', ['attracting the walls', 'colliding with the walls', 'getting heavier', 'standing still'], 1, 'Each collision pushes on the wall. More frequent or harder collisions mean a higher pressure.'],
+      ['Which half-equation shows what happens to copper ions at the cathode?', ['Cu → Cu²⁺ + 2e⁻', 'Cu²⁺ → Cu + 2e⁻', 'Cu²⁺ + 2e⁻ → Cu', 'Cu²⁺ + e⁻ → Cu'], 2, 'Positive ions gain electrons at the cathode. Cu²⁺ needs two electrons to become a copper atom.'],
+      ['Chlorine is bubbled into colourless potassium bromide solution. What do you see?', ['No change', 'It turns orange', 'It turns green', 'A white solid forms'], 1, 'Chlorine is more reactive than bromine, so it displaces it. The bromine formed makes the solution orange.'],
+      ['H₂ + I₂ ⇌ 2HI, all gases. What does raising the pressure do to the position of equilibrium?', ['Shifts it right', 'Shifts it left', 'Nothing', 'Stops the reaction'], 2, 'There are 2 moles of gas on each side, so pressure does not favour either direction.'],
+    ],
+  },
+  {
+    id: 'biology', url: '/igcse/biology/', name: 'IGCSE Biology', short: 'Biology', icon: '🧬', color: '#3F7A52', count: '2,000+', levels: 158,
+    title: 'IGCSE Biology 0610 Practice Questions & Revision',
+    desc: 'Revise IGCSE Biology 0610 with short lessons and 2,000+ practice questions, from cells and enzymes to inheritance and ecosystems.',
+    lede: 'IGCSE Biology (0610) is a lot to remember. Kaizen splits it into short levels and brings topics back before you forget them.',
+    tips: [
+      ['Use the exact term', 'Biology rewards precise vocabulary. "Water moves by osmosis through a partially permeable membrane" beats "water goes in".'],
+      ['Link structure to function', 'For every organ or cell, learn a feature and the reason it helps. Many longer questions are built this way.'],
+      ['Describe, then explain', 'If a graph question says describe, quote the trend and figures. If it says explain, give the biology behind it.'],
+    ],
+    qs: [
+      ['Bile emulsifies fat. What does that mean?', ['It digests fat into fatty acids', 'It breaks fat into small droplets', 'It absorbs fat', 'It stores fat'], 1, 'Emulsifying is a physical change. Small droplets give lipase a larger surface area to work on.'],
+      ['A baby receives antibodies in breast milk. What kind of immunity is this?', ['Active immunity', 'Passive immunity', 'Vaccination', 'Antibiotic resistance'], 1, 'The baby did not make the antibodies itself, so the immunity is passive and does not last long.'],
+      ['Why does heart rate rise during exercise?', ['To make more blood', 'To cool the heart', 'To deliver oxygen and glucose to muscles faster', 'To digest food'], 2, 'Working muscles respire faster, so they need oxygen and glucose delivered more quickly.'],
+      ['Why does the column of water in the xylem not break as it is pulled up?', ['Valves hold it', 'Water molecules attract each other', 'The phloem supports it', 'It is under high pressure from the leaves'], 1, 'Water molecules stick together by cohesion, so the transpiration pull draws up an unbroken column.'],
+    ],
+  },
+  {
+    id: 'maths', url: '/igcse/maths/', name: 'IGCSE Maths', short: 'Maths', icon: '📐', color: '#C73E26', count: '700+', levels: 46,
+    title: 'IGCSE Maths 4MA1 Higher Practice Questions',
+    desc: 'Practise Edexcel IGCSE Maths A (4MA1) Higher: algebra, geometry, graphs, statistics and probability, with worked explanations in the Kaizen app.',
+    lede: 'Practice for Edexcel International GCSE Mathematics A (4MA1), Higher tier. Learn the method, try it, and see where it went wrong.',
+    tips: [
+      ['Show every step', 'Method marks are real marks. A clear line of working can save a question even when the final answer is wrong.'],
+      ['Know your common traps', 'Reverse percentages, bounds and negative indices catch students every year. Practise the wrong route as well as the right one.'],
+      ['Check with the numbers', 'Put your answer back into the equation, or estimate first. It takes seconds and catches slips.'],
+    ],
+    qs: [
+      ['After a 20% rise a price is $108. What was the original price?', ['$86.40', '$88', '$90', '$129.60'], 2, '$108 is 120% of the original, so divide: 108 ÷ 1.2 = 90. Taking 20% off $108 is the usual mistake.'],
+      ['Which line is parallel to y = 2x − 1 and passes through (3, 4)?', ['y = 2x + 4', 'y = 2x − 2', 'y = −½x + 5.5', 'y = 2x + 1'], 1, 'Parallel lines share a gradient of 2. Then 4 = 2 × 3 + c gives c = −2.'],
+      ['On a histogram with unequal class widths, what does the vertical axis show?', ['Frequency', 'Cumulative frequency', 'Frequency density', 'Class width'], 2, 'Frequency density = frequency ÷ class width, so the area of each bar shows the frequency.'],
+      ['Make r the subject of V = (4/3)πr³.', ['r = √(3V/4π)', 'r = ∛(3V/4π)', 'r = 3V/4π', 'r = ∛(4V/3π)'], 1, 'Multiply by 3, divide by 4π, then take the cube root.'],
+    ],
+  },
+  {
+    id: 'economics', url: '/igcse/economics/', name: 'IGCSE Economics', short: 'Economics', icon: '📈', color: '#C77B2B', count: '800+', levels: 53,
+    title: 'IGCSE Economics 0455 Practice Questions & Revision',
+    desc: 'Revise IGCSE Economics 0455 with short lessons and 800+ practice questions on markets, elasticity, government policy, trade and development.',
+    lede: 'IGCSE Economics (0455) made clear: learn the term, see it in a real situation, then practise the reasoning examiners look for.',
+    tips: [
+      ['Define, apply, explain', 'Start with a definition, use the example in the question, then explain the effect step by step.'],
+      ['Label every diagram', 'Axes, curves, both equilibrium points. An unlabelled diagram loses easy marks.'],
+      ['Give both sides', 'In discuss questions, argue for and against before you conclude. One-sided answers are capped.'],
+    ],
+    qs: [
+      ['A price changes but total revenue stays the same. What is the price elasticity of demand?', ['0', '1', 'More than 1', 'Infinite'], 1, 'With unitary elasticity, the change in quantity exactly balances the change in price.'],
+      ['A country’s currency depreciates. What happens to the price of its exports for foreign buyers?', ['They become cheaper', 'They become dearer', 'They do not change', 'They are banned'], 0, 'Foreign buyers need less of their own money to buy the same goods.'],
+      ['What is a drawback of supply-side policy?', ['It always raises inflation at once', 'It cuts output', 'It takes a long time to work', 'It reduces skills'], 2, 'Training, education and infrastructure can take years to raise productivity.'],
+      ['Jobs exist, but some workers cannot take them because they lack the right qualifications. What is this called?', ['Occupational immobility', 'Geographical immobility', 'Division of labour', 'Free trade'], 0, 'Occupational immobility is a skills mismatch. Geographical immobility is about location.'],
+    ],
+  },
+  {
+    id: 'business', url: '/igcse/business/', name: 'IGCSE Business', short: 'Business', icon: '💼', color: '#5B4A8F', count: '800+', levels: 66,
+    title: 'IGCSE Business Practice Questions & Revision',
+    desc: 'Revise IGCSE Business with short lessons and 800+ practice questions on people, marketing, operations, finance and external influences.',
+    lede: 'IGCSE Business is about decisions. Learn the ideas quickly, then practise using them on the kind of firms you meet in exam questions.',
+    tips: [
+      ['Use the business in the question', 'An answer about "a business" scores less than an answer about this bakery with its two shops.'],
+      ['Finish the chain', 'Do not stop at "costs fall". Say what that means: lower prices, higher profit, or more money to invest.'],
+      ['Recommend and justify', 'When asked to choose, pick one option and explain why it beats the others here.'],
+    ],
+    qs: [
+      ['After a merger, a firm has two finance departments. What is it likely to do?', ['Close the market', 'Make some staff redundant', 'Hire more accountants', 'Raise all prices'], 1, 'The jobs are duplicated, so the firm can cut costs by combining the departments.'],
+      ['Why does a bank ask to see a cash flow forecast before lending?', ['To set the firm’s prices', 'To hire staff', 'To check that repayments are affordable', 'To approve advertising'], 2, 'The forecast shows whether enough cash comes in each month to repay the loan.'],
+      ['A government limits the number of foreign cars that can be imported. What is this?', ['A tariff', 'An import quota', 'A subsidy', 'A franchise'], 1, 'A quota limits quantity. A tariff is a tax on imports.'],
+      ['A product is in decline and old stock is building up. What is a sensible response?', ['Double the price', 'Hire more sales staff', 'Cut the price to clear stock', 'Build a second factory'], 2, 'Sales are falling, so clearing stock brings in cash before the product is withdrawn.'],
+    ],
+  },
+  {
+    id: 'accounting', url: '/igcse/accounting/', name: 'IGCSE Accounting', short: 'Accounting', icon: '🧾', color: '#826919', count: '1,000+', levels: 77,
+    title: 'IGCSE Accounting 0452 Practice Questions & Revision',
+    desc: 'Revise IGCSE Accounting 0452 with short lessons and 1,000+ practice questions: double entry, control accounts, financial statements and ratios.',
+    lede: 'IGCSE Accounting (0452) rewards practice more than reading. Build double entry first, and the financial statements start to make sense.',
+    tips: [
+      ['Master double entry early', 'Every later topic depends on it. If you are unsure which side to debit, go back before moving on.'],
+      ['Learn the layouts', 'Knowing the format of an income statement or a control account saves time and collects presentation marks.'],
+      ['Say what a ratio means', 'Calculating the current ratio is half the job. Say whether it improved, why, and what to do next.'],
+    ],
+    qs: [
+      ['An invoice shows $540, but the goods received were worth $500. What does the buyer ask for?', ['A receipt', 'A credit note', 'A statement of account', 'A paying-in slip'], 1, 'A credit note from the seller corrects the overcharge of $40.'],
+      ['A partner’s current account has a debit balance. What does it mean?', ['They have drawn more than their share', 'They lent the business money', 'They have no capital', 'They are owed profit'], 0, 'Drawings and charges are greater than the profit share and other credits, so the account is overdrawn.'],
+      ['Why is depreciation recorded in a separate provision account?', ['It is a cash payment', 'To keep the original cost of the asset on record', 'To raise profit', 'Because the asset was sold'], 1, 'The asset account keeps the cost, and the provision account shows the depreciation built up so far.'],
+      ['Why is a bank loan not part of the owner’s equity?', ['It has no interest', 'It is an expense', 'It is owed to someone outside the business', 'It is smaller than capital'], 2, 'A loan is a liability. Equity is what belongs to the owner after liabilities are taken away from assets.'],
+    ],
+  },
+  {
+    id: 'computer-science', url: '/igcse/computer-science/', name: 'IGCSE Computer Science', short: 'Computer Science', icon: '💻', color: '#27566B', count: '800+', levels: 62,
+    title: 'IGCSE Computer Science 0478 Practice Questions',
+    desc: 'Revise IGCSE Computer Science 0478 with short lessons and 800+ practice questions on binary, networks, pseudocode, SQL and logic gates.',
+    lede: 'IGCSE Computer Science (0478), from binary to pseudocode. Short levels for the theory, plus trace tables and code-reading practice.',
+    tips: [
+      ['Trace, do not guess', 'Write a trace table for every loop until it becomes automatic. It is the safest way to find an output.'],
+      ['Show binary working', 'Write the place values above the bits. It prevents slips and shows the examiner your method.'],
+      ['Compare in pairs', 'RAM and ROM, compiler and interpreter, serial and parallel. Learn a difference and a use for each.'],
+    ],
+    qs: [
+      ['An 8-bit two’s complement number starts with 1. What do you know about it?', ['It is zero', 'It is positive', 'It is negative', 'It has overflowed'], 2, 'In 8-bit two’s complement the first bit is worth −128, so the number must be negative.'],
+      ['The byte 10110101 arrives at a computer using even parity. Is there an error?', ['No, it has an even number of 1s', 'Yes, it has an odd number of 1s', 'Yes, it is too long', 'You cannot tell'], 1, 'There are five 1s. Even parity needs an even number, so a bit changed during transmission.'],
+      ['A user types the correct web address of their bank but lands on a fake site. Which attack is this?', ['Phishing', 'Pharming', 'DDoS', 'Brute force'], 1, 'Pharming redirects the user even with the right address. Phishing relies on a fake message or link.'],
+      ['A NAND gate has inputs A = 0 and B = 1. What is the output?', ['0', '1', 'Undefined', 'An error'], 1, 'AND would give 0. NAND is the opposite, so the output is 1.'],
+    ],
+  },
+  {
+    id: 'combined-science', url: '/igcse/combined-science/', name: 'IGCSE Combined Science', short: 'Combined Science', icon: '🔬', color: '#2E8B6F', count: '1,200+', levels: 69,
+    title: 'IGCSE Combined Science 0653 Practice Questions',
+    desc: 'Revise IGCSE Combined Science 0653: biology, chemistry and physics in one course, with short lessons and 1,200+ practice questions.',
+    lede: 'IGCSE Combined Science (0653) puts three sciences in one exam. Kaizen keeps them in one path, so you can switch subjects without losing track.',
+    tips: [
+      ['Rotate the three sciences', 'Do a little biology, chemistry and physics each week. Leaving one science to the end is the usual regret.'],
+      ['Start with your weakest', 'Use the Diagnostic Check to see which science needs time, then plan around it.'],
+      ['Reuse shared ideas', 'Particles, energy and graphs appear in all three sciences. Learn them well once.'],
+    ],
+    qs: [
+      ['Removing urea from the body is an example of…', ['Egestion', 'Excretion', 'Nutrition', 'Growth'], 1, 'Excretion removes waste made by metabolism. Egestion removes undigested food.'],
+      ['Iodine solution is added to food and turns blue-black. What is present?', ['Protein', 'Starch', 'Fat', 'Reducing sugar'], 1, 'Blue-black with iodine solution is the positive result for starch.'],
+      ['A plant in bright light and warm air has very little carbon dioxide. What limits photosynthesis?', ['Light', 'Temperature', 'Carbon dioxide', 'Oxygen'], 2, 'The limiting factor is the one in shortest supply.'],
+      ['What happens to a plant cell placed in pure water?', ['It becomes turgid', 'It bursts', 'It becomes flaccid', 'Nothing'], 0, 'Water enters by osmosis. The cell wall stops the cell from bursting, so it becomes firm.'],
+    ],
+  },
+  {
+    id: 'as-level-physics', url: '/as-level-physics/', name: 'AS Level Physics', short: 'AS Level Physics', icon: '🛰️', color: '#2D4A78', count: '1,400+', levels: 125,
+    title: 'AS Level Physics 9702 Practice Questions & Revision',
+    desc: 'Revise AS Level Physics 9702 with short lessons and 1,400+ practice questions, from kinematics and dynamics to quarks and practical skills.',
+    lede: 'AS Level Physics (9702) is a real step up from IGCSE. Kaizen builds each idea in small levels, then tests it the way the papers do.',
+    tips: [
+      ['Learn definitions word for word', 'AS mark schemes are strict. Keep a short list for each topic and test yourself often.'],
+      ['Resolve early', 'Most mechanics questions open up once you split forces or velocities into components.'],
+      ['Treat uncertainties as easy marks', 'Percentage uncertainty rules are few and come up in every practical paper.'],
+    ],
+    qs: [
+      ['The end of a ruler is worn, so every length reads 2 mm short. What type of error is this?', ['Random', 'Systematic', 'Parallax', 'Percentage'], 1, 'The error has the same size and direction each time. Repeating and averaging will not remove it.'],
+      ['A car’s engine works at constant power. What happens to the driving force as the car speeds up?', ['It increases', 'It stays constant', 'It decreases', 'It becomes zero'], 2, 'P = Fv, so F = P/v. As v rises, F falls.'],
+      ['What is the acceleration of a skydiver at terminal velocity?', ['g downwards', 'g upwards', 'Zero', 'Slowly increasing'], 2, 'Drag balances weight. With no resultant force there is no acceleration.'],
+      ['Light passes through a gap wider than its wavelength. The gap is made narrower. What happens to the spreading?', ['It increases', 'It decreases', 'It stops', 'No change'], 0, 'Diffraction is greatest when the gap is close to the wavelength in size.'],
+    ],
+  },
+  {
+    id: 'sat', url: '/sat/', name: 'Digital SAT', short: 'Digital SAT', icon: '🇺🇸', color: '#C73E26', count: '950+', levels: 58,
+    title: 'Digital SAT Practice Questions: Math, Reading & Writing',
+    desc: 'Prepare for the Digital SAT with short lessons and 950+ practice questions in Math, Reading and Writing, plus an AI tutor and progress reports.',
+    lede: 'Digital SAT prep in small steps. Learn one skill, practise it, then mix skills together as you would on test day.',
+    tips: [
+      ['Bank the early questions', 'Difficulty tends to rise through a Math module. Be quick and accurate at the start, then spend the time you saved.'],
+      ['Read the question first', 'In Reading and Writing, know what you are looking for before you read the short passage.'],
+      ['Review every miss', 'Write down why you missed it: content, reading or a slip. The pattern tells you what to study next.'],
+    ],
+    qs: [
+      ['The points (1, 3), (3, 7) and (10, t) lie on the same line. What is t?', ['17', '20', '21', '23'], 2, 'The slope is (7 − 3)/(3 − 1) = 2. From x = 1 to x = 10 is 9 steps, so t = 3 + 18 = 21.'],
+      ['N = 500(1.2)ᵗ models bacteria after t hours. What does 500 represent?', ['The growth rate', 'The number at the start', 'The increase each hour', 'The number after 1 hour'], 1, 'At t = 0 the factor is 1, so N = 500.'],
+      ['If (x + 3)² − (x − 3)² = 60, what is x?', ['2.5', '5', '10', '30'], 1, 'The squares cancel and leave 12x = 60, so x = 5.'],
+      ['A triangle has angles (2x + 10)°, (3x − 5)° and (x + 25)°. What is x?', ['25', '30', '35', '60'], 0, 'The angles add to 6x + 30 = 180, so x = 25.'],
+    ],
+  },
+];

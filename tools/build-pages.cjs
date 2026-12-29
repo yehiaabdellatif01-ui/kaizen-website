@@ -1,0 +1,211 @@
+// Builds the subject pages, sitemap and subjects.css into dist/.
+//   node tools/build-pages.cjs
+const fs = require('fs'), path = require('path');
+const { subjects } = require('../content/pages.cjs');
+const topics = require('../content/topics.json');
+const DIST = path.join(__dirname, '../dist'), SITE = 'https://thekaizenapp.com';
+const IOS = 'https://apps.apple.com/us/app/kaizen-learning-with-a-twist/id6792099629';
+const PLAY = 'https://play.google.com/store/apps/details?id=com.kaizen.igcse';
+const today = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const sat = subjects.find((s) => s.id === 'sat'), as = subjects.find((s) => s.id === 'as-level-physics');
+const igcse = subjects.filter((s) => s.url.startsWith('/igcse/'));
+
+const badges = (cls = '') => `<div class="store-row ${cls}">
+            <a class="app-store-badge-link" href="${IOS}" target="_blank" rel="noopener noreferrer" aria-label="Download Kaizen on the App Store"><img class="app-store-badge app-store-badge-hero" src="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="156" height="52" /></a>
+            <a class="app-store-badge-link play-badge-link" href="${PLAY}" target="_blank" rel="noopener noreferrer" aria-label="Get Kaizen on Google Play"><img class="play-badge play-badge-hero" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="196" height="76" /></a>
+          </div>`;
+
+function shell({ url, title, desc, crumbs, body, ld = [] }) {
+  const trail = [['Home', '/'], ...crumbs];
+  const graph = [{ '@type': 'BreadcrumbList', itemListElement: trail.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })) }, ...ld];
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F6F1E6" />
+    <title>${e(title)}</title>
+    <meta name="description" content="${e(desc)}" />
+    <link rel="canonical" href="${SITE}${url}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kaizen" />
+    <meta property="og:title" content="${e(title)}" />
+    <meta property="og:description" content="${e(desc)}" />
+    <meta property="og:url" content="${SITE}${url}" />
+    <meta property="og:image" content="${SITE}/assets/og-kaizen.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="apple-itunes-app" content="app-id=6792099629" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/kaizen-icon.png" />
+    <link rel="apple-touch-icon" href="/assets/kaizen-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <link rel="stylesheet" href="/assets/subjects.css" />
+    <script src="/assets/app.js" defer></script>
+    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Kaizen home"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">Kaizen</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><span class="sr-only">Open menu</span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/subjects/"${url === '/subjects/' ? ' aria-current="page"' : ''}>Subjects</a>
+        <a href="/igcse/"${url.startsWith('/igcse/') ? ' aria-current="page"' : ''}>IGCSE</a>
+        <a href="/sat/"${url === '/sat/' ? ' aria-current="page"' : ''}>SAT</a>
+        <a href="/study-app/"${url === '/study-app/' ? ' aria-current="page"' : ''}>AI study app</a>
+        <a href="/contact/">Contact</a>
+        <a class="button button-primary nav-get" href="/download/">Get the app</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme"><span class="theme-icon" aria-hidden="true">◐</span></button>
+      </nav>
+    </header>
+    <main id="main" class="subject-main">
+      <nav class="crumbs section-shell" aria-label="Breadcrumb">${trail.map(([n, u], i) => (i === trail.length - 1 ? `<span aria-current="page">${e(n)}</span>` : `<a href="${u}">${e(n)}</a>`)).join('<i aria-hidden="true">/</i>')}</nav>
+${body}
+    </main>
+    <footer class="site-footer section-shell">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">Kaizen</span></a>
+      <p>Improve a little, every day.</p>
+      <nav aria-label="Footer navigation"><a href="/subjects/">Subjects</a><a href="/igcse/">IGCSE</a><a href="/sat/">SAT</a><a href="/study-app/">AI study app</a><a href="/collaborations/">Collaborations</a><a href="/contact/">Contact</a></nav>
+      <small>© <span data-year></span> Kaizen. All rights reserved. IGCSE, AS Level and SAT are trademarks of their owners, who are not affiliated with Kaizen and do not endorse it.</small>
+    </footer>
+  </body>
+</html>
+`;
+}
+
+const hero = ({ kicker, h1, lede, stats }) => `      <section class="subject-hero section-shell">
+        <span class="section-kicker">${e(kicker)}</span>
+        <h1>${e(h1)}</h1>
+        <p class="hero-lede">${e(lede)}</p>
+        ${badges()}
+        ${stats ? `<dl class="subject-stats">${stats.map(([n, l]) => `<div><dt>${e(l)}</dt><dd>${e(n)}</dd></div>`).join('')}</dl>` : ''}
+      </section>`;
+const cta = (h, p) => `      <section class="closing-cta section-shell">
+        <div><span class="section-kicker">START TODAY</span><h2>${e(h)}</h2><p>${e(p)}</p></div>
+        <a class="button button-light" href="/download/">Get Kaizen <span aria-hidden="true">↗</span></a>
+        <span class="cta-kanji" aria-hidden="true">改善</span>
+      </section>`;
+const card = (s, small) => `<a class="subject-card" href="${s.url}" style="--c:${s.color}"><span class="subject-icon" aria-hidden="true">${s.icon}</span><span class="subject-card-text"><strong>${e(small || s.name)}</strong><small>${s.count} questions · ${s.levels} levels</small></span><span class="subject-go" aria-hidden="true">→</span></a>`;
+const faq = (items) => `      <section class="subject-block section-shell">
+        <h2>Common questions</h2>
+        <div class="faq">${items.map(([q, a]) => `<details><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</div>
+      </section>`;
+
+const pages = [];
+const add = (p) => { pages.push(p.url); const d = path.join(DIST, p.url); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), shell(p)); };
+
+for (const s of subjects) {
+  const isI = igcse.includes(s), units = topics[s.id];
+  const related = isI ? igcse.filter((x) => x !== s).slice(0, 8) : [as, sat, ...igcse].filter((x) => x !== s).slice(0, 6);
+  add({
+    url: s.url, title: s.title, desc: s.desc,
+    crumbs: isI ? [['IGCSE', '/igcse/'], [s.short, s.url]] : [['Subjects', '/subjects/'], [s.short, s.url]],
+    ld: [{ '@type': 'Course', name: `${s.name} practice`, description: s.desc, url: SITE + s.url, inLanguage: 'en', provider: { '@type': 'Organization', name: 'Kaizen', url: SITE + '/' } }],
+    body: `${hero({ kicker: isI ? 'IGCSE REVISION' : 'EXAM PRACTICE', h1: `${s.name} practice, one step at a time.`, lede: s.lede, stats: [[s.count, 'practice questions'], [s.levels, 'short levels'], [units.length, 'units']] })}
+      <section class="subject-block section-shell">
+        <h2>Try these ${e(s.name)} questions</h2>
+        <p class="block-lede">Pick an answer in your head, then open it to check.</p>
+        <ol class="sample-list">${s.qs.map(([q, o, a, x]) => `<li><h3>${e(q)}</h3><ul>${o.map((t, i) => `<li><b>${'ABCD'[i]}</b> ${e(t)}</li>`).join('')}</ul><details><summary>Show the answer</summary><p><strong>${'ABCD'[a]}. ${e(o[a])}</strong><br />${e(x)}</p></details></li>`).join('')}</ol>
+      </section>
+      <section class="subject-block section-shell">
+        <h2>${e(s.name)} topics in Kaizen</h2>
+        <p class="block-lede">Each topic is a short level: learn the idea, practise it, then try harder questions.</p>
+        <div class="unit-grid">${units.map((u) => `<article class="unit-card"><h3>${e(u.title)}</h3><ul>${u.topics.filter((t) => t.toLowerCase() !== u.title.toLowerCase() || u.topics.length > 1).map((t) => `<li>${e(t)}</li>`).join('')}</ul></article>`).join('').replace(/<ul><\/ul>/g, '')}</div>
+      </section>
+      <section class="subject-block section-shell">
+        <h2>How to revise ${e(s.name)}</h2>
+        <div class="tip-grid">${s.tips.map(([h, p], i) => `<article><span>${i + 1}</span><h3>${e(h)}</h3><p>${e(p)}</p></article>`).join('')}</div>
+      </section>
+${faq([
+  [`Is Kaizen free for ${s.name}?`, 'Kaizen is free to download on iPhone and Android, and you can start learning right away.'],
+  ['What happens when I get a question wrong?', 'You see a short explanation at once, and the question comes back later so you can fix it. You can also ask the AI tutor about the question on your screen.'],
+  ['Does Kaizen replace my school or textbook?', 'No. It is practice. Use it next to your lessons and past papers to find weak topics and keep them fresh.'],
+])}
+      <section class="subject-block section-shell">
+        <h2>More subjects</h2>
+        <div class="subject-grid">${related.map((x) => card(x)).join('')}</div>
+      </section>
+${cta(`Start ${s.short} with one small level.`, 'A few minutes a day is enough to keep moving.')}`,
+  });
+}
+
+add({
+  url: '/igcse/', title: 'IGCSE Revision App: Practice Questions by Subject', desc: 'IGCSE revision in small steps: Physics, Chemistry, Biology, Maths, Economics, Business, Accounting and Computer Science practice with an AI tutor.',
+  crumbs: [['IGCSE', '/igcse/']],
+  body: `${hero({ kicker: 'IGCSE REVISION', h1: 'IGCSE revision that fits in your day.', lede: 'Choose a subject, learn one idea, answer a few questions, and see exactly which topics need more work.', stats: [['11,000+', 'practice questions'], [igcse.length, 'subjects'], [igcse.reduce((a, s) => a + s.levels, 0), 'short levels']] })}
+      <section class="subject-block section-shell"><h2>Choose your IGCSE subject</h2><div class="subject-grid">${igcse.map((s) => card(s)).join('')}</div></section>
+      <section class="subject-block section-shell"><h2>A simple IGCSE revision plan</h2><div class="tip-grid">
+        <article><span>1</span><h3>Find the gaps</h3><p>Take the Diagnostic Check on a topic before you study it. Spend your time where the marks are missing.</p></article>
+        <article><span>2</span><h3>Learn, then answer</h3><p>Read the short cards, then practise straight away. Recalling an answer teaches you more than reading it again.</p></article>
+        <article><span>3</span><h3>Come back to it</h3><p>Smart review returns old questions just as you start to forget. Add full past papers in the last weeks before the exam.</p></article></div></section>
+${faq([
+  ['Which IGCSE exam boards does Kaizen cover?', 'The science, business and computing courses follow Cambridge topics. The Maths course follows Pearson Edexcel International GCSE Mathematics A (4MA1), Higher tier.'],
+  ['When should I start IGCSE revision?', 'Earlier and smaller works better than late and long. One or two levels a day for a few months is easier to keep than whole weekends near the exam.'],
+  ['Can I use Kaizen on Android and iPhone?', 'Yes. Kaizen is on the App Store and on Google Play.'],
+])}
+${cta('Pick a subject. Do one level.', 'Small steps, every day.')}`,
+});
+
+const G = [1, 2, 3, 4, 5, 6];
+add({
+  url: '/primary-school/', title: 'Primary School Math, Science & English Practice', desc: 'Friendly practice for Grades 1 to 6 in Math, Science and English: short lessons, simple questions and progress parents can follow.',
+  crumbs: [['Subjects', '/subjects/'], ['Primary school', '/primary-school/']],
+  body: `${hero({ kicker: 'GRADES 1 TO 6', h1: 'Math, Science and English for primary school.', lede: 'Short, friendly levels that children can finish in minutes. Parents can see how their child is doing.', stats: [['3,300+', 'practice questions'], [6, 'grades'], [3, 'subjects']] })}
+      <section class="subject-block section-shell"><h2>What each grade covers</h2><div class="unit-grid grade-grid">${G.map((g) => `<article class="unit-card"><h3>Grade ${g}</h3>${['Math', 'Science', 'English'].map((s) => `<h4>${s}</h4><p>${topics[`primary-${g}-${s}`].map((u) => e(u.title)).join(' · ')}</p>`).join('')}</article>`).join('')}</div></section>
+      <section class="subject-block section-shell"><h2>Helping your child practise</h2><div class="tip-grid">
+        <article><span>1</span><h3>Keep it short</h3><p>One level is enough for a day. Stop while it is still fun.</p></article>
+        <article><span>2</span><h3>Praise the effort</h3><p>Wrong answers come back later. Treat them as a second chance, not a failure.</p></article>
+        <article><span>3</span><h3>Check in weekly</h3><p>Look at progress together once a week and choose the next topic.</p></article></div></section>
+${faq([
+  ['What ages is this for?', 'Grades 1 to 6, roughly ages 6 to 12. Choose the grade that matches what your child can do now.'],
+  ['Does it follow one school curriculum?', 'No. Schools differ, so the courses cover the core skills most primary schools teach in each grade.'],
+])}
+${cta('Five minutes. One small win.', 'Start with the grade that feels comfortable.')}`,
+});
+
+add({
+  url: '/study-app/', title: 'AI Study App for Students: Lessons, Quizzes & Tutor', desc: 'Kaizen is an AI study app for iPhone and Android with short lessons, quizzes, smart review and an AI tutor for IGCSE, SAT, school and university.',
+  crumbs: [['AI study app', '/study-app/']],
+  body: `${hero({ kicker: 'AI STUDY APP', h1: 'A study app that teaches, tests and reminds you what you forgot.', lede: 'Kaizen is an education app built on small steps. Learn one idea, practise it, get help from the AI tutor when you are stuck, and see your progress topic by topic.' })}
+      <section class="subject-block section-shell"><h2>What the app does</h2><div class="tip-grid feature-grid">
+        <article><span>💬</span><h3>AI tutor in the lesson</h3><p>Ask about the question on your screen. The tutor already knows what you are working on, so you do not have to type it out.</p></article>
+        <article><span>🃏</span><h3>Short lessons first</h3><p>A few small cards teach the idea before you are asked about it.</p></article>
+        <article><span>🔁</span><h3>Smart review</h3><p>Questions come back when you are about to forget them, so what you learn stays with you.</p></article>
+        <article><span>🩺</span><h3>Diagnostic Check</h3><p>Test yourself on a topic and see what you already know before you spend time on it.</p></article>
+        <article><span>📊</span><h3>Progress reports</h3><p>Accuracy for each topic shows where to study next.</p></article>
+        <article><span>🔔</span><h3>Ding Mode</h3><p>A buzz-in quiz to play with friends. Teachers can run live quizzes with a class.</p></article></div></section>
+      <section class="subject-block section-shell"><h2>What you can study</h2><div class="subject-grid">${[...igcse, as, sat].map((s) => card(s)).join('')}</div><p class="block-lede more-line">Also in the app: <a href="/primary-school/">primary school Math, Science and English</a>, university topics and general knowledge.</p></section>
+      <section class="subject-block section-shell"><h2>How to choose a study app</h2><div class="tip-grid">
+        <article><span>1</span><h3>It should make you answer</h3><p>Reading feels productive, but recalling is what builds memory. Look for an app that asks you questions early.</p></article>
+        <article><span>2</span><h3>It should match your exam</h3><p>A general quiz app will not follow your course. Check that the topics are the ones you will be tested on.</p></article>
+        <article><span>3</span><h3>AI should explain, not do it for you</h3><p>Use an AI tutor to understand a mistake. If it only hands you answers, you will miss them in the exam.</p></article></div></section>
+${faq([
+  ['Is Kaizen free?', 'It is free to download on iPhone and Android.'],
+  ['Can the AI tutor be wrong?', 'Yes, any AI can make mistakes. The lesson answers and explanations are written in advance, so check those and your teacher if something looks odd.'],
+  ['Who is Kaizen for?', 'IGCSE, AS Level Physics and SAT students, primary school children, and anyone who likes learning in small steps.'],
+])}
+${cta('Try one level today.', 'Small steps, every day. That is kaizen.')}`,
+});
+
+add({
+  url: '/subjects/', title: 'All Subjects: IGCSE, SAT, AS Level & Primary School', desc: 'Every subject you can study in the Kaizen app: nine IGCSE subjects, AS Level Physics, Digital SAT, primary school Grades 1 to 6 and more.',
+  crumbs: [['Subjects', '/subjects/']],
+  body: `${hero({ kicker: 'ALL SUBJECTS', h1: 'Choose what to learn next.', lede: 'Every course is split into short levels, so there is always a next step you can finish today.' })}
+      <section class="subject-block section-shell"><h2><a href="/igcse/">IGCSE</a></h2><div class="subject-grid">${igcse.map((s) => card(s)).join('')}</div></section>
+      <section class="subject-block section-shell"><h2>AS Level and SAT</h2><div class="subject-grid">${card(as)}${card(sat)}</div></section>
+      <section class="subject-block section-shell"><h2>Primary school</h2><div class="subject-grid"><a class="subject-card" href="/primary-school/" style="--c:#C77B2B"><span class="subject-icon" aria-hidden="true">🌱</span><span class="subject-card-text"><strong>Grades 1 to 6</strong><small>Math, Science and English</small></span><span class="subject-go" aria-hidden="true">→</span></a></div></section>
+      <section class="subject-block section-shell" id="more"><h2>Also in the app</h2><div class="unit-grid">
+        <article class="unit-card"><h3>Egyptian Baccalaureate</h3><ul><li>Physics</li><li>Business</li></ul></article>
+        <article class="unit-card"><h3>University</h3><ul><li>Introduction to Mechanical Engineering</li><li>Mechanics</li><li>Microcontrollers</li><li>Periodontology</li><li>Basic Removable Prosthesis</li></ul></article>
+        <article class="unit-card"><h3>General knowledge</h3><ul><li>Countries and Capitals</li><li>Human Body</li><li>Animal Kingdom</li><li>Music Theory</li><li>Aircraft</li><li>Car Systems</li><li>Farming</li><li>Trivia</li></ul></article></div></section>
+${cta('Pick one. Start small.', 'You can switch subjects whenever you like.')}`,
+});
+
+const all = ['/', ...['/study-app/', '/subjects/', '/igcse/'], ...pages.filter((p) => !['/study-app/', '/subjects/', '/igcse/'].includes(p)), '/collaborations/', '/contact/'];
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+console.log(all.length, 'pages in sitemap');

@@ -1,0 +1,2055 @@
+{
+ "physics": [
+  {
+   "title": "Motion, Forces and Energy",
+   "topics": [
+    "Measuring Length, Volume and Time",
+    "Scalars, Vectors and Resultants",
+    "Speed, Velocity and Average Speed",
+    "Distance–Time Graphs",
+    "Speed–Time Graphs and Acceleration",
+    "Free Fall and Terminal Velocity",
+    "Mass, Weight and Gravitational Field Strength",
+    "Density and Floating",
+    "Measuring Density (Experiments)",
+    "Forces, Resultants and F = ma",
+    "Friction, Drag and Circular Motion",
+    "Springs and Load–Extension",
+    "Moments",
+    "Equilibrium, Centre of Gravity and Stability",
+    "Momentum and Impulse",
+    "Conservation of Momentum",
+    "Energy Stores and Transfers",
+    "Kinetic Energy, GPE and Work Done",
+    "Power and Efficiency",
+    "Energy Resources",
+    "Comparing Energy Resources",
+    "Pressure",
+    "Pressure in Liquids",
+    "Practical Skills: Mechanics Experiments"
+   ]
+  },
+  {
+   "title": "Thermal Physics",
+   "topics": [
+    "States of Matter",
+    "The Particle Model",
+    "Temperature, Kinetic Energy and Absolute Zero",
+    "Gas Pressure and Particles",
+    "Brownian Motion",
+    "Gas Laws: pV = constant",
+    "Thermal Expansion",
+    "Internal Energy and Specific Heat Capacity",
+    "Measuring Specific Heat Capacity",
+    "Melting, Boiling and Cooling Curves",
+    "Evaporation and Cooling",
+    "Conduction",
+    "Convection",
+    "Thermal Radiation",
+    "Energy Balance and Earth's Temperature",
+    "Thermal Transfer in Everyday Life",
+    "Practical Skills: Thermal Experiments"
+   ]
+  },
+  {
+   "title": "Waves",
+   "topics": [
+    "What Waves Do",
+    "Wave Features and v = fλ",
+    "Reflection, Refraction and Diffraction",
+    "Diffraction: Gap Size and Wavelength",
+    "Reflection and Plane Mirrors",
+    "Refraction of Light",
+    "Refractive Index",
+    "Critical Angle, TIR and Optical Fibres",
+    "Lenses: Terms and Actions",
+    "Ray Diagrams: Real Images",
+    "Virtual Images, Magnifiers and Eyesight",
+    "Dispersion and the Visible Spectrum",
+    "The Electromagnetic Spectrum",
+    "Uses of EM Waves",
+    "EM Hazards and Communications",
+    "Digital and Analogue Signals",
+    "Sound Waves",
+    "Pitch, Loudness, Echoes and Speed of Sound",
+    "Ultrasound",
+    "Practical Skills: Optics and Sound"
+   ]
+  },
+  {
+   "title": "Electricity and Magnetism",
+   "topics": [
+    "Magnets and Magnetic Materials",
+    "Magnetic Fields",
+    "Electric Charge",
+    "Conductors, Insulators and Electric Fields",
+    "Electric Current",
+    "E.m.f. and Potential Difference",
+    "Resistance",
+    "Current–Voltage Graphs",
+    "Electrical Energy, Power and Cost",
+    "Circuit Components",
+    "Series Circuits",
+    "Parallel Circuits",
+    "Potential Dividers",
+    "Electrical Safety",
+    "Electromagnetic Induction",
+    "The a.c. Generator",
+    "Magnetic Effect of a Current",
+    "Force on a Current-Carrying Conductor",
+    "The d.c. Motor",
+    "Transformers",
+    "High-Voltage Transmission",
+    "Practical Skills: Electrical Experiments"
+   ]
+  },
+  {
+   "title": "Nuclear Physics",
+   "topics": [
+    "The Atom and Ions",
+    "Alpha-Particle Scattering",
+    "The Nucleus, Isotopes and Nuclide Notation",
+    "Fission and Fusion",
+    "Background Radiation and Count Rate",
+    "Alpha, Beta and Gamma",
+    "Deflection in Electric and Magnetic Fields",
+    "Radioactive Decay and Decay Equations",
+    "Half-Life",
+    "Half-Life from Data and Graphs",
+    "Uses of Radioactive Isotopes",
+    "Dangers and Safety"
+   ]
+  },
+  {
+   "title": "Space Physics",
+   "topics": [
+    "Day, Year, Seasons and the Moon",
+    "Orbital Speed",
+    "The Solar System",
+    "How the Solar System Formed",
+    "Gravity, Mass and Light-Travel Times",
+    "Elliptical Orbits and Planetary Data",
+    "The Sun and Stars",
+    "Galaxies and Light-Years",
+    "The Life Cycle of a Star",
+    "Redshift and the Big Bang",
+    "CMBR, Hubble Constant and the Age of the Universe"
+   ]
+  },
+  {
+   "title": "Practical Skills Toolkit",
+   "topics": [
+    "Variables and Planning",
+    "Measurements, Tables and Precision",
+    "Graphs, Gradients and Intercepts",
+    "Errors, Reliability and Improvements",
+    "Apparatus, Techniques and Safety"
+   ]
+  }
+ ],
+ "chemistry": [
+  {
+   "title": "States of Matter",
+   "topics": [
+    "Solids, Liquids and Gases",
+    "Changes of State",
+    "Gas Volume, Temperature and Pressure",
+    "Diffusion"
+   ]
+  },
+  {
+   "title": "Atoms, Elements and Compounds",
+   "topics": [
+    "Elements, Compounds and Mixtures",
+    "Inside the Atom",
+    "Electronic Configuration",
+    "Isotopes and Relative Atomic Mass",
+    "Ions and Ionic Bonding",
+    "Properties of Ionic Compounds",
+    "Covalent Bonding and Simple Molecules",
+    "Giant Covalent Structures",
+    "Metallic Bonding"
+   ]
+  },
+  {
+   "title": "Stoichiometry",
+   "topics": [
+    "Formulae and Ions",
+    "Word, Symbol and Ionic Equations",
+    "Relative Masses and Reacting Masses",
+    "The Mole and the Avogadro Constant",
+    "Gas Volumes at r.t.p.",
+    "Concentration and Titration Calculations",
+    "Reacting Masses and Limiting Reactants",
+    "Empirical and Molecular Formulae",
+    "Percentage Yield, Purity and Composition"
+   ]
+  },
+  {
+   "title": "Electrochemistry",
+   "topics": [
+    "What Electrolysis Is",
+    "Molten Compounds",
+    "Aqueous Solutions",
+    "Copper(II) Sulfate Electrolysis",
+    "Half-Equations and Charge Transfer",
+    "Electroplating",
+    "Hydrogen–Oxygen Fuel Cells"
+   ]
+  },
+  {
+   "title": "Chemical Energetics",
+   "topics": [
+    "Exothermic and Endothermic",
+    "Reaction Pathway Diagrams and Activation Energy",
+    "Bond Energies"
+   ]
+  },
+  {
+   "title": "Chemical Reactions",
+   "topics": [
+    "Physical and Chemical Changes",
+    "Factors Affecting Rate",
+    "Collision Theory",
+    "Measuring Rate and Rate Graphs",
+    "Reversible Reactions",
+    "Equilibrium and Changing Conditions",
+    "Haber and Contact Processes",
+    "Redox: Oxygen and Electrons",
+    "Oxidation Numbers",
+    "Oxidising and Reducing Agents"
+   ]
+  },
+  {
+   "title": "Acids, Bases and Salts",
+   "topics": [
+    "Reactions of Acids",
+    "Indicators and pH",
+    "Bases and Alkalis",
+    "Strong and Weak Acids; Proton Transfer",
+    "Acidic, Basic and Amphoteric Oxides",
+    "Solubility Rules",
+    "Making Soluble Salts",
+    "Insoluble Salts and Hydrated Salts"
+   ]
+  },
+  {
+   "title": "The Periodic Table",
+   "topics": [
+    "Arrangement and Trends",
+    "Group I: Alkali Metals",
+    "Group VII: Halogens",
+    "Transition Elements and Noble Gases"
+   ]
+  },
+  {
+   "title": "Metals",
+   "topics": [
+    "Properties and Uses of Metals",
+    "Alloys",
+    "The Reactivity Series",
+    "Displacement and the Oxide Layer",
+    "Rusting and Its Prevention",
+    "Extraction and the Blast Furnace",
+    "Extracting Aluminium"
+   ]
+  },
+  {
+   "title": "Chemistry of the Environment",
+   "topics": [
+    "Water: Tests and Purity",
+    "Water Supply and Pollution",
+    "Fertilisers",
+    "Air and Air Pollutants",
+    "Global Warming and Reducing Pollution",
+    "Photosynthesis"
+   ]
+  },
+  {
+   "title": "Organic Chemistry",
+   "topics": [
+    "Formulae and Functional Groups",
+    "Homologous Series and Isomers",
+    "Naming Organic Compounds",
+    "Fuels and Fractional Distillation",
+    "Alkanes",
+    "Cracking and Alkenes",
+    "Addition Reactions of Alkenes",
+    "Alcohols and Making Ethanol",
+    "Carboxylic Acids and Esters",
+    "Addition Polymers",
+    "Condensation Polymers and Proteins",
+    "Plastics and the Environment"
+   ]
+  },
+  {
+   "title": "Experimental Techniques and Analysis",
+   "topics": [
+    "Apparatus and Solution Words",
+    "Acid–Base Titration",
+    "Chromatography",
+    "Separation and Purity",
+    "Tests for Anions",
+    "Tests for Cations",
+    "Tests for Gases and Flame Tests"
+   ]
+  },
+  {
+   "title": "Practical Skills and Exam Technique",
+   "topics": [
+    "Readings and Results Tables",
+    "Graphs",
+    "Variables and Planning",
+    "Errors, Reliability and Improvements",
+    "Practical Methods You Must Know"
+   ]
+  }
+ ],
+ "biology": [
+  {
+   "title": "Characteristics and Classification",
+   "topics": [
+    "Characteristics of Living Things",
+    "Species, Binomial Names and Keys",
+    "Vertebrates and Arthropods",
+    "Five Kingdoms, Plants and Viruses"
+   ]
+  },
+  {
+   "title": "Cells and Movement In and Out",
+   "topics": [
+    "Plant and Animal Cells",
+    "Bacteria, Specialised Cells and Organisation",
+    "Magnification and Size",
+    "Diffusion",
+    "Osmosis",
+    "Plant Cells, Turgor and Potato Experiments",
+    "Active Transport"
+   ]
+  },
+  {
+   "title": "Biological Molecules and Enzymes",
+   "topics": [
+    "Elements and Building Blocks",
+    "Food Tests",
+    "DNA Structure",
+    "Enzyme Action",
+    "Temperature, pH and Denaturation"
+   ]
+  },
+  {
+   "title": "Plant Nutrition",
+   "topics": [
+    "Photosynthesis",
+    "Using Glucose and Mineral Ions",
+    "Investigating Photosynthesis",
+    "Limiting Factors",
+    "Leaf Structure"
+   ]
+  },
+  {
+   "title": "Human Nutrition",
+   "topics": [
+    "Balanced Diet",
+    "The Digestive System",
+    "Physical Digestion and Teeth",
+    "Chemical Digestion and Enzymes",
+    "Acid, Bile and Absorption"
+   ]
+  },
+  {
+   "title": "Transport in Plants",
+   "topics": [
+    "Xylem and Phloem",
+    "Water Uptake",
+    "Transpiration",
+    "Factors Affecting Transpiration and Wilting",
+    "Translocation"
+   ]
+  },
+  {
+   "title": "Transport in Animals",
+   "topics": [
+    "Circulatory Systems",
+    "Heart Structure",
+    "How the Heart Works",
+    "Exercise and Coronary Heart Disease",
+    "Blood Vessels",
+    "Blood"
+   ]
+  },
+  {
+   "title": "Diseases, Immunity and Drugs",
+   "topics": [
+    "Pathogens and Transmission",
+    "Body Defences and Controlling Spread",
+    "Antigens, Antibodies and Active Immunity",
+    "Vaccination and Passive Immunity",
+    "Cholera",
+    "Drugs and Antibiotics"
+   ]
+  },
+  {
+   "title": "Gas Exchange and Respiration",
+   "topics": [
+    "The Breathing System",
+    "Ventilation",
+    "Inspired vs Expired Air and Exercise",
+    "Protecting the Airways",
+    "Aerobic Respiration and Energy",
+    "Anaerobic Respiration and Oxygen Debt",
+    "Investigating Respiration"
+   ]
+  },
+  {
+   "title": "Excretion in Humans",
+   "topics": [
+    "Excretory Organs",
+    "The Nephron",
+    "The Liver and Deamination"
+   ]
+  },
+  {
+   "title": "Coordination and Response",
+   "topics": [
+    "Nervous System and Reflexes",
+    "Synapses",
+    "The Eye",
+    "Pupil Reflex, Accommodation, Rods and Cones",
+    "Hormones",
+    "Homeostasis and Blood Glucose",
+    "Temperature Control",
+    "Plant Tropisms and Auxin"
+   ]
+  },
+  {
+   "title": "Reproduction",
+   "topics": [
+    "Asexual and Sexual Reproduction",
+    "Flowers and Pollination",
+    "Fertilisation, Seeds and Germination",
+    "Human Reproductive Systems",
+    "Gametes and Pregnancy",
+    "Sex Hormones and the Menstrual Cycle",
+    "Sexually Transmitted Infections"
+   ]
+  },
+  {
+   "title": "Inheritance",
+   "topics": [
+    "Chromosomes, Genes and Proteins",
+    "Haploid, Diploid, Mitosis and Meiosis",
+    "Genetic Vocabulary",
+    "Monohybrid Crosses",
+    "Test Cross, Codominance and Blood Groups",
+    "Sex Linkage and Pedigrees"
+   ]
+  },
+  {
+   "title": "Variation and Selection",
+   "topics": [
+    "Variation",
+    "Mutation",
+    "Adaptive Features",
+    "Natural Selection and Adaptation",
+    "Selective Breeding"
+   ]
+  },
+  {
+   "title": "Organisms and Their Environment",
+   "topics": [
+    "Energy Flow and Food Chains",
+    "Food Webs, Decomposers and Human Impact",
+    "Ecological Pyramids",
+    "Energy Losses and Food Efficiency",
+    "The Carbon Cycle",
+    "The Nitrogen Cycle",
+    "Populations and Growth Curves"
+   ]
+  },
+  {
+   "title": "Human Influences on Ecosystems",
+   "topics": [
+    "Food Production",
+    "Habitat Destruction and Deforestation",
+    "Pollution and Eutrophication",
+    "Greenhouse Gases and Climate Change",
+    "Conservation"
+   ]
+  },
+  {
+   "title": "Biotechnology and Genetic Modification",
+   "topics": [
+    "Why Bacteria and Yeast?",
+    "Enzymes in Industry",
+    "Fermenters",
+    "Genetic Modification",
+    "GM Crops: For and Against"
+   ]
+  },
+  {
+   "title": "Practical Skills Toolkit",
+   "topics": [
+    "Variables and Controls",
+    "Tables and Measurements",
+    "Graphs",
+    "Calculations",
+    "Reliability, Errors and Safety",
+    "Drawing and Planning",
+    "Classic Practicals"
+   ]
+  }
+ ],
+ "maths": [
+  {
+   "title": "Numbers and the Number System",
+   "topics": [
+    "Primes, HCF, LCM and Fractions",
+    "Indices and Standard Form",
+    "Surds",
+    "Percentages",
+    "Ratio, Proportion and Compound Measures",
+    "Upper and Lower Bounds",
+    "Sets and Venn Diagrams",
+    "Estimation and Calculator Skills"
+   ]
+  },
+  {
+   "title": "Equations, Formulae and Identities",
+   "topics": [
+    "Expanding and Factorising",
+    "Algebraic Fractions",
+    "Changing the Subject",
+    "Linear and Simultaneous Equations",
+    "Quadratic Equations",
+    "Inequalities",
+    "Proportion and Proof"
+   ]
+  },
+  {
+   "title": "Sequences, Functions and Graphs",
+   "topics": [
+    "Sequences and Arithmetic Series",
+    "Functions",
+    "Straight-Line Graphs",
+    "Curves and Graphical Solutions",
+    "Real-Life and Kinematic Graphs",
+    "Differentiation"
+   ]
+  },
+  {
+   "title": "Geometry and Trigonometry",
+   "topics": [
+    "Angles and Polygons",
+    "Circle Theorems",
+    "Pythagoras and Right-Angled Trigonometry",
+    "Sine Rule, Cosine Rule and Area",
+    "3D Problems, Arcs and Sectors",
+    "Area, Surface Area and Volume",
+    "Similarity and Congruence",
+    "Bearings, Loci and Scale Drawings"
+   ]
+  },
+  {
+   "title": "Vectors and Transformation Geometry",
+   "topics": [
+    "Column Vectors and Magnitude",
+    "Vector Geometry",
+    "Transformations",
+    "Combined Transformations"
+   ]
+  },
+  {
+   "title": "Statistics and Probability",
+   "topics": [
+    "Averages and Frequency Tables",
+    "Charts, Scatter Graphs and Correlation",
+    "Cumulative Frequency and Box Plots",
+    "Histograms",
+    "Probability",
+    "Tree Diagrams and Conditional Probability",
+    "Two-Way Tables and Venn Probability"
+   ]
+  }
+ ],
+ "economics": [
+  {
+   "title": "The Basic Economic Problem",
+   "topics": [
+    "Scarcity, Wants and Choice",
+    "Factors of Production",
+    "Opportunity Cost",
+    "Production Possibility Curves"
+   ]
+  },
+  {
+   "title": "Allocation of Resources",
+   "topics": [
+    "Markets and Demand",
+    "Supply",
+    "Price Determination and Changes",
+    "Price Elasticity of Demand",
+    "Price Elasticity of Supply",
+    "Market Economic System",
+    "Market Failure"
+   ]
+  },
+  {
+   "title": "Microeconomic Decision-Makers",
+   "topics": [
+    "Money and Banking",
+    "Households",
+    "Workers and Wages",
+    "Types of Firms and Business Size",
+    "Production, Productivity and Scale",
+    "Costs, Revenue and Profit",
+    "Firm Aims and Market Structures"
+   ]
+  },
+  {
+   "title": "Government and the Macroeconomy",
+   "topics": [
+    "Macroeconomic Aims",
+    "Fiscal Policy",
+    "Monetary Policy",
+    "Supply-Side Policy",
+    "Economic Growth and GDP",
+    "Employment and Unemployment",
+    "Inflation"
+   ]
+  },
+  {
+   "title": "Economic Development",
+   "topics": [
+    "Living Standards and Poverty",
+    "Population",
+    "Differences Between Countries"
+   ]
+  },
+  {
+   "title": "International Trade and Globalisation",
+   "topics": [
+    "Specialisation and Free Trade",
+    "Trade Restrictions and Globalisation",
+    "Exchange Rates",
+    "Balance of Payments"
+   ]
+  }
+ ],
+ "business": [
+  {
+   "title": "Understanding Business Activity",
+   "topics": [
+    "What Businesses Do",
+    "Economic Sectors",
+    "Entrepreneurs and Business Plans",
+    "Measuring Size and Growing",
+    "Success and Failure",
+    "Types of Business Organisation",
+    "Franchises and Joint Ventures",
+    "Aims and Stakeholders"
+   ]
+  },
+  {
+   "title": "People in Business",
+   "topics": [
+    "Recruitment and Selection",
+    "Contracts and Employment Law",
+    "Training",
+    "Structures and Flexible Working",
+    "Management and Leadership",
+    "Downsizing and Trade Unions",
+    "Communication",
+    "Communication Barriers",
+    "Motivation Theories",
+    "Methods of Motivation"
+   ]
+  },
+  {
+   "title": "Marketing",
+   "topics": [
+    "The Role of Marketing",
+    "Market Share and Segments",
+    "Market Research",
+    "Product: Brand, Packaging, New Products",
+    "Product Life Cycle and Extension",
+    "Pricing",
+    "Place and E-commerce",
+    "Promotion",
+    "Marketing Mix, Law and New Markets"
+   ]
+  },
+  {
+   "title": "Operations Management",
+   "topics": [
+    "Methods of Production",
+    "Efficiency, Lean Production and Stock",
+    "Technology and Sustainability",
+    "Costs",
+    "Economies and Diseconomies of Scale",
+    "Break-Even Calculations",
+    "Break-Even Charts and Decisions",
+    "Quality",
+    "Location Decisions"
+   ]
+  },
+  {
+   "title": "Financial Information and Decisions",
+   "topics": [
+    "Why Firms Need Finance",
+    "Choosing a Source of Finance",
+    "Cash Flow Forecasts",
+    "Statement of Profit or Loss",
+    "Statement of Financial Position",
+    "Profitability Ratios",
+    "Liquidity and Users of Accounts"
+   ]
+  },
+  {
+   "title": "External Influences on Business Activity",
+   "topics": [
+    "The Business Cycle",
+    "Government Policy",
+    "Globalisation and Multinationals",
+    "Tariffs, Quotas and Exchange Rates",
+    "Environment, Ethics and Pressure Groups"
+   ]
+  }
+ ],
+ "accounting": [
+  {
+   "title": "The Fundamentals of Accounting",
+   "topics": [
+    "Book-keeping and Accounting",
+    "Assets, Liabilities and Equity",
+    "The Accounting Equation",
+    "Effect of Transactions on the Equation"
+   ]
+  },
+  {
+   "title": "Sources and Recording of Data",
+   "topics": [
+    "Double Entry Rules",
+    "Ledger Accounts and Balancing",
+    "Business Documents",
+    "Books of Prime Entry",
+    "Discounts",
+    "Cash Book and Petty Cash"
+   ]
+  },
+  {
+   "title": "Verification of Accounting Records",
+   "topics": [
+    "The Trial Balance",
+    "Errors Not Revealed by the Trial Balance",
+    "Journal Entries and Suspense Accounts",
+    "Effect of Errors on Profit and Position",
+    "Updating the Cash Book",
+    "Bank Reconciliation Statements",
+    "Control Accounts"
+   ]
+  },
+  {
+   "title": "Accounting Procedures",
+   "topics": [
+    "Capital and Revenue Items",
+    "Effect of Incorrect Treatment",
+    "Depreciation Methods",
+    "Recording Depreciation",
+    "Disposal of Non-current Assets",
+    "Accruals and Prepayments",
+    "Irrecoverable Debts",
+    "Allowance for Irrecoverable Debts",
+    "Valuation of Inventory"
+   ]
+  },
+  {
+   "title": "Preparation of Financial Statements",
+   "topics": [
+    "Sole Traders",
+    "Trading Account and Gross Profit",
+    "Profit for the Year and Adjustments",
+    "Statement of Financial Position",
+    "Drawings Adjustments",
+    "Partnerships: Features and Agreement",
+    "Appropriation Account",
+    "Capital and Current Accounts",
+    "Limited Companies",
+    "Company Accounts and Dividends",
+    "Manufacturing Costs",
+    "Manufacturing: Profit and Unrealised Profit",
+    "Clubs and Societies: Receipts and Payments",
+    "Income and Expenditure Account",
+    "Incomplete Records: Statements of Affairs",
+    "Incomplete Records: Mark-up, Margin and Missing Figures"
+   ]
+  },
+  {
+   "title": "Analysis and Interpretation",
+   "topics": [
+    "Profitability Ratios",
+    "Return on Capital Employed",
+    "Liquidity Ratios",
+    "Efficiency Ratios",
+    "Comparing Years and Recommending",
+    "Inter-business Comparison",
+    "Interested Parties",
+    "Limitations of Accounting Statements"
+   ]
+  },
+  {
+   "title": "Accounting Concepts and Modern Practice",
+   "topics": [
+    "Core Accounting Concepts",
+    "Prudence, Matching, Realisation and More",
+    "Ethics in Accounting",
+    "Technology and Sustainability"
+   ]
+  }
+ ],
+ "computer-science": [
+  {
+   "title": "Data Representation",
+   "topics": [
+    "Binary and Denary",
+    "Hexadecimal",
+    "Binary Addition and Overflow",
+    "Logical Shifts",
+    "Two's Complement",
+    "Text, Sound and Images",
+    "Storage Units and File Size",
+    "Compression"
+   ]
+  },
+  {
+   "title": "Data Transmission",
+   "topics": [
+    "Packets",
+    "Transmission Methods",
+    "USB",
+    "Error Detection",
+    "ARQ",
+    "Encryption"
+   ]
+  },
+  {
+   "title": "Hardware and Software",
+   "topics": [
+    "The CPU",
+    "Fetch-Decode-Execute",
+    "CPU Performance",
+    "Embedded Systems",
+    "Input, Output and Sensors",
+    "Memory and Storage",
+    "Network Hardware and Addresses",
+    "System and Utility Software",
+    "Languages and Translators",
+    "Interrupts"
+   ]
+  },
+  {
+   "title": "The Internet, Security and Automation",
+   "topics": [
+    "Internet and the Web",
+    "Cloud and Digital Currency",
+    "Cyber Threats",
+    "Protecting Data",
+    "Automated and Emerging Technologies"
+   ]
+  },
+  {
+   "title": "Algorithms and Programming",
+   "topics": [
+    "Program Development",
+    "Standard Algorithms",
+    "Validation and Verification",
+    "Variables, Types and Operators",
+    "Selection",
+    "Iteration",
+    "Trace Tables",
+    "Strings and Arrays",
+    "Subroutines, Libraries and Files",
+    "Errors and Good Code"
+   ]
+  },
+  {
+   "title": "Databases and Boolean Logic",
+   "topics": [
+    "Database Basics",
+    "Structured Query Language",
+    "Logic Gates",
+    "Logic Expressions and Truth Tables",
+    "Logic Problems"
+   ]
+  }
+ ],
+ "combined-science": [
+  {
+   "title": "Characteristics of living organisms",
+   "topics": [
+    "Characteristics of living organisms"
+   ]
+  },
+  {
+   "title": "Cells",
+   "topics": [
+    "Cell structure",
+    "Size of specimens"
+   ]
+  },
+  {
+   "title": "Movement into and out of cells",
+   "topics": [
+    "Diffusion",
+    "Osmosis",
+    "Active transport"
+   ]
+  },
+  {
+   "title": "Biological molecules",
+   "topics": [
+    "Biological molecules"
+   ]
+  },
+  {
+   "title": "Enzymes",
+   "topics": [
+    "Enzymes"
+   ]
+  },
+  {
+   "title": "Plant nutrition",
+   "topics": [
+    "Photosynthesis",
+    "Leaf structure"
+   ]
+  },
+  {
+   "title": "Human nutrition",
+   "topics": [
+    "Diet",
+    "Digestive system",
+    "Digestion"
+   ]
+  },
+  {
+   "title": "Transport in plants",
+   "topics": [
+    "Plant transport"
+   ]
+  },
+  {
+   "title": "Transport in animals",
+   "topics": [
+    "Blood and circulation"
+   ]
+  },
+  {
+   "title": "Diseases and immunity",
+   "topics": [
+    "Disease defence"
+   ]
+  },
+  {
+   "title": "Gas exchange in humans",
+   "topics": [
+    "Human gas exchange"
+   ]
+  },
+  {
+   "title": "Respiration",
+   "topics": [
+    "Respiration"
+   ]
+  },
+  {
+   "title": "Drugs",
+   "topics": [
+    "Drugs and antibiotics"
+   ]
+  },
+  {
+   "title": "Reproduction",
+   "topics": [
+    "Reproduction"
+   ]
+  },
+  {
+   "title": "Organisms and their environment",
+   "topics": [
+    "Ecosystems and cycles"
+   ]
+  },
+  {
+   "title": "Human influences on ecosystems",
+   "topics": [
+    "Human impacts and conservation"
+   ]
+  },
+  {
+   "title": "States of matter",
+   "topics": [
+    "Solids, liquids and gases"
+   ]
+  },
+  {
+   "title": "Atoms, elements and compounds",
+   "topics": [
+    "Elements, compounds and mixtures",
+    "Atomic structure",
+    "Ions and ionic bonds",
+    "Covalent bonds and simple molecules"
+   ]
+  },
+  {
+   "title": "Stoichiometry",
+   "topics": [
+    "Formulas and equations"
+   ]
+  },
+  {
+   "title": "Electrochemistry",
+   "topics": [
+    "Electrolysis"
+   ]
+  },
+  {
+   "title": "Chemical energetics",
+   "topics": [
+    "Exothermic and endothermic reactions"
+   ]
+  },
+  {
+   "title": "Chemical reactions",
+   "topics": [
+    "Reaction rates and redox"
+   ]
+  },
+  {
+   "title": "Acids, bases and salts",
+   "topics": [
+    "Acids, bases and indicators",
+    "Preparing salts"
+   ]
+  },
+  {
+   "title": "The Periodic Table",
+   "topics": [
+    "Arrangement and trends",
+    "Group I and Group VII",
+    "Transition elements and noble gases"
+   ]
+  },
+  {
+   "title": "Metals",
+   "topics": [
+    "Metal properties and uses",
+    "Alloys and reactivity",
+    "Corrosion and extraction"
+   ]
+  },
+  {
+   "title": "Chemistry of the environment",
+   "topics": [
+    "Water",
+    "Air quality and climate"
+   ]
+  },
+  {
+   "title": "Organic chemistry",
+   "topics": [
+    "Organic terms and fuels",
+    "Alkanes and alkenes",
+    "Polymers"
+   ]
+  },
+  {
+   "title": "Experimental techniques and chemical analysis",
+   "topics": [
+    "Apparatus and solution terms",
+    "Chromatography",
+    "Separation and purification",
+    "Ion and gas tests"
+   ]
+  },
+  {
+   "title": "Motion, forces and energy",
+   "topics": [
+    "Measurement and motion",
+    "Mass, weight and density",
+    "Forces",
+    "Energy, work and power",
+    "Pressure"
+   ]
+  },
+  {
+   "title": "Thermal physics",
+   "topics": [
+    "Particle model and gas pressure",
+    "Thermal expansion and evaporation",
+    "Thermal energy transfer"
+   ]
+  },
+  {
+   "title": "Waves",
+   "topics": [
+    "Wave properties",
+    "Reflection, refraction and diffraction",
+    "Electromagnetic spectrum",
+    "Sound and ultrasound"
+   ]
+  },
+  {
+   "title": "Electricity",
+   "topics": [
+    "Charge and current",
+    "Voltage, resistance and power",
+    "Circuit components and diagrams",
+    "Series and parallel circuits",
+    "Electrical safety and energy transfers"
+   ]
+  },
+  {
+   "title": "Space physics",
+   "topics": [
+    "The Solar System",
+    "The Sun and orbits",
+    "Life cycle of stars",
+    "Galaxies and the Universe"
+   ]
+  }
+ ],
+ "as-level-physics": [
+  {
+   "title": "Physical Quantities and Units",
+   "topics": [
+    "Physical Quantities and Estimates",
+    "SI Base Units and Derived Units",
+    "Homogeneity of Equations",
+    "Prefixes and Powers of Ten",
+    "Systematic and Random Errors",
+    "Combining Uncertainties",
+    "Scalars and Vectors",
+    "Adding and Subtracting Vectors",
+    "Resolving Vectors into Components"
+   ]
+  },
+  {
+   "title": "Kinematics",
+   "topics": [
+    "Distance, Displacement, Speed, Velocity",
+    "Motion Graphs: Gradients and Areas",
+    "Deriving the Equations of Motion",
+    "Using the Equations of Motion",
+    "Free Fall",
+    "Measuring g",
+    "Projectiles: Horizontal Launch",
+    "Projectiles at an Angle"
+   ]
+  },
+  {
+   "title": "Dynamics",
+   "topics": [
+    "Mass, Weight and F = ma",
+    "Momentum and Force",
+    "Newton's Laws of Motion",
+    "Lifts, Slopes and Connected Bodies",
+    "Drag and Terminal Velocity",
+    "Conservation of Momentum in One Dimension",
+    "Elastic and Inelastic Collisions",
+    "Momentum in Two Dimensions"
+   ]
+  },
+  {
+   "title": "Forces, Density and Pressure",
+   "topics": [
+    "Centre of Gravity and Moments",
+    "Couples and Torque",
+    "Principle of Moments",
+    "Equilibrium and the Vector Triangle",
+    "Density",
+    "Pressure and Hydrostatic Pressure",
+    "Upthrust and Archimedes' Principle"
+   ]
+  },
+  {
+   "title": "Work, Energy and Power",
+   "topics": [
+    "Work Done",
+    "Conservation of Energy and Efficiency",
+    "Power and P = Fv",
+    "Gravitational Potential Energy",
+    "Kinetic Energy",
+    "Energy Problems: Slopes and Falls"
+   ]
+  },
+  {
+   "title": "Deformation of Solids",
+   "topics": [
+    "Hooke's Law and the Spring Constant",
+    "Springs in Series and Parallel",
+    "Stress, Strain and the Young Modulus",
+    "Experiment: Young Modulus of a Wire",
+    "Elastic and Plastic Deformation",
+    "Elastic Potential Energy"
+   ]
+  },
+  {
+   "title": "Waves",
+   "topics": [
+    "Describing Waves",
+    "Phase Difference",
+    "The Wave Equation and the CRO",
+    "Intensity",
+    "Transverse and Longitudinal Waves",
+    "The Doppler Effect",
+    "The Electromagnetic Spectrum",
+    "Polarisation and Malus's Law"
+   ]
+  },
+  {
+   "title": "Superposition",
+   "topics": [
+    "The Principle of Superposition",
+    "Stationary Waves",
+    "Strings and Air Columns",
+    "Stationary-Wave Experiments",
+    "Diffraction",
+    "Interference and Coherence",
+    "Double-Slit Interference",
+    "The Diffraction Grating"
+   ]
+  },
+  {
+   "title": "Electricity",
+   "topics": [
+    "Current and Charge",
+    "Drift Speed: I = Anvq",
+    "Potential Difference and Power",
+    "Resistance and Ohm's Law",
+    "I–V Characteristics",
+    "Resistivity",
+    "Thermistors and LDRs"
+   ]
+  },
+  {
+   "title": "D.C. Circuits",
+   "topics": [
+    "Circuit Symbols and Diagrams",
+    "E.m.f. and Potential Difference",
+    "Internal Resistance",
+    "Kirchhoff's Laws",
+    "Series and Parallel Resistors",
+    "Circuit Problems",
+    "Potential Dividers",
+    "Sensors in Potential Dividers",
+    "Potentiometer and Null Methods"
+   ]
+  },
+  {
+   "title": "Particle Physics",
+   "topics": [
+    "Alpha-Particle Scattering",
+    "The Nuclear Atom and Nuclide Notation",
+    "Alpha, Beta and Gamma Radiation",
+    "Decay Equations and Conservation",
+    "Antiparticles, Neutrinos and Energy Spectra",
+    "Quarks",
+    "Hadrons, Baryons, Mesons and Leptons",
+    "Quark Changes in Beta Decay"
+   ]
+  },
+  {
+   "title": "Practical Skills (Paper 3)",
+   "topics": [
+    "The Paper and Collecting Data",
+    "Tables, Precision and Significant Figures",
+    "Drawing Graphs",
+    "Gradient, Intercept and y = mx + c",
+    "Uncertainty in Practical Work",
+    "Testing a Relationship",
+    "Limitations and Improvements",
+    "Classic AS Experiments"
+   ]
+  }
+ ],
+ "sat": [
+  {
+   "title": "Digital SAT Essentials",
+   "topics": [
+    "Test structure and adaptive modules",
+    "Bluebook tools, Desmos, and error analysis"
+   ]
+  },
+  {
+   "title": "Information and Ideas",
+   "topics": [
+    "Central ideas",
+    "Supporting details",
+    "Textual evidence",
+    "Evidence from tables and graphs",
+    "Logical inferences"
+   ]
+  },
+  {
+   "title": "Craft and Structure",
+   "topics": [
+    "Vocabulary in context",
+    "Text structure",
+    "Author's purpose",
+    "Function of a sentence",
+    "Cross-text connections"
+   ]
+  },
+  {
+   "title": "Expression of Ideas",
+   "topics": [
+    "Logical transitions",
+    "Rhetorical synthesis from notes",
+    "Purpose and audience"
+   ]
+  },
+  {
+   "title": "Standard English Conventions",
+   "topics": [
+    "Complete sentences and boundaries",
+    "Clauses and modifiers",
+    "Subject–verb agreement",
+    "Pronouns and agreement",
+    "Verb form and tense",
+    "Commas, semicolons, colons, and dashes"
+   ]
+  },
+  {
+   "title": "Algebra",
+   "topics": [
+    "Linear equations in one variable",
+    "Linear functions",
+    "Lines, slope, and intercepts",
+    "Equations in two variables",
+    "Systems of equations",
+    "Linear inequalities"
+   ]
+  },
+  {
+   "title": "Advanced Math",
+   "topics": [
+    "Equivalent expressions",
+    "Quadratic equations",
+    "Quadratic functions",
+    "Exponential functions",
+    "Polynomial and rational expressions",
+    "Radical and absolute-value equations"
+   ]
+  },
+  {
+   "title": "Problem-Solving and Data Analysis",
+   "topics": [
+    "Ratios, rates, percentages, and units",
+    "One-variable data",
+    "Tables, scatterplots, and models",
+    "Probability and conditional probability",
+    "Sampling, margin of error, and study design"
+   ]
+  },
+  {
+   "title": "Geometry and Trigonometry",
+   "topics": [
+    "Area, surface area, and volume",
+    "Lines, angles, triangles, and similarity",
+    "Right triangles and trigonometry",
+    "Circles, arcs, sectors, and coordinate geometry"
+   ]
+  }
+ ],
+ "primary-1-Math": [
+  {
+   "title": "Numbers to 100",
+   "topics": [
+    "Counting & Number Names (0-20)",
+    "Counting to 100 & Skip Counting",
+    "Place Value (Tens & Ones)",
+    "Comparing & Ordering Numbers"
+   ]
+  },
+  {
+   "title": "Addition within 20",
+   "topics": [
+    "Addition Facts within 10",
+    "Addition within 20 (Making Ten)",
+    "Addition Word Problems & Missing Number"
+   ]
+  },
+  {
+   "title": "Subtraction within 20",
+   "topics": [
+    "Subtraction Facts within 10",
+    "Subtraction within 20",
+    "Subtraction Word Problems & Fact Families"
+   ]
+  },
+  {
+   "title": "Shapes & Patterns",
+   "topics": [
+    "2D & 3D Shapes",
+    "Patterns (Repeating & Growing)"
+   ]
+  },
+  {
+   "title": "Measurement & Time",
+   "topics": [
+    "Length & Weight",
+    "Capacity & Volume Basics",
+    "Time: O'Clock, Half Past, Days & Seasons"
+   ]
+  },
+  {
+   "title": "Money & Data",
+   "topics": [
+    "Money: Coins & Counting",
+    "Data: Tally Charts & Picture Graphs"
+   ]
+  }
+ ],
+ "primary-1-Science": [
+  {
+   "title": "Living & Non-Living Things",
+   "topics": [
+    "Living vs Non-Living",
+    "Needs of Living Things"
+   ]
+  },
+  {
+   "title": "Plants",
+   "topics": [
+    "Parts of a Plant",
+    "How Plants Grow"
+   ]
+  },
+  {
+   "title": "Animals",
+   "topics": [
+    "Animal Groups",
+    "Animal Habitats",
+    "Baby Animals & Life Cycles"
+   ]
+  },
+  {
+   "title": "The Human Body",
+   "topics": [
+    "Body Parts",
+    "The Five Senses",
+    "Staying Healthy"
+   ]
+  },
+  {
+   "title": "Materials",
+   "topics": [
+    "Types of Materials & Properties",
+    "States of Matter"
+   ]
+  },
+  {
+   "title": "Weather, Seasons & Sky",
+   "topics": [
+    "Weather & Seasons",
+    "Day, Night & the Sky"
+   ]
+  }
+ ],
+ "primary-1-English": [
+  {
+   "title": "Alphabet & Phonics",
+   "topics": [
+    "Alphabet & Letter Sounds",
+    "Blending & Simple Words (CVC)",
+    "Rhyming Words"
+   ]
+  },
+  {
+   "title": "Sight Words & Vocabulary",
+   "topics": [
+    "Common Sight Words",
+    "Vocabulary & Opposites"
+   ]
+  },
+  {
+   "title": "Grammar Basics",
+   "topics": [
+    "Nouns & Verbs",
+    "Sentences: Capitals & Punctuation",
+    "Plurals & Pronouns"
+   ]
+  },
+  {
+   "title": "Reading Comprehension",
+   "topics": [
+    "Understanding Simple Stories",
+    "Sequencing Events & Story Details"
+   ]
+  },
+  {
+   "title": "Writing Basics",
+   "topics": [
+    "Building Sentences",
+    "Simple Punctuation & Capitalization Practice"
+   ]
+  }
+ ],
+ "primary-2-Math": [
+  {
+   "title": "Numbers to 1000",
+   "topics": [
+    "Place Value to 1000",
+    "Comparing, Ordering, and Rounding"
+   ]
+  },
+  {
+   "title": "Addition and Subtraction",
+   "topics": [
+    "Add Within 100",
+    "Subtract Within 100",
+    "Word Problems and Missing Numbers"
+   ]
+  },
+  {
+   "title": "Multiplication and Division",
+   "topics": [
+    "Equal Groups and Arrays",
+    "Sharing and Simple Division"
+   ]
+  },
+  {
+   "title": "Fractions, Shapes, and Patterns",
+   "topics": [
+    "Halves, Thirds, and Quarters",
+    "2D and 3D Shapes",
+    "Patterns"
+   ]
+  },
+  {
+   "title": "Measurement, Money, and Data",
+   "topics": [
+    "Length, Mass, Capacity, and Time",
+    "Money, Tables, and Graphs"
+   ]
+  }
+ ],
+ "primary-2-Science": [
+  {
+   "title": "Living Things",
+   "topics": [
+    "Plants and Their Needs",
+    "Animals and Habitats"
+   ]
+  },
+  {
+   "title": "The Human Body and Health",
+   "topics": [
+    "Body Systems Basics",
+    "Healthy Habits"
+   ]
+  },
+  {
+   "title": "Materials and Matter",
+   "topics": [
+    "Materials and Properties",
+    "Changing Materials"
+   ]
+  },
+  {
+   "title": "Forces, Energy, Earth, and Sky",
+   "topics": [
+    "Forces and Simple Machines",
+    "Light, Sound, Weather, and Space"
+   ]
+  },
+  {
+   "title": "Working Like a Scientist",
+   "topics": [
+    "Observing, Sorting, and Measuring",
+    "Predicting, Testing, and Explaining"
+   ]
+  }
+ ],
+ "primary-2-English": [
+  {
+   "title": "Phonics and Word Reading",
+   "topics": [
+    "Long Vowels and Silent e",
+    "Consonant Blends and Digraphs"
+   ]
+  },
+  {
+   "title": "Vocabulary and Spelling",
+   "topics": [
+    "Compound Words and Word Parts",
+    "Synonyms, Antonyms, and Context"
+   ]
+  },
+  {
+   "title": "Grammar and Sentences",
+   "topics": [
+    "Nouns, Verbs, and Adjectives",
+    "Punctuation, Capitals, and Tense"
+   ]
+  },
+  {
+   "title": "Reading Comprehension",
+   "topics": [
+    "Characters, Setting, and Events",
+    "Main Idea, Details, and Inference"
+   ]
+  },
+  {
+   "title": "Writing",
+   "topics": [
+    "Planning and Writing Sentences",
+    "Stories and Friendly Letters"
+   ]
+  }
+ ],
+ "primary-3-Math": [
+  {
+   "title": "Number Sense to 10000",
+   "topics": [
+    "Place Value to 10000",
+    "Compare, Order, and Round"
+   ]
+  },
+  {
+   "title": "Addition and Subtraction",
+   "topics": [
+    "Written Addition and Subtraction",
+    "Multi-Step Word Problems"
+   ]
+  },
+  {
+   "title": "Multiplication and Division",
+   "topics": [
+    "Multiplication Facts and Strategies",
+    "Division and Remainders"
+   ]
+  },
+  {
+   "title": "Fractions and Decimals",
+   "topics": [
+    "Fractions on Number Lines",
+    "Tenths, Hundredths, and Money"
+   ]
+  },
+  {
+   "title": "Geometry, Measurement, and Data",
+   "topics": [
+    "Angles, Perimeter, Area, and Time",
+    "Mass, Capacity, Graphs, and Chance"
+   ]
+  }
+ ],
+ "primary-3-Science": [
+  {
+   "title": "Plants and Life Cycles",
+   "topics": [
+    "Plant Life Cycles",
+    "Plant Structures and Survival"
+   ]
+  },
+  {
+   "title": "Animals, Habitats, and Food Chains",
+   "topics": [
+    "Animal Groups and Adaptations",
+    "Food Chains and Ecosystems"
+   ]
+  },
+  {
+   "title": "The Human Body and Health",
+   "topics": [
+    "Body Systems Working Together",
+    "Nutrition, Hygiene, and Safety"
+   ]
+  },
+  {
+   "title": "Rocks, Materials, and Changes",
+   "topics": [
+    "Rocks, Soil, and Fossils",
+    "Material Properties and Reversible Changes"
+   ]
+  },
+  {
+   "title": "Forces, Energy, Earth, and Investigation",
+   "topics": [
+    "Forces, Magnets, Light, and Sound",
+    "Earth, Weather, and Scientific Tests"
+   ]
+  }
+ ],
+ "primary-3-English": [
+  {
+   "title": "Word Reading and Spelling",
+   "topics": [
+    "Vowel Teams and R-Controlled Words",
+    "Prefixes, Suffixes, and Spelling Rules"
+   ]
+  },
+  {
+   "title": "Vocabulary and Word Meaning",
+   "topics": [
+    "Synonyms, Antonyms, and Shades of Meaning",
+    "Homophones, Multiple Meanings, and Figurative Language"
+   ]
+  },
+  {
+   "title": "Grammar, Sentences, and Punctuation",
+   "topics": [
+    "Sentence Structure and Parts of Speech",
+    "Commas, Apostrophes, and Dialogue"
+   ]
+  },
+  {
+   "title": "Reading Comprehension",
+   "topics": [
+    "Main Idea, Text Evidence, and Inference",
+    "Text Features, Summaries, and Point of View"
+   ]
+  },
+  {
+   "title": "Writing and Composition",
+   "topics": [
+    "Paragraphs and Informative Writing",
+    "Narratives, Letters, and Revision"
+   ]
+  }
+ ],
+ "primary-4-Math": [
+  {
+   "title": "Whole Numbers and Place Value",
+   "topics": [
+    "Numbers to 100000",
+    "Rounding, Factors, and Multiples"
+   ]
+  },
+  {
+   "title": "Operations and Problem Solving",
+   "topics": [
+    "Multi-Digit Operations",
+    "Multi-Step Applications"
+   ]
+  },
+  {
+   "title": "Fractions and Decimals",
+   "topics": [
+    "Fraction Equivalence and Operations",
+    "Decimals to Hundredths"
+   ]
+  },
+  {
+   "title": "Geometry and Measurement",
+   "topics": [
+    "Angles, Lines, and Shapes",
+    "Perimeter, Area, Volume, and Units"
+   ]
+  },
+  {
+   "title": "Data, Chance, and Algebraic Thinking",
+   "topics": [
+    "Data Displays and Probability",
+    "Patterns, Rules, and Equations"
+   ]
+  }
+ ],
+ "primary-4-Science": [
+  {
+   "title": "Living Things and Ecosystems",
+   "topics": [
+    "Classification and Adaptations",
+    "Food Webs and Environmental Change"
+   ]
+  },
+  {
+   "title": "Human Body and Health",
+   "topics": [
+    "Digestion, Circulation, and Respiration",
+    "Nutrition, Disease Prevention, and First Aid"
+   ]
+  },
+  {
+   "title": "Matter, Materials, and Energy",
+   "topics": [
+    "States of Matter and Particle Ideas",
+    "Material Properties, Heat, and Electricity"
+   ]
+  },
+  {
+   "title": "Forces, Earth, and Space",
+   "topics": [
+    "Forces, Motion, and Simple Machines",
+    "Earth Systems, Moon, and Weather"
+   ]
+  },
+  {
+   "title": "Scientific Investigation and Data",
+   "topics": [
+    "Planning Fair Tests"
+   ]
+  }
+ ],
+ "primary-4-English": [
+  {
+   "title": "Spelling, Morphology, and Word Study",
+   "topics": [
+    "Roots, Prefixes, and Suffixes",
+    "Spelling Patterns and Syllables"
+   ]
+  },
+  {
+   "title": "Vocabulary, Figurative Language, and Reference Skills",
+   "topics": [
+    "Context, Connotation, and Precise Words",
+    "Idioms, Similes, Metaphors, and Reference Tools"
+   ]
+  },
+  {
+   "title": "Grammar, Usage, and Mechanics",
+   "topics": [
+    "Clauses, Phrases, and Verb Tense",
+    "Punctuation, Dialogue, and Complex Sentences"
+   ]
+  },
+  {
+   "title": "Reading Analysis",
+   "topics": [
+    "Theme, Inference, and Text Evidence",
+    "Text Structure, Author's Purpose, and Comparing Texts"
+   ]
+  },
+  {
+   "title": "Writing, Research, and Revision",
+   "topics": [
+    "Explanatory and Opinion Writing",
+    "Narrative Craft, Research Notes, and Editing"
+   ]
+  }
+ ],
+ "primary-5-Math": [
+  {
+   "title": "Number Sense and Operations",
+   "topics": [
+    "Place Value, Powers, and Rounding",
+    "Efficient Whole-Number Calculations"
+   ]
+  },
+  {
+   "title": "Fractions, Decimals, and Percentages",
+   "topics": [
+    "Fraction Equivalence and Operations",
+    "Decimals and Percentages"
+   ]
+  },
+  {
+   "title": "Geometry and Measurement",
+   "topics": [
+    "Angles, Triangles, and Coordinates",
+    "Perimeter, Area, Volume, and Units"
+   ]
+  },
+  {
+   "title": "Data, Probability, and Graphs",
+   "topics": [
+    "Data Displays and Averages",
+    "Probability and Reasoning"
+   ]
+  },
+  {
+   "title": "Patterns, Ratios, and Algebra",
+   "topics": [
+    "Patterns, Rules, and Sequences",
+    "Ratios, Rates, and Simple Equations"
+   ]
+  }
+ ],
+ "primary-5-Science": [
+  {
+   "title": "Living Things and Ecosystems",
+   "topics": [
+    "Classification, Cells, and Adaptations",
+    "Food Webs and Environmental Change"
+   ]
+  },
+  {
+   "title": "Human Body and Health",
+   "topics": [
+    "Body Systems and Exercise",
+    "Nutrition, Microbes, and Prevention"
+   ]
+  },
+  {
+   "title": "Matter, Materials, and Energy",
+   "topics": [
+    "Particles, States, and Changes",
+    "Materials, Electricity, and Heat"
+   ]
+  },
+  {
+   "title": "Forces, Earth, and Space",
+   "topics": [
+    "Forces, Motion, and Machines",
+    "Earth, Weather, and Space"
+   ]
+  },
+  {
+   "title": "Scientific Investigation and Data",
+   "topics": [
+    "Fair Tests and Variables",
+    "Tables, Graphs, and Conclusions"
+   ]
+  }
+ ],
+ "primary-5-English": [
+  {
+   "title": "Word Study and Vocabulary",
+   "topics": [
+    "Roots, Prefixes, and Suffixes",
+    "Context, Nuance, and Reference Skills"
+   ]
+  },
+  {
+   "title": "Grammar, Usage, and Mechanics",
+   "topics": [
+    "Phrases, Clauses, and Sentence Types",
+    "Verb Tense, Agreement, and Punctuation"
+   ]
+  },
+  {
+   "title": "Reading Comprehension and Analysis",
+   "topics": [
+    "Inference, Theme, and Evidence",
+    "Text Structure, Point of View, and Author's Purpose"
+   ]
+  },
+  {
+   "title": "Writing and Composition",
+   "topics": [
+    "Planning, Paragraphs, and Organization",
+    "Narrative, Opinion, and Explanatory Writing"
+   ]
+  },
+  {
+   "title": "Research, Revision, and Presentation",
+   "topics": [
+    "Research, Notes, and Sources",
+    "Revision, Editing, and Speaking"
+   ]
+  }
+ ],
+ "primary-6-Math": [
+  {
+   "title": "Number, Integers, and Operations",
+   "topics": [
+    "Place Value, Indices, and Negative Numbers",
+    "Multi-Step Operations and Estimation"
+   ]
+  },
+  {
+   "title": "Fractions, Decimals, Percentages, and Ratio",
+   "topics": [
+    "Fraction and Decimal Operations",
+    "Percentages, Ratios, and Rates"
+   ]
+  },
+  {
+   "title": "Algebra, Coordinates, and Patterns",
+   "topics": [
+    "Expressions, Equations, and Formulae",
+    "Coordinates, Graphs, and Sequences"
+   ]
+  },
+  {
+   "title": "Geometry, Measures, and Scale",
+   "topics": [
+    "Angles, Circles, and 3D Shapes",
+    "Area, Volume, Surface Area, and Scale"
+   ]
+  },
+  {
+   "title": "Statistics, Probability, and Financial Thinking",
+   "topics": [
+    "Averages, Spread, and Graphs",
+    "Probability, Budgets, and Decision Making"
+   ]
+  }
+ ],
+ "primary-6-Science": [
+  {
+   "title": "Cells, Life Cycles, and Ecosystems",
+   "topics": [
+    "Cells, Reproduction, and Inheritance",
+    "Ecosystems, Adaptation, and Human Impact"
+   ]
+  },
+  {
+   "title": "Human Body, Health, and Disease",
+   "topics": [
+    "Body Systems and Homeostasis",
+    "Nutrition, Immunity, and Public Health"
+   ]
+  },
+  {
+   "title": "Matter, Energy, and Electricity",
+   "topics": [
+    "Particles, Mixtures, and Chemical Change",
+    "Electricity, Energy Transfer, and Circuits"
+   ]
+  },
+  {
+   "title": "Forces, Earth, and Space",
+   "topics": [
+    "Forces, Motion, Pressure, and Machines",
+    "Earth Systems, Space, and Climate"
+   ]
+  },
+  {
+   "title": "Scientific Investigation and Data",
+   "topics": [
+    "Planning Investigations and Evaluating Evidence",
+    "Data Displays, Conclusions, and Models"
+   ]
+  }
+ ],
+ "primary-6-English": [
+  {
+   "title": "Advanced Word Study and Vocabulary",
+   "topics": [
+    "Greek and Latin Roots, Affixes, and Word Families",
+    "Connotation, Figurative Language, and Academic Words"
+   ]
+  },
+  {
+   "title": "Grammar, Syntax, and Mechanics",
+   "topics": [
+    "Complex Sentences, Clauses, and Phrases",
+    "Punctuation, Voice, and Usage"
+   ]
+  },
+  {
+   "title": "Literature and Informational Reading",
+   "topics": [
+    "Theme, Character, Conflict, and Evidence",
+    "Argument, Text Structure, and Author's Craft"
+   ]
+  },
+  {
+   "title": "Writing Across Genres",
+   "topics": [
+    "Narrative Craft and Descriptive Writing",
+    "Argument, Explanation, and Formal Writing"
+   ]
+  },
+  {
+   "title": "Research, Media, Revision, and Speaking",
+   "topics": [
+    "Research, Media Literacy, and Source Use",
+    "Revision, Editing, Presentation, and Discussion"
+   ]
+  }
+ ]
+}

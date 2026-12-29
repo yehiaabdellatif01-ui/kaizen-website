@@ -1,0 +1,80 @@
+/* Subject, hub and study-app pages. Colours come from styles.css. */
+.main-nav a.nav-get { min-height: 42px; padding: 0 16px; color: #fff; }
+.main-nav a.nav-get:hover { color: #fff; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 9px; padding-top: 22px; color: var(--ink-soft); font-size: 14px; font-weight: 700; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: var(--red); }
+.crumbs i { opacity: .5; font-style: normal; }
+.subject-hero { padding-top: 38px; padding-bottom: 60px; }
+.subject-hero h1 { max-width: 900px; margin: 12px 0 18px; font-size: clamp(38px, 5.4vw, 66px); line-height: 1.06; letter-spacing: -2.2px; text-wrap: balance; }
+.subject-hero .hero-lede { max-width: 680px; margin-inline: 0; }
+.store-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+.subject-stats { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 40px 0 0; padding-top: 26px; border-top: 1.5px solid var(--line); }
+.subject-stats div { display: flex; flex-direction: column-reverse; }
+.subject-stats dt { color: var(--ink-soft); font-size: 14px; font-weight: 700; }
+.subject-stats dd { margin: 0; font-size: 34px; line-height: 1.15; font-weight: 900; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.subject-block { padding-block: 44px; }
+.subject-block h2 { margin: 0 0 10px; font-size: clamp(27px, 3.3vw, 40px); line-height: 1.14; letter-spacing: -1.2px; text-wrap: balance; }
+.subject-block h2 a { text-decoration-color: var(--red); text-underline-offset: 6px; }
+.block-lede { max-width: 660px; margin: 0; color: var(--ink-soft); font-size: 17px; }
+.more-line { margin-top: 22px; }
+.sample-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 26px 0 0; padding: 0; list-style: none; }
+.sample-list > li { display: flex; flex-direction: column; padding: 24px; border: 1.5px solid var(--line); border-radius: 18px; background: var(--card); }
+.sample-list h3 { margin: 0 0 14px; font-size: 18px; line-height: 1.4; }
+.sample-list ul { display: grid; gap: 7px; margin: 0 0 18px; padding: 0; list-style: none; }
+.sample-list ul li { padding: 9px 13px; border-radius: 10px; background: var(--paper); font-size: 15px; }
+.sample-list ul b { margin-right: 7px; color: var(--ink-soft); }
+.sample-list details { margin-top: auto; }
+summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--red); font-size: 22px; line-height: 1; }
+details[open] > summary::after { content: "–"; }
+summary:focus-visible, .subject-card:focus-visible, .crumbs a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 8px; }
+.sample-list summary { color: var(--red); font-size: 15px; }
+.sample-list details p { margin: 4px 0 0; font-size: 15px; line-height: 1.6; }
+.sample-list details strong { color: var(--green); }
+.unit-grid { columns: 3; column-gap: 16px; margin-top: 26px; }
+.unit-card { break-inside: avoid; margin-bottom: 16px; padding: 22px; border: 1.5px solid var(--line); border-radius: 18px; background: var(--card); }
+.unit-card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.unit-card h4 { margin: 14px 0 2px; font-size: 15px; }
+.unit-card p { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+.unit-card ul { margin: 10px 0 0; padding-left: 18px; color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
+.unit-card li::marker { color: var(--red); }
+.grade-grid { columns: 2; }
+.tip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 26px; }
+.tip-grid article > span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--red-soft); color: var(--red); font-size: 18px; font-weight: 900; }
+.tip-grid h3 { margin: 14px 0 6px; font-size: 19px; line-height: 1.3; }
+.tip-grid p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.65; }
+.faq { max-width: 820px; margin-top: 18px; }
+.faq details { border-bottom: 1.5px solid var(--line); }
+.faq summary { padding: 14px 0; font-size: 17px; }
+.faq p { margin: 0 0 18px; color: var(--ink-soft); font-size: 16px; line-height: 1.65; }
+.subject-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.subject-card { display: flex; align-items: center; gap: 14px; padding: 18px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--card); text-decoration: none; transition: border-color .18s ease, transform .18s ease; }
+.subject-card:hover { border-color: var(--c); transform: translateY(-2px); }
+.subject-icon { flex: 0 0 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; background: color-mix(in srgb, var(--c) 13%, transparent); font-size: 23px; }
+.subject-card-text { min-width: 0; display: flex; flex-direction: column; }
+.subject-card-text strong { font-size: 16px; line-height: 1.3; }
+.subject-card-text small { color: var(--ink-soft); font-size: 13px; }
+.subject-go { margin-left: auto; color: var(--ink-soft); }
+.subject-main .closing-cta { margin-top: 50px; }
+.card-link { text-decoration: none; }
+.card-link::before { content: ""; position: absolute; inset: 0; z-index: 1; }
+.card-link:focus-visible::before { outline: 3px solid var(--red); outline-offset: -3px; border-radius: 19px; }
+.site-footer nav { flex-wrap: wrap; }
+@media (max-width: 980px) {
+  .unit-grid { columns: 2; }
+  .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tip-grid { grid-template-columns: 1fr; gap: 24px; }
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .subject-hero { padding-top: 24px; padding-bottom: 34px; }
+  .subject-hero h1 { letter-spacing: -1.4px; }
+  .subject-block { padding-block: 32px; }
+  .sample-list, .subject-grid, .feature-grid { grid-template-columns: minmax(0, 1fr); }
+  .unit-grid, .grade-grid { columns: 1; }
+  .subject-stats { gap: 14px 30px; }
+  .subject-stats dd { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .subject-card { transition: none; } }
