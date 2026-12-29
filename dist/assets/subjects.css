@@ -62,6 +62,18 @@ summary:focus-visible, .subject-card:focus-visible, .crumbs a:focus-visible { ou
 .card-link::before { content: ""; position: absolute; inset: 0; z-index: 1; }
 .card-link:focus-visible::before { outline: 3px solid var(--red); outline-offset: -3px; border-radius: 19px; }
 .site-footer nav { flex-wrap: wrap; }
+.legal { padding-top: 30px; padding-bottom: 60px; }
+.legal > * { max-width: 760px; }
+.legal h1 { margin: 0 0 6px; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.1; letter-spacing: -1.4px; }
+.legal h2 { margin: 38px 0 8px; font-size: 22px; line-height: 1.3; }
+.legal p, .legal li { font-size: 16px; line-height: 1.7; }
+.legal li { margin-bottom: 8px; }
+.legal .muted { color: var(--ink-soft); }
+.legal a { color: var(--red); }
+.table-scroll { overflow-x: auto; }
+.legal table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px; }
+.legal th, .legal td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.legal th { background: var(--card); }
 @media (max-width: 980px) {
   .unit-grid { columns: 2; }
   .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

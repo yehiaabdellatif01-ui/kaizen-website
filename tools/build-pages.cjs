@@ -70,7 +70,7 @@ ${body}
     <footer class="site-footer section-shell">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">Kaizen</span></a>
       <p>Improve a little, every day.</p>
-      <nav aria-label="Footer navigation"><a href="/subjects/">Subjects</a><a href="/igcse/">IGCSE</a><a href="/sat/">SAT</a><a href="/study-app/">AI study app</a><a href="/collaborations/">Collaborations</a><a href="/contact/">Contact</a></nav>
+      <nav aria-label="Footer navigation"><a href="/subjects/">Subjects</a><a href="/igcse/">IGCSE</a><a href="/sat/">SAT</a><a href="/study-app/">AI study app</a><a href="/collaborations/">Collaborations</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav>
       <small>© <span data-year></span> Kaizen. All rights reserved. IGCSE, AS Level and SAT are trademarks of their owners, who are not affiliated with Kaizen and do not endorse it.</small>
     </footer>
   </body>
@@ -204,6 +204,13 @@ add({
         <article class="unit-card"><h3>University</h3><ul><li>Introduction to Mechanical Engineering</li><li>Mechanics</li><li>Microcontrollers</li><li>Periodontology</li><li>Basic Removable Prosthesis</li></ul></article>
         <article class="unit-card"><h3>General knowledge</h3><ul><li>Countries and Capitals</li><li>Human Body</li><li>Animal Kingdom</li><li>Music Theory</li><li>Aircraft</li><li>Car Systems</li><li>Farming</li><li>Trivia</li></ul></article></div></section>
 ${cta('Pick one. Start small.', 'You can switch subjects whenever you like.')}`,
+});
+
+// Policy text is copied unchanged from public/privacy.html in the main kaizen repo.
+add({
+  url: '/privacy/', title: 'Kaizen Privacy Policy', desc: 'How the Kaizen app collects, uses, protects and deletes your data, including advertising, children and your rights.',
+  crumbs: [['Privacy policy', '/privacy/']],
+  body: `      <article class="legal section-shell">\n${fs.readFileSync(path.join(__dirname, '../content/privacy.html'), 'utf8')}      </article>`,
 });
 
 const all = ['/', ...['/study-app/', '/subjects/', '/igcse/'], ...pages.filter((p) => !['/study-app/', '/subjects/', '/igcse/'].includes(p)), '/collaborations/', '/contact/'];
