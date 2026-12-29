@@ -20,7 +20,18 @@ Connect this repository and use `dist` as the output directory. No build command
 
 - Subjects: `content/pages.cjs`
 - Free topic pages: `content/practice-science.cjs`, `content/practice-maths.cjs` (original questions only, never exam-board text)
-- Arabic pages: `content/arabic.cjs`
+
+### Arabic
+
+Every English page except privacy, reset-password and class has an Arabic twin at `/ar` + the same address, joined by hreflang links and the switch in the header. When you change an English page, change its twin too; the build or the checker stops if they no longer match.
+
+- `content/arabic-home.cjs`: home, contact and collaborations. Pairs of English and Arabic text, applied to the English page in `dist/`
+- `content/arabic.cjs`: IGCSE, Egyptian Baccalaureate, SAT, study app, all subjects, primary school
+- `content/arabic-subjects.cjs`: subject pages. `why` follows the order of `qs` in `content/pages.cjs`
+- `content/arabic-topics.cjs`: topic pages. `why` follows the order of `qs` in the practice files
+- `dist/assets/trial-ar.js`: the "try it" questions on the home page
+
+Questions and answer options stay in English on purpose, because the exam and the app lessons are in English.
 
 ## Class game join page
 

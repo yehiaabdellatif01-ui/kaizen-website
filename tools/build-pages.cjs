@@ -4,13 +4,25 @@ const fs = require('fs'), path = require('path');
 const { subjects } = require('../content/pages.cjs');
 const topics = require('../content/topics.json');
 const practice = [...require('../content/practice-science.cjs'), ...require('../content/practice-maths.cjs')];
-const arabic = require('../content/arabic.cjs');
+const arabic = require('../content/arabic.cjs'), arSubjects = require('../content/arabic-subjects.cjs'), arTopics = require('../content/arabic-topics.cjs'), arHand = require('../content/arabic-home.cjs');
 const DIST = path.join(__dirname, '../dist'), SITE = 'https://thekaizenapp.com';
 const IOS = 'https://apps.apple.com/us/app/kaizen-learning-with-a-twist/id6792099629';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.kaizen.igcse';
-const twin = Object.fromEntries(arabic.flatMap((a) => [[a.url, a], [a.en, a]])); // pages that exist in both languages
+// English addresses that also exist in Arabic, at /ar + the same address.
+const twins = new Set([...arabic, ...Object.values(arHand)].map((a) => a.en).concat(subjects.map((s) => s.url), practice.map((t) => `/igcse/${t.subject}/${t.slug}/`)));
+const to = (url, lang) => (lang === 'ar' && twins.has(url.split('#')[0]) ? '/ar' + url : url);
 const today = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Arabic text: formulas, numbers with units and English terms keep their left-to-right order.
+const bidi = (s) => String(s).split(/([^\u0600-\u06FF\u200e\u200f]+)/).map((part, i) => {
+  if (i % 2 === 0) return e(part);
+  let [, a, mid, b] = part.match(/^([\s=:.,/"]*)([^]*?)([\s=:.,"]*)$/);
+  const n = (c) => mid.split(c).length - 1;
+  if (n('(') > n(')')) { const k = mid.lastIndexOf('('); b = mid.slice(k) + b; mid = mid.slice(0, k).replace(/\s+$/, (w) => { b = w + b; return ''; }); }
+  if (n(')') > n('(')) { const k = mid.indexOf(')') + 1; a += mid.slice(0, k); mid = mid.slice(k).replace(/^\s+/, (w) => { a += w; return ''; }); }
+  return e(a) + (/[A-Za-z\u0370-\u03ff=×÷+−%°√→:/]/.test(mid) ? `<bdi dir="ltr">${u(mid)}</bdi>` : e(mid)) + e(b);
+}).join('');
+const tx = (s, lang) => (lang === 'ar' ? bidi(s) : e(s));
 // Topic text: a number stays on the same line as its unit.
 const u = (s) => e(s).replace(/(\d) (?=(?:[kcmdµ]?m|k?g|mg|[kM]?J|[kM]?Pa|k?N|k?W|[kcm]?m|dm|mol|ms|s|h|min|V|A|Hz|Ω|°C|%)(?![a-z]))/g, '$1\u00a0');
 const sat = subjects.find((s) => s.id === 'sat'), as = subjects.find((s) => s.id === 'as-level-physics');
@@ -28,15 +40,45 @@ const UI = {
     foot: [['/subjects/', 'Subjects'], ['/igcse/', 'IGCSE'], ['/egyptian-baccalaureate/', 'Egyptian Baccalaureate'], ['/sat/', 'SAT'], ['/study-app/', 'AI study app'], ['/collaborations/', 'Collaborations'], ['/contact/', 'Contact'], ['/privacy/', 'Privacy']],
     legal: 'Kaizen. All rights reserved. IGCSE, AS Level and SAT are trademarks of their owners, who are not affiliated with Kaizen and do not endorse it.' },
   ar: { skip: 'انتقل إلى المحتوى', home: 'الرئيسية', root: '/ar/', menu: 'افتح القائمة', motto: 'تقدّم قليلًا كل يوم.', get: 'حمّل التطبيق',
-    nav: [['/ar/igcse/', 'IGCSE'], ['/ar/egyptian-baccalaureate/', 'البكالوريا المصرية'], ['/ar/sat/', 'SAT']],
-    foot: [['/ar/', 'الرئيسية'], ['/ar/igcse/', 'IGCSE'], ['/ar/egyptian-baccalaureate/', 'البكالوريا المصرية'], ['/ar/sat/', 'SAT'], ['/contact/', 'تواصل معنا'], ['/privacy/', 'الخصوصية']],
+    nav: [['/ar/subjects/', 'المواد'], ['/ar/igcse/', 'IGCSE'], ['/ar/egyptian-baccalaureate/', 'البكالوريا المصرية'], ['/ar/sat/', 'SAT'], ['/ar/contact/', 'تواصل معنا']],
+    homeNav: [['/ar/#how-it-works', 'كيف يعمل'], ['/ar/#categories', 'المواد'], ['/ar/#class-mode', 'للمعلمين'], ['/ar/collaborations/', 'الشراكات'], ['/ar/contact/', 'تواصل معنا']],
+    foot: [['/ar/subjects/', 'المواد'], ['/ar/igcse/', 'IGCSE'], ['/ar/egyptian-baccalaureate/', 'البكالوريا المصرية'], ['/ar/sat/', 'SAT'], ['/ar/study-app/', 'تطبيق المذاكرة'], ['/ar/collaborations/', 'الشراكات'], ['/ar/contact/', 'تواصل معنا'], ['/privacy/', 'الخصوصية']],
     legal: 'كايزن. جميع الحقوق محفوظة. IGCSE وSAT علامتان تجاريتان لأصحابهما، ولا علاقة لهم بكايزن ولا يرعونه.' },
 };
 
+const bare = (url) => url.replace(/^\/ar\//, '/');
+const alternates = (url) => (twins.has(bare(url)) ? `
+    <link rel="alternate" hreflang="en" href="${SITE}${bare(url)}" />
+    <link rel="alternate" hreflang="ar" href="${SITE}/ar${bare(url)}" />
+    <link rel="alternate" hreflang="x-default" href="${SITE}${bare(url)}" />` : '');
+// Links to the same page in the other language, or to that language's home page.
+const langSwitch = (url, lang) => (lang === 'ar' ? `<a class="lang-switch" href="${bare(url)}" lang="en" hreflang="en">English</a>` : `<a class="lang-switch" href="${twins.has(url) ? '/ar' + url : '/ar/'}" lang="ar" hreflang="ar">العربية</a>`);
+const header = (url, lang, nav = UI[lang].nav, plain) => {
+  const ui = UI[lang], here = (l) => (l === url || (l === to('/igcse/', lang) && url.startsWith(l)) ? ' aria-current="page"' : '');
+  return `<header class="site-header">
+      <a class="brand" href="${ui.root}" aria-label="Kaizen"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">Kaizen</span></a>
+      ${langSwitch(url, lang)}
+${plain ? '' : `      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><span class="sr-only">${ui.menu}</span></button>
+`}      <nav class="main-nav" id="main-nav" aria-label="${lang === 'ar' ? 'القائمة الرئيسية' : 'Main navigation'}">
+        ${nav.map(([l, n]) => `<a href="${l}"${here(l)}>${n}</a>`).join('\n        ')}
+        <a class="button button-primary nav-get" href="/download/">${ui.get}</a>${plain ? '' : `
+        <button class="theme-toggle" type="button" aria-label="${lang === 'ar' ? 'الوضع الداكن' : 'Switch to dark theme'}"><span class="theme-icon" aria-hidden="true">◐</span></button>`}
+      </nav>
+    </header>`;
+};
+const footer = (url, lang, plain) => {
+  const ui = UI[lang];
+  return `<footer class="site-footer section-shell">
+      <a class="brand" href="${ui.root}"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">Kaizen</span></a>
+      <p>${ui.motto}</p>
+      <nav aria-label="${lang === 'ar' ? 'روابط أسفل الصفحة' : 'Footer navigation'}">${ui.foot.map(([l, n]) => `<a href="${l}">${n}</a>`).join('')}${langSwitch(url, lang).replace(' class="lang-switch"', '')}</nav>
+      <small>© <span data-year>${plain ? today.slice(0, 4) : ''}</span> ${ui.legal}</small>
+    </footer>`;
+};
+
 function shell({ url, title, desc, crumbs, body, ld = [], noindex, script, plain, lang = 'en' }) {
-  const ui = UI[lang], pair = twin[url], other = pair && (lang === 'ar' ? pair.en : pair.url);
-  const here = (u) => (u === url || (u === '/igcse/' && url.startsWith('/igcse/')) ? ' aria-current="page"' : '');
-  const trail = url === '/ar/' ? [[ui.home, ui.root]] : [[ui.home, ui.root], ...crumbs];
+  const ui = UI[lang];
+  const trail = [[ui.home, ui.root], ...crumbs];
   const graph = [{ '@type': 'BreadcrumbList', itemListElement: trail.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })) }, ...ld];
   return `<!doctype html>
 <html lang="${lang}"${lang === 'ar' ? ' dir="rtl"' : ''}>
@@ -46,10 +88,7 @@ function shell({ url, title, desc, crumbs, body, ld = [], noindex, script, plain
     <meta name="theme-color" content="#F6F1E6" />
     <title>${e(title)}</title>
     <meta name="description" content="${e(desc)}" />
-    ${noindex ? '<meta name="robots" content="noindex" />\n    <meta name="referrer" content="no-referrer" />' : `<link rel="canonical" href="${SITE}${url}" />`}${pair ? `
-    <link rel="alternate" hreflang="en" href="${SITE}${pair.en}" />
-    <link rel="alternate" hreflang="ar" href="${SITE}${pair.url}" />
-    <link rel="alternate" hreflang="x-default" href="${SITE}${pair.en}" />` : ''}
+    ${noindex ? '<meta name="robots" content="noindex" />\n    <meta name="referrer" content="no-referrer" />' : `<link rel="canonical" href="${SITE}${url}" />`}${noindex ? '' : alternates(url)}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kaizen" />
     <meta property="og:title" content="${e(title)}" />
@@ -74,25 +113,12 @@ ${plain ? '' : `    <script>document.documentElement.classList.add("js")</script
   </head>
   <body>
     <a class="skip-link" href="#main">${ui.skip}</a>
-    <header class="site-header">
-      <a class="brand" href="${ui.root}" aria-label="Kaizen"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">Kaizen</span></a>
-${plain ? '' : `      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><span class="sr-only">${ui.menu}</span></button>
-`}      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        ${ui.nav.map(([u, n]) => `<a href="${u}"${here(u)}>${n}</a>`).join('\n        ')}
-        ${other ? `<a href="${other}" lang="${lang === 'ar' ? 'en' : 'ar'}" hreflang="${lang === 'ar' ? 'en' : 'ar'}">${lang === 'ar' ? 'English' : 'العربية'}</a>\n        ` : ''}<a class="button button-primary nav-get" href="/download/">${ui.get}</a>${plain ? '' : `
-        <button class="theme-toggle" type="button" aria-label="Switch to dark theme"><span class="theme-icon" aria-hidden="true">◐</span></button>`}
-      </nav>
-    </header>
+    ${header(url, lang, undefined, plain)}
     <main id="main" class="subject-main">
-      <nav class="crumbs section-shell" aria-label="Breadcrumb">${trail.map(([n, u], i) => (i === trail.length - 1 ? `<span aria-current="page">${e(n)}</span>` : `<a href="${u}">${e(n)}</a>`)).join('<i aria-hidden="true">/</i>')}</nav>
+      <nav class="crumbs section-shell" aria-label="${lang === 'ar' ? 'مسار الصفحة' : 'Breadcrumb'}">${trail.map(([n, u], i) => (i === trail.length - 1 ? `<span aria-current="page">${e(n)}</span>` : `<a href="${u}">${e(n)}</a>`)).join('<i aria-hidden="true">/</i>')}</nav>
 ${body}
     </main>
-    <footer class="site-footer section-shell">
-      <a class="brand" href="${ui.root}"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">Kaizen</span></a>
-      <p>${ui.motto}</p>
-      <nav aria-label="Footer navigation">${ui.foot.map(([u, n]) => `<a href="${u}">${n}</a>`).join('')}${lang === 'ar' ? '<a href="/" lang="en" hreflang="en">English</a>' : '<a href="/ar/" lang="ar" hreflang="ar">العربية</a>'}</nav>
-      <small>© <span data-year>${plain ? today.slice(0, 4) : ''}</span> ${ui.legal}</small>
-    </footer>
+    ${footer(url, lang, plain)}
   </body>
 </html>
 `;
@@ -107,74 +133,104 @@ const FACES = {
 };
 const faces = (ids) => `<div class="hero-faces" aria-hidden="true"><i></i>${ids.map((id) => `<img src="/assets/home/fig/${id}.svg" alt="" width="120" height="152" />`).join('')}<span><b>Correct!</b><em>+20</em></span></div>`;
 const phone = (img, alt) => `<div class="hero-faces hero-phone"><i></i><div><img src="/assets/home/${img}.webp" width="720" height="1558" alt="${e(alt)}" /></div></div>`;
-const hero = ({ kicker, h1, lede, stats, side, color }) => `      <section class="subject-hero section-shell${side ? ' has-side' : ''}"${color ? ` style="--c:${color}"` : ''}>
+const hero = ({ kicker, h1, lede, stats, side, color, lang }) => `      <section class="subject-hero section-shell${side ? ' has-side' : ''}"${color ? ` style="--c:${color}"` : ''}>
         ${side || ''}
         <span class="section-kicker">${e(kicker)}</span>
         <h1>${e(h1)}</h1>
-        <p class="hero-lede">${e(lede)}</p>
+        <p class="hero-lede">${tx(lede, lang)}</p>
         ${badges()}
-        ${stats ? `<dl class="subject-stats">${stats.map(([n, l]) => `<div><dt>${e(l)}</dt><dd>${e(n)}</dd></div>`).join('')}</dl>` : ''}
+        ${stats ? `<dl class="subject-stats">${stats.map(([n, l]) => `<div><dt>${e(l)}</dt><dd><bdi>${e(n)}</bdi></dd></div>`).join('')}</dl>` : ''}
       </section>`;
 // Arabic pages keep the question in English (the exam language) and explain it in Arabic.
-const samples = (qs, ar) => `<ol class="sample-list" data-samples${ar ? ' dir="ltr"' : ''}>${qs.map(([q, o, a, x]) => `<li data-answer="${a}"><h3${ar ? ' lang="en"' : ''}>${e(q)}</h3><ul${ar ? ' lang="en"' : ''}>${o.map((t, i) => `<li><b>${'ABCD'[i]}</b> ${e(t)}</li>`).join('')}</ul><details${ar ? ' dir="rtl"' : ''}><summary>${ar ? 'اعرض الإجابة' : 'Show the answer'}</summary><p><strong${ar ? ' dir="ltr" lang="en"' : ''}>${'ABCD'[a]}. ${e(o[a])}</strong><br />${e(x)}</p></details></li>`).join('')}</ol>`;
-const cta = (h, p) => `      <section class="closing-cta section-shell">
-        <div><span class="section-kicker">START TODAY</span><h2>${e(h)}</h2><p>${e(p)}</p></div>
-        <a class="button button-light" href="/download/">Get Kaizen <span aria-hidden="true">↗</span></a>
+const samples = (qs, ar) => `<ol class="sample-list" data-samples${ar ? ' dir="ltr"' : ''}>${qs.map(([q, o, a, x]) => `<li data-answer="${a}"><h3${ar ? ' lang="en"' : ''}>${e(q)}</h3><ul${ar ? ' lang="en"' : ''}>${o.map((t, i) => `<li><b>${'ABCD'[i]}</b> ${e(t)}</li>`).join('')}</ul><details${ar ? ' dir="rtl"' : ''}><summary>${ar ? 'اعرض الإجابة' : 'Show the answer'}</summary><p><strong${ar ? ' dir="ltr" lang="en"' : ''}>${'ABCD'[a]}. ${e(o[a])}</strong><br />${ar ? bidi(x) : e(x)}</p></details></li>`).join('')}</ol>`;
+const cta = (h, p, lang) => `      <section class="closing-cta section-shell">
+        <div><span class="section-kicker">${lang === 'ar' ? 'ابدأ اليوم' : 'START TODAY'}</span><h2>${e(h)}</h2><p>${e(p)}</p></div>
+        <a class="button button-light" href="/download/">${lang === 'ar' ? 'حمّل كايزن' : 'Get Kaizen'} <span aria-hidden="true">${lang === 'ar' ? '↖' : '↗'}</span></a>
         <span class="cta-kanji" aria-hidden="true">改善</span>
       </section>`;
-const card = (s, small) => `<a class="subject-card" href="${s.url}" style="--c:${s.color}"><span class="subject-icon" aria-hidden="true">${s.icon}</span><span class="subject-card-text"><strong>${e(small || s.name)}</strong><small>${s.soon ? 'Coming soon · ' : ''}${s.count} questions · ${s.levels} levels</small></span><span class="subject-go" aria-hidden="true">→</span></a>`;
-const faq = (items) => `      <section class="subject-block section-shell">
-        <h2>Common questions</h2>
-        <div class="faq">${items.map(([q, a]) => `<details><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</div>
+// Name of a subject in the page language; "1,800+" reads better in words in Arabic.
+const label = (s, lang, key = 'name') => (lang === 'ar' ? arSubjects[s.id] : s)[key];
+const many = (n) => 'أكثر من ' + n.replace('+', '');
+const card = (s, small, lang) => `<a class="subject-card" href="${to(s.url, lang)}" style="--c:${s.color}"><span class="subject-icon" aria-hidden="true">${s.icon}</span><span class="subject-card-text"><strong>${e(small || label(s, lang))}</strong><small>${lang === 'ar' ? `${s.soon ? 'قريبًا · ' : ''}${many(s.count)} سؤال · ${s.levels} مستوى` : `${s.soon ? 'Coming soon · ' : ''}${s.count} questions · ${s.levels} levels`}</small></span><span class="subject-go" aria-hidden="true">${lang === 'ar' ? '←' : '→'}</span></a>`;
+const faq = (items, lang) => `      <section class="subject-block section-shell">
+        <h2>${lang === 'ar' ? 'أسئلة شائعة' : 'Common questions'}</h2>
+        <div class="faq">${items.map(([q, a]) => `<details><summary>${tx(q, lang)}</summary><p>${tx(a, lang)}</p></details>`).join('')}</div>
       </section>`;
+const unitGrid = (units, lang) => `<div class="unit-grid"${lang === 'ar' ? ' lang="en" dir="ltr"' : ''}>${units.map((u) => `<article class="unit-card"><h3>${e(u.title)}</h3><ul>${u.topics.filter((t) => t.toLowerCase() !== u.title.toLowerCase() || u.topics.length > 1).map((t) => `<li>${e(t)}</li>`).join('')}</ul></article>`).join('').replace(/<ul><\/ul>/g, '')}</div>`;
+const tipGrid = (tips, lang) => `<div class="tip-grid">${tips.map(([h, p], i) => `<article><span>${i + 1}</span><h3>${tx(h, lang)}</h3><p>${tx(p, lang)}</p></article>`).join('')}</div>`;
 
 const topicUrl = (t) => `/igcse/${t.subject}/${t.slug}/`;
-const topicLinks = (id, h, p, not) => {
+const topicName = (t, lang) => (lang === 'ar' ? arTopics[`${t.subject}/${t.slug}`].name : t.name);
+const topicLinks = (id, h, p, not, lang) => {
   const list = practice.filter((t) => t.subject === id && t !== not);
   return list.length ? `      <section class="subject-block section-shell">
         <h2>${e(h)}</h2>${p ? `\n        <p class="block-lede">${e(p)}</p>` : ''}
-        <ul class="topic-links">${list.map((t) => `<li><a href="${topicUrl(t)}">${e(t.name)}</a></li>`).join('')}</ul>
+        <ul class="topic-links">${list.map((t) => `<li><a href="${to(topicUrl(t), lang)}">${tx(topicName(t, lang), lang)}</a></li>`).join('')}</ul>
       </section>` : '';
 };
-const tableHtml = (t) => `<div class="table-scroll"><table class="topic-table"><thead><tr>${t.head.map((c) => `<th scope="col">${e(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${e(c)}</td>` : `<th scope="row">${e(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+const tableHtml = (t, lang) => `<div class="table-scroll"><table class="topic-table"><thead><tr>${t.head.map((c) => `<th scope="col">${tx(c, lang)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${tx(c, lang)}</td>` : `<th scope="row">${tx(c, lang)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 const pages = [];
 const add = (p) => { if (!p.noindex) pages.push(p.url); const d = path.join(DIST, p.url); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), shell(p)); };
 
-for (const s of subjects) {
-  const isI = igcse.includes(s), isB = bac.includes(s), units = topics[s.id];
+// All fixed words of a subject page, one set per language.
+const SUBJECT = {
+  en: {
+    bac: 'Egyptian Baccalaureate', subjects: 'Subjects', kicker: (s, isB, isI) => (s.soon ? 'COMING SOON' : isB ? '2ND SECONDARY · ENGLISH' : isI ? 'IGCSE REVISION' : 'EXAM PRACTICE'), h1: (n) => `${n} practice, one step at a time.`,
+    stats: ['practice questions', 'short levels', 'units'], course: (n) => `${n} practice`, tryIt: (n) => `Try these ${n} questions`, pick: 'Pick an answer and see why it is right.',
+    free: (n) => `Free ${n} questions by topic`, freeText: 'Notes, a worked example and questions with answers. No sign-up.', topics: (n) => `${n} topics in Kaizen`, topicsText: 'Each topic is a short level: learn the idea, practise it, then try harder questions.',
+    revise: (n) => `How to revise ${n}`, more: 'More subjects', start: (n) => `Start ${n} with one small level.`, soonStart: 'Start with Physics or Business today.', startText: 'A few minutes a day is enough to keep moving.',
+    faq: (s, n) => [
+      ...(s.soon ? [['When will it be in the app?', 'The course is written and is being prepared for release. Physics and Business Administration are already in the app.']] : []),
+      [`Is Kaizen free for ${n}?`, 'Kaizen is free to download on iPhone and Android, and you can start learning right away.'],
+      ['What happens when I get a question wrong?', 'You see a short explanation at once, and the question comes back later so you can fix it. You can also ask the AI tutor about the question on your screen.'],
+      ['Does Kaizen replace my school or textbook?', 'No. It is practice. Use it next to your lessons and past papers to find weak topics and keep them fresh.'],
+    ],
+  },
+  ar: {
+    bac: 'البكالوريا المصرية', subjects: 'المواد', kicker: (s, isB, isI) => (s.soon ? 'قريبًا' : isB ? 'تانية ثانوي · بالإنجليزية' : isI ? 'مراجعة IGCSE' : 'تدريب على الامتحان'), h1: (n) => `${n}: خطوة صغيرة كل مرة.`,
+    stats: ['سؤال تدريب', 'مستوى قصير', 'وحدات'], course: (n) => `تدريب ${n}`, tryIt: (n) => `جرّب أسئلة ${n}`, pick: 'السؤال بالإنجليزية كما في الامتحان، والشرح بالعربية. اختر إجابة لترى السبب.',
+    free: (n) => `شرح ${n} وأسئلة مجانية لكل موضوع`, freeText: 'ملخص بالعربية ومثال محلول وأسئلة بإجاباتها. بلا تسجيل.', topics: (n) => `موضوعات ${n} في كايزن`, topicsText: 'كل موضوع مستوى قصير: تعلّم الفكرة، تدرّب عليها، ثم جرّب أسئلة أصعب. الأسماء بالإنجليزية كما في التطبيق.',
+    revise: (n) => `كيف تذاكر ${n}؟`, more: 'مواد أخرى', start: (n) => `ابدأ ${n} بمستوى صغير واحد.`, soonStart: 'ابدأ اليوم بالفيزياء أو إدارة الأعمال.', startText: 'دقائق قليلة كل يوم تكفي لتستمر.',
+    faq: (s, n) => [
+      ...(s.soon ? [['متى تتوفر المادة في التطبيق؟', 'كُتبت المادة ويجري تجهيزها للنشر. الفيزياء وإدارة الأعمال متاحتان الآن في التطبيق.']] : []),
+      ['هل الدروس باللغة العربية؟', 'لا. الدروس والأسئلة داخل التطبيق باللغة الإنجليزية، لأنها لغة الامتحان. أما هذا الموقع فبالعربية.'],
+      ['هل التطبيق مجاني؟', 'تحميل كايزن مجاني على آيفون وأندرويد، ويمكنك أن تبدأ التعلم مباشرة.'],
+      ['ماذا يحدث عندما أخطئ في سؤال؟', 'ترى شرحًا قصيرًا فورًا، ثم يعود السؤال لاحقًا لتصحّحه. ويمكنك أيضًا أن تسأل المدرّس الذكي عن السؤال الذي أمامك.'],
+      ['هل يغني كايزن عن المدرسة أو الكتاب؟', 'لا، هو للتدريب. استخدمه مع دروسك والامتحانات السابقة لتكتشف نقاط ضعفك وتراجعها.'],
+    ],
+  },
+};
+for (const lang of ['en', 'ar']) for (const s of subjects) {
+  if (lang === 'ar' && !arSubjects[s.id].why) continue; // SAT has its own page in arabic.cjs
+  const isI = igcse.includes(s), isB = bac.includes(s), units = topics[s.id], w = SUBJECT[lang], c = lang === 'ar' ? { ...s, ...arSubjects[s.id] } : s, url = to(s.url, lang);
   const related = isB ? [...bac.filter((x) => x !== s), ...igcse.filter((x) => ['physics', 'chemistry', 'business', 'maths'].includes(x.id))] : isI ? igcse.filter((x) => x !== s).slice(0, 8) : [as, sat, ...igcse].filter((x) => x !== s).slice(0, 6);
   add({
-    url: s.url, title: s.title, desc: s.desc,
-    crumbs: isB ? [['Egyptian Baccalaureate', '/egyptian-baccalaureate/'], [s.short, s.url]] : isI ? [['IGCSE', '/igcse/'], [s.short, s.url]] : [['Subjects', '/subjects/'], [s.short, s.url]],
-    ld: [{ '@type': 'Course', name: `${s.name} practice`, description: s.desc, url: SITE + s.url, inLanguage: 'en', provider: { '@type': 'Organization', name: 'Kaizen', url: SITE + '/' } }],
-    body: `${hero({ kicker: s.soon ? 'COMING SOON' : isB ? '2ND SECONDARY · ENGLISH' : isI ? 'IGCSE REVISION' : 'EXAM PRACTICE', h1: `${s.name} practice, one step at a time.`, lede: s.lede, stats: [[s.count, 'practice questions'], [s.levels, 'short levels'], [units.length, 'units']], side: faces(FACES[s.id]), color: s.color })}
+    url, title: c.title, desc: c.desc, lang,
+    crumbs: [isB ? [w.bac, to('/egyptian-baccalaureate/', lang)] : isI ? ['IGCSE', to('/igcse/', lang)] : [w.subjects, to('/subjects/', lang)], [c.short, url]],
+    ld: [{ '@type': 'Course', name: w.course(c.name), description: c.desc, url: SITE + url, inLanguage: 'en', provider: { '@type': 'Organization', name: 'Kaizen', url: SITE + '/' } }],
+    body: `${hero({ kicker: w.kicker(s, isB, isI), h1: w.h1(c.name), lede: c.lede, stats: [[s.count, w.stats[0]], [s.levels, w.stats[1]], [units.length, w.stats[2]]], side: faces(FACES[s.id]), color: s.color, lang })}
       <section class="subject-block section-shell">
-        <h2>Try these ${e(s.name)} questions</h2>
-        <p class="block-lede">Pick an answer and see why it is right.</p>
-        ${samples(s.qs)}
+        <h2>${e(w.tryIt(c.name))}</h2>
+        <p class="block-lede">${w.pick}</p>
+        ${samples(lang === 'ar' ? s.qs.map(([q, o, a], i) => [q, o, a, c.why[i]]) : s.qs, lang === 'ar')}
       </section>
-${topicLinks(s.id, `Free ${s.name} questions by topic`, 'Notes, a worked example and questions with answers. No sign-up.')}
+${topicLinks(s.id, w.free(c.name), w.freeText, null, lang)}
       <section class="subject-block section-shell">
-        <h2>${e(s.name)} topics in Kaizen</h2>
-        <p class="block-lede">Each topic is a short level: learn the idea, practise it, then try harder questions.</p>
-        <div class="unit-grid">${units.map((u) => `<article class="unit-card"><h3>${e(u.title)}</h3><ul>${u.topics.filter((t) => t.toLowerCase() !== u.title.toLowerCase() || u.topics.length > 1).map((t) => `<li>${e(t)}</li>`).join('')}</ul></article>`).join('').replace(/<ul><\/ul>/g, '')}</div>
+        <h2>${e(w.topics(c.name))}</h2>
+        <p class="block-lede">${w.topicsText}</p>
+        ${unitGrid(units, lang)}
       </section>
       <section class="subject-block section-shell">
-        <h2>How to revise ${e(s.name)}</h2>
-        <div class="tip-grid">${s.tips.map(([h, p], i) => `<article><span>${i + 1}</span><h3>${e(h)}</h3><p>${e(p)}</p></article>`).join('')}</div>
+        <h2>${e(w.revise(c.name))}</h2>
+        ${tipGrid(c.tips, lang)}
       </section>
-${faq([
-  ...(s.soon ? [['When will it be in the app?', 'The course is written and is being prepared for release. Physics and Business Administration are already in the app.']] : []),
-  [`Is Kaizen free for ${s.name}?`, 'Kaizen is free to download on iPhone and Android, and you can start learning right away.'],
-  ['What happens when I get a question wrong?', 'You see a short explanation at once, and the question comes back later so you can fix it. You can also ask the AI tutor about the question on your screen.'],
-  ['Does Kaizen replace my school or textbook?', 'No. It is practice. Use it next to your lessons and past papers to find weak topics and keep them fresh.'],
-])}
+${faq(w.faq(s, c.name), lang)}
       <section class="subject-block section-shell">
-        <h2>More subjects</h2>
-        <div class="subject-grid">${related.map((x) => card(x)).join('')}</div>
+        <h2>${w.more}</h2>
+        <div class="subject-grid">${related.map((x) => card(x, '', lang)).join('')}</div>
       </section>
-${cta(s.soon ? 'Start with Physics or Business today.' : `Start ${s.short} with one small level.`, 'A few minutes a day is enough to keep moving.')}`,
+${cta(s.soon ? w.soonStart : w.start(c.short), w.startText, lang)}`,
   });
 }
 
@@ -185,63 +241,89 @@ const TOPIC = {
     questions: (name) => `${name} questions`, pick: 'Pick an answer and see why it is right.', more: (subject) => `More ${subject} topics`, all: (subject) => `Practise all of ${subject}`,
     ctaTitle: (name) => `Get more ${name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} practice in the app.`, ctaText: 'Short levels, instant explanations, and questions that come back before you forget.',
   },
+  ar: {
+    jump: 'اذهب إلى الأسئلة', read: 'اقرأ الملخص', notes: 'ما تحتاج إلى معرفته', example: 'مثال محلول', mistakes: 'أخطاء شائعة',
+    questions: (name) => `أسئلة على ${name}`, pick: 'السؤال بالإنجليزية كما في الامتحان، والشرح بالعربية. اختر إجابة لترى السبب.', more: (subject) => `موضوعات أخرى في ${subject}`, all: (subject) => `تدرّب على كل ${subject}`,
+    ctaTitle: () => 'تدريب أكثر على هذا الموضوع في التطبيق.', ctaText: 'مستويات قصيرة وشرح فوري وأسئلة تعود إليك قبل أن تنسى.',
+  },
 };
 const topicBody = (t, s, lang = 'en') => {
-  const w = TOPIC[lang];
+  const w = TOPIC[lang], v = lang === 'ar' ? bidi : u, name = label(s, lang);
   return `      <article class="topic" style="--c:${s.color}">
       <header class="topic-hero section-shell">
         <div>
-          <span class="section-kicker">${e(s.name.toUpperCase())}</span>
-          <h1>${e(t.name)}</h1>
-          <p class="hero-lede">${e(t.lede)}</p>
+          <span class="section-kicker">${e(name.toUpperCase())}</span>
+          <h1>${tx(t.name, lang)}</h1>
+          <p class="hero-lede">${tx(t.lede, lang)}</p>
           <p class="topic-jump"><a class="button button-primary" href="#questions">${w.jump}</a><a class="button button-quiet" href="#notes">${w.read}</a></p>
         </div>
         ${faces(FACES[t.subject])}
       </header>
       <section class="topic-part section-shell" id="notes">
-        <h2>${w.notes}</h2>${t.table ? `\n          ${tableHtml(t.table)}` : ''}${t.figure ? `\n          <div class="topic-figure-card">${t.figure()}</div>` : ''}
-        <dl class="topic-notes${t.notes.length % 2 ? ' is-odd' : ''}">${t.notes.map(([h, p]) => `<div><dt>${e(h)}</dt><dd>${u(p)}</dd></div>`).join('')}</dl>
+        <h2>${w.notes}</h2>${t.table ? `\n          ${tableHtml(t.table, lang)}` : ''}${t.figure ? `\n          <div class="topic-figure-card">${t.figure()}</div>` : ''}
+        <dl class="topic-notes${t.notes.length % 2 ? ' is-odd' : ''}">${t.notes.map(([h, p]) => `<div><dt>${tx(h, lang)}</dt><dd>${v(p)}</dd></div>`).join('')}</dl>
       </section>
       <section class="topic-part section-shell">
         <h2>${w.example}</h2>
-        <div class="topic-example"><p><strong>${u(t.example[0])}</strong></p><ol>${t.example[1].map((l) => `<li><span>${u(l)}</span></li>`).join('')}</ol></div>
+        <div class="topic-example"><p><strong>${v(t.example[0])}</strong></p><ol>${t.example[1].map((l) => `<li><span>${v(l)}</span></li>`).join('')}</ol></div>
       </section>
       <section class="topic-part section-shell">
         <h2>${w.mistakes}</h2>
-        <ul class="topic-mistakes">${t.mistakes.map((m) => `<li>${u(m)}</li>`).join('')}</ul>
+        <ul class="topic-mistakes">${t.mistakes.map((m) => `<li>${v(m)}</li>`).join('')}</ul>
       </section>
     </article>
     <section class="subject-block topic-questions section-shell" id="questions">
-      <h2>${e(w.questions(t.name))}</h2>
+      <h2>${tx(w.questions(t.name), lang)}</h2>
       <p class="block-lede">${w.pick}</p>
       ${samples(t.qs, lang === 'ar')}
     </section>
-${topicLinks(t.subject, w.more(s.name), '', t)}
-    <section class="subject-block section-shell"><h2>${e(w.all(s.name))}</h2><div class="subject-grid">${card(s)}</div></section>
-${cta(w.ctaTitle(t.name), w.ctaText).replace('/download/', `/download/?utm_source=website&utm_medium=topic&utm_campaign=${t.slug}`)}`;
+${topicLinks(t.subject, w.more(name), '', practice.find((x) => x.slug === t.slug), lang)}
+    <section class="subject-block section-shell"><h2>${e(w.all(name))}</h2><div class="subject-grid">${card(s, '', lang)}</div></section>
+${cta(w.ctaTitle(t.name), w.ctaText, lang).replace('/download/', `/download/?utm_source=website&utm_medium=topic&utm_campaign=${t.slug}`)}`;
 };
 
 // Free topic pages: /igcse/<subject>/<topic>/
-for (const t of practice) {
-  const s = igcse.find((x) => x.id === t.subject), url = topicUrl(t);
+for (const lang of ['en', 'ar']) for (const en of practice) {
+  const s = igcse.find((x) => x.id === en.subject), url = to(topicUrl(en), lang), ar = arTopics[`${en.subject}/${en.slug}`];
+  const t = lang === 'ar' ? { ...en, ...ar, qs: en.qs.map(([q, o, a], i) => [q, o, a, ar.why[i]]) } : en;
   add({
-    url, title: t.title, desc: t.desc,
-    crumbs: [['IGCSE', '/igcse/'], [s.short, s.url], [t.name, url]],
-    ld: [{ '@type': 'LearningResource', name: t.title, description: t.desc, url: SITE + url, inLanguage: 'en', isAccessibleForFree: true, learningResourceType: 'Practice questions', educationalLevel: 'IGCSE', about: t.name, provider: { '@type': 'Organization', name: 'Kaizen', url: SITE + '/' } }],
-    body: topicBody(t, s),
+    url, title: t.title, desc: t.desc, lang,
+    crumbs: [['IGCSE', to('/igcse/', lang)], [label(s, lang, 'short'), to(s.url, lang)], [t.name, url]],
+    ld: [{ '@type': 'LearningResource', name: t.title, description: t.desc, url: SITE + url, inLanguage: lang, isAccessibleForFree: true, learningResourceType: 'Practice questions', educationalLevel: 'IGCSE', about: en.name, provider: { '@type': 'Organization', name: 'Kaizen', url: SITE + '/' } }],
+    body: topicBody(t, s, lang),
   });
 }
 
-// Arabic pages
+// Arabic hub pages
+const byId = (id) => subjects.find((s) => s.id === id);
 for (const a of arabic) {
-  const block = (b) => `      <section class="subject-block section-shell"><h2>${e(b.h)}</h2>${b.note ? `<p class="block-lede">${e(b.note)}</p>` : ''}${b.tips ? `<div class="tip-grid">${b.tips.map(([h, p], i) => `<article><span>${i + 1}</span><h3>${e(h)}</h3><p>${e(p)}</p></article>`).join('')}</div>` : ''}${b.links ? `<div class="subject-grid">${b.links.map(([u, i, n, d]) => `<a class="subject-card" href="${u}" style="--c:${a.color}"><span class="subject-icon" aria-hidden="true">${i}</span><span class="subject-card-text"><strong>${e(n)}</strong><small>${e(d)}</small></span><span class="subject-go" aria-hidden="true">←</span></a>`).join('')}</div>` : ''}${b.qs ? samples(b.qs, true) : ''}</section>`;
+  const links = (list) => `<div class="subject-grid">${list.map(([l, i, n, d]) => `<a class="subject-card" href="${l}" style="--c:${a.color}"><span class="subject-icon" aria-hidden="true">${i}</span><span class="subject-card-text"><strong>${e(n)}</strong><small>${e(d)}</small></span><span class="subject-go" aria-hidden="true">←</span></a>`).join('')}</div>`;
+  const grades = () => `<div class="unit-grid grade-grid" lang="en" dir="ltr">${[1, 2, 3, 4, 5, 6].map((g) => `<article class="unit-card"><h3>Grade ${g}</h3>${['Math', 'Science', 'English'].map((s) => `<h4>${s}</h4><p>${topics[`primary-${g}-${s}`].map((x) => e(x.title)).join(' · ')}</p>`).join('')}</article>`).join('')}</div>`;
+  const topicLists = (ids) => ids.map((id) => `<h3 class="topic-sub">${e(arSubjects[id].short)}</h3><ul class="topic-links">${practice.filter((t) => t.subject === id).map((t) => `<li><a href="${to(topicUrl(t), 'ar')}">${bidi(topicName(t, 'ar'))}</a></li>`).join('')}</ul>`).join('');
+  const block = (b) => `      <section class="subject-block section-shell"${b.id ? ` id="${b.id}"` : ''}><h2>${e(b.h)}</h2>${b.note ? `<p class="block-lede">${e(b.note)}</p>` : ''}${b.tips ? tipGrid(b.tips, 'ar') : ''}${b.links ? links(b.links) : ''}${b.cards ? `<div class="subject-grid">${b.cards.map((id) => card(byId(id), '', 'ar')).join('')}</div>` : ''}${b.topics ? topicLists(b.topics) : ''}${b.units ? unitGrid(topics[b.units], 'ar') : ''}${b.grades ? grades() : ''}${b.qs ? samples(b.qs, true) : ''}</section>`;
   add({
     url: a.url, title: a.title, desc: a.desc, lang: 'ar', crumbs: [[a.crumb, a.url]],
-    body: `${hero({ kicker: a.kicker, h1: a.h1, lede: a.lede, side: faces(a.faces), color: a.color })}
+    body: `${hero({ kicker: a.kicker, h1: a.h1, lede: a.lede, side: a.phone ? phone(...a.phone) : faces(a.faces), color: a.color, lang: 'ar' })}
 ${a.blocks.map(block).join('\n')}
-${faq(a.faq).replace('Common questions', 'أسئلة شائعة')}
-${cta(a.cta[0], a.cta[1]).replace('START TODAY', 'ابدأ اليوم').replace('Get Kaizen', 'حمّل كايزن').replace('↗', '↖')}`,
+${faq(a.faq, 'ar')}
+${cta(a.cta[0], a.cta[1], 'ar')}`,
   });
+}
+
+// Arabic home, contact and collaborations, made from the English pages in dist
+for (const p of Object.values(arHand)) {
+  let h = fs.readFileSync(path.join(DIST, p.en, 'index.html'), 'utf8');
+  const swap = (a, b) => { if (!h.includes(a)) throw new Error(`${p.en}: "${a}" is no longer in the English page. Update content/arabic-home.cjs.`); h = h.split(a).join(b); };
+  const meta = (re, v) => { if (!re.test(h)) throw new Error(`${p.en}: ${re} not found`); h = h.replace(re, (m, a, b) => a + v + b); };
+  for (const [a, b] of p.text) swap(a, b);
+  h = h.replace(/<header class="site-header">[^]*?<\/header>/, () => header(p.url, 'ar', UI.ar.homeNav)).replace(/<footer class="site-footer[^]*?<\/footer>/, () => footer(p.url, 'ar'))
+    .replace(/<link rel="alternate"[^>]*>\s*/g, '').replace(/((?:href|src)=")(?:\.\.\/)?assets\//g, '$1/assets/')
+    .replace(/href="\.\.\/([^"]*)"/g, 'href="/$1"').replace(/href="(\/(?!ar\/|assets\/|\/)[^"]*)"/g, (m, l) => `href="${to(l, 'ar')}"`);
+  swap('<html lang="en">', '<html lang="ar" dir="rtl">'); swap('Skip to content', UI.ar.skip); swap('family=Zen+Kaku+Gothic+New:wght@700;900', 'family=Zen+Kaku+Gothic+New:wght@700;900&family=Cairo:wght@400;600;700;800;900');
+  meta(/(<title>)[^<]*(<\/title>)/, e(p.title)); meta(/(name="description" content=")[^"]*(")/, e(p.desc)); meta(/(og:title" content=")[^"]*(")/, e(p.title)); meta(/(og:description" content=")[^"]*(")/, e(p.desc)); meta(/(og:url" content=")[^"]*(")/, SITE + p.url);
+  meta(/(<link rel="canonical" href=")[^"]*(" \/>)/, SITE + p.url); h = h.replace(/<link rel="canonical"[^>]*>/, (m) => m + alternates(p.url));
+  if (p.en === '/') { h = h.replace(/<script src="\/assets\/trial\.js/, '<script src="/assets/trial-ar.js" defer></script>\n    $&'); swap('      <section class="h-end">', `${faq(p.faq, 'ar')}\n      <section class="h-end">`); }
+  fs.mkdirSync(path.join(DIST, p.url), { recursive: true }); fs.writeFileSync(path.join(DIST, p.url, 'index.html'), h); pages.push(p.url);
 }
 
 // Shown by the host with status 404 for any address that does not exist. It must load no scripts:

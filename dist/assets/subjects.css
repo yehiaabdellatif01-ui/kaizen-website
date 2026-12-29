@@ -245,3 +245,40 @@ html[lang="ar"] .sample-list details { text-align: right; }
   html[lang="ar"] .subject-hero.has-side { padding-right: 0; padding-left: 420px; }
   html[lang="ar"] .hero-faces { right: auto; left: 0; }
 }
+
+/* Language switch: always visible, also when the menu is folded on phones. */
+.lang-switch { display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font-size: 14px; font-weight: 800; text-decoration: none; box-shadow: 0 3px 0 var(--line); order: 3; margin-inline-start: 14px; }
+.lang-switch[lang="ar"] { font-family: "Cairo", system-ui, sans-serif; }
+.lang-switch:hover { color: var(--red); }
+.lang-switch:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.site-header .main-nav { margin-inline-start: auto; }
+@media (max-width: 1120px) { .lang-switch { order: 0; margin-inline: auto 12px; } }
+
+/* Right to left */
+html[lang="ar"] * { letter-spacing: 0 !important; }
+html[lang="ar"] :is(.topic-hero h1, .topic-part h2, .topic-questions h2) { line-height: 1.45; }
+html[lang="ar"] .topic-hero h1 { font-size: clamp(32px, 4.4vw, 52px); }
+html[lang="ar"] .unit-grid[dir="ltr"] { text-align: left; }
+html[lang="ar"] .topic-figure { direction: ltr; }
+html[lang="ar"] :is(.h-phone, .h-float, .h-curve, .faces, .chat) { direction: ltr; }
+html[lang="ar"] .home :is(h1, h2, h3) { line-height: 1.4; }
+html[lang="ar"] .h-numbers div { padding: 26px 30px 28px 10px; border-left: 0; border-right: 1.5px solid var(--line); }
+html[lang="ar"] .h-numbers div:first-child { padding-right: 0; border-right: 0; }
+html[lang="ar"] .h-class li::before { margin: 0 0 0 11px; }
+html[lang="ar"] .t-subject small { margin-left: 0; margin-right: auto; }
+html[lang="ar"] .q-bubble > span { display: block; text-align: left; }
+html[lang="ar"] .h-hero > .h-enso { right: auto; left: max(-40px, calc(50% - 640px)); }
+html[lang="ar"] .h-kanji { right: auto; left: -2vw; }
+html[lang="ar"] .s > img { right: auto; left: 18px; }
+html[lang="ar"] .s-igcse { padding-right: 28px; padding-left: 200px; }
+html[lang="ar"] .s-igcse > img { right: auto; left: 24px; }
+html[lang="ar"] :is(.s-sat, .s-as, .s-primary, .s-uni) p { padding-right: 0; padding-left: 84px; }
+html[lang="ar"] .s-bac > img { right: auto; left: 28px; }
+html[lang="ar"] .s-bac span { left: auto; right: 28px; }
+html[lang="ar"] .home .faq { max-width: 900px; }
+@media (max-width: 1020px) { html[lang="ar"] .h-hero > .h-enso { left: 50%; right: auto; transform: translateX(-50%); } }
+@media (max-width: 760px) {
+  html[lang="ar"] .h-numbers div { padding: 20px 20px 20px 0; }
+  html[lang="ar"] .h-numbers div:nth-child(2) { padding-right: 0; border-right: 0; }
+  html[lang="ar"] .s-igcse { padding-left: 28px; }
+}

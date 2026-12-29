@@ -53,10 +53,17 @@
       essay: { q: "Define ‘working capital’.", kw: [["day-to-day", "short-term", "daily", "immediate"], ["money", "finance", "funds", "capital", "cash"], ["expenses", "debts", "bills", "costs", "pay"]], mk: 2, mw: 10, e: "The money available to pay the day-to-day expenses and short-term debts of a business." } } },
   ];
 
-  const HELP = { mc: "", ms: "Tap all correct answers, then Check.", fb: "Capital letters don’t matter.", order: "Use the arrows to arrange the steps.", match: "Tap a card on the left, then its match on the right.", classify: "Choose a group for each one.", in: "Numbers or fractions like 7/2.", essay: "" };
+  // On the Arabic page trial-ar.js supplies the interface text and explanations.
+  const AR = window.KAIZEN_TRIAL_AR;
+  if (AR) {
+    TYPES.forEach((x, i) => { x[1] = AR.types[i]; });
+    SUBJECTS.forEach((x, i) => { x.name = AR.subjects[i]; TYPES.forEach(([k], j) => { x.q[k].e = AR.why[i][j]; }); });
+  }
+  const W = AR ? AR.text : { correct: "correct", wrong: "wrong", check: "Check", answer: "Your answer", number: "Type your answer…", word: "Type the missing word…", essay: "Write your answer in full sentences…", good: "Correct!", bad: "Not quite, and that’s fine.", next: "Continue", finish: "Finish", short: "Too short this time.", get: "Get the app", up: "up", down: "down", done: "That is every kind of question in Kaizen. The app has more than 26,000 of them." };
+  const HELP = AR ? AR.help : { mc: "", ms: "Tap all correct answers, then Check.", fb: "Capital letters don’t matter.", order: "Use the arrows to arrange the steps.", match: "Tap a card on the left, then its match on the right.", classify: "Choose a group for each one.", in: "Numbers or fractions like 7/2.", essay: "" };
   const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
   const btn = (cls, text, fn) => { const b = el("button", cls, text); b.type = "button"; if (fn) b.addEventListener("click", fn); return b; };
-  const mark = (ok) => { const m = el("span", "q-mark", ok ? "✓" : "✕"); m.setAttribute("aria-label", ok ? "correct" : "wrong"); return m; };
+  const mark = (ok) => { const m = el("span", "q-mark", ok ? "✓" : "✕"); m.setAttribute("aria-label", ok ? W.correct : W.wrong); return m; };
   const face = (id, w) => Object.assign(el("img"), { src: `/assets/home/fig/${id}.svg`, alt: "", width: w, height: Math.round(w * 1.27) });
   const shuffle = (n) => {
     const a = Array.from({ length: n }, (_, i) => i);
@@ -104,7 +111,7 @@
     typeButtons.forEach((b, i) => {
       const r = results[s][TYPES[i][0]];
       b.setAttribute("aria-pressed", i === t); b.classList.toggle("ok", r === true); b.classList.toggle("no", r === false);
-      b.setAttribute("aria-label", TYPES[i][1] + (r === undefined ? "" : r ? ", answered correctly" : ", answered wrongly"));
+      b.setAttribute("aria-label", TYPES[i][1] + (r === undefined ? "" : ": " + (r ? W.correct : W.wrong)));
     });
     root.style.setProperty("--c", SUBJECTS[s].c); xpBox.textContent = xp + " XP";
   }
@@ -114,8 +121,8 @@
     value = blank(type, q); right = type === "match" ? shuffle(q.pairs.length) : null; selected = null; checked = false;
     tabs(); scrollTo(typesBox, typeButtons[t]); scrollTo(subjectsBox, subjectButtons[s]);
     const top = el("div", "q-top"), bubble = el("div", "q-bubble"), foot = el("div", "q-foot");
-    bubble.append(el("small", "", TYPES[t][1]), q.q); bubble.tabIndex = -1; top.append(face(SUBJECTS[s].who, 88), bubble);
-    body = el("div", "q-body"); check = btn("q-next q-check", "Check", submit); foot.append(el("span", "", HELP[type]), check);
+    const ask = el("span", "", q.q); if (AR) { ask.dir = "ltr"; ask.lang = "en"; } bubble.append(el("small", "", TYPES[t][1]), ask); bubble.tabIndex = -1; top.append(face(SUBJECTS[s].who, 88), bubble);
+    body = el("div", "q-body"); if (AR) { body.dir = "ltr"; body.lang = "en"; } check = btn("q-next q-check", W.check, submit); foot.append(el("span", "", HELP[type]), check);
     card.replaceChildren(top, body, foot); draw(); if (focus) bubble.focus({ preventScroll: true });
   }
 
@@ -136,8 +143,8 @@
       body.append(box);
     } else if (type === "fb" || type === "in") {
       const row = el("div", "q-field"), input = el("input");
-      input.type = "text"; input.value = value; input.disabled = checked; input.autocomplete = "off"; input.setAttribute("autocapitalize", "off"); input.setAttribute("aria-label", "Your answer");
-      input.inputMode = type === "in" ? "decimal" : "text"; input.placeholder = type === "in" ? "Type your answer…" : "Type the missing word…";
+      input.type = "text"; input.value = value; input.disabled = checked; input.autocomplete = "off"; input.setAttribute("autocapitalize", "off"); input.setAttribute("aria-label", W.answer);
+      input.inputMode = type === "in" ? "decimal" : "text"; input.placeholder = type === "in" ? W.number : W.word;
       input.addEventListener("input", () => { value = input.value; check.disabled = !ready(type, q, value); });
       input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !check.disabled) { e.preventDefault(); submit(); } });
       if (checked) input.classList.add(results[s][type] ? "ok" : "no");
@@ -147,9 +154,9 @@
       value.forEach((oi, k) => {
         const li = el("li"); li.append(el("b", "", k + 1), el("span", "", q.o[oi]));
         if (checked) { li.classList.add(oi === k ? "ok" : "no"); li.append(mark(oi === k)); }
-        else [["▲", -1, "up"], ["▼", 1, "down"]].forEach(([icon, d, word]) => {
+        else [["▲", -1, W.up], ["▼", 1, W.down]].forEach(([icon, d, word]) => {
           const b = btn("", icon, () => { const v = [...value]; [v[k], v[k + d]] = [v[k + d], v[k]]; set(v, oi + word); if (document.activeElement === document.body) body.querySelector(`[data-k^="${oi}"]:not(:disabled)`)?.focus({ preventScroll: true }); });
-          b.dataset.k = oi + word; b.disabled = k + d < 0 || k + d >= value.length; b.setAttribute("aria-label", `Move “${q.o[oi]}” ${word}`); li.append(b);
+          b.dataset.k = oi + word; b.disabled = k + d < 0 || k + d >= value.length; b.setAttribute("aria-label", AR ? AR.move(q.o[oi], word) : `Move “${q.o[oi]}” ${word}`); li.append(b);
         });
         list.append(li);
       });
@@ -182,14 +189,14 @@
       });
       body.append(list);
     } else {
-      const area = el("textarea"), count = el("p", "q-count"); area.rows = 5; area.value = value; area.disabled = checked; area.placeholder = "Write your answer in full sentences…"; area.setAttribute("aria-label", "Your answer");
-      const words = () => { count.textContent = `${essay(q, value).words} words, at least ${q.mw} needed`; };
+      const area = el("textarea"), count = el("p", "q-count"); area.rows = 5; area.value = value; area.disabled = checked; area.placeholder = W.essay; area.setAttribute("aria-label", W.answer);
+      const words = () => { count.textContent = AR ? AR.words(essay(q, value).words, q.mw) : `${essay(q, value).words} words, at least ${q.mw} needed`; };
       area.addEventListener("input", () => { value = area.value; check.disabled = !ready(type, q, value); words(); });
       words(); body.append(area, count);
       if (checked) {
-        const r = essay(q, value), points = el("div", "q-points"); points.append(el("b", "", `${r.got} of ${r.need} key points covered`));
+        const r = essay(q, value), points = el("div", "q-points"); points.append(el("b", "", AR ? AR.points(r.got, r.need) : `${r.got} of ${r.need} key points covered`));
         q.kw.forEach((g, i) => { const p = el("span", r.hits[i] ? "ok" : "", g[0]); p.prepend(mark(r.hits[i])); points.append(p); });
-        if (r.words < q.mw) points.append(el("em", "", "Too short this time.")); body.append(points);
+        if (r.words < q.mw) points.append(el("em", "", W.short)); body.append(points);
       }
     }
   }
@@ -199,18 +206,18 @@
     const type = TYPES[t][0], q = SUBJECTS[s].q[type], ok = grade[type](q, value), first = !(type in results[s]);
     checked = true; if (first && ok) xp += 20; results[s][type] = ok; draw(); tabs();
     const foot = card.querySelector(".q-foot"), msg = el("div"); foot.className = "q-foot " + (ok ? "ok" : "no"); msg.setAttribute("role", "status");
-    msg.append(el("b", "", ok ? (first ? "Correct! +20" : "Correct!") : "Not quite, and that’s fine."));
-    const given = answer(type, q); msg.append(el("span", "", (!ok && given ? `Answer: ${given}. ` : "") + q.e));
+    msg.append(el("b", "", ok ? W.good + (first ? " +20" : "") : W.bad));
+    const given = answer(type, q); msg.append(el("span", "", (!ok && given ? AR ? AR.given(given) : `Answer: ${given}. ` : "") + q.e));
     const nextType = TYPES.findIndex(([k]) => !(k in results[s]));
-    const next = btn("q-next", nextType < 0 ? "Finish" : "Continue", () => { if (nextType < 0) done(); else { t = nextType; open(true); } });
+    const next = btn("q-next", nextType < 0 ? W.finish : W.next, () => { if (nextType < 0) done(); else { t = nextType; open(true); } });
     foot.replaceChildren(msg, next); next.focus({ preventScroll: true });
   }
 
   function done() {
     const got = Object.values(results[s]).filter(Boolean).length, nextSubject = SUBJECTS.findIndex((_, i) => Object.keys(results[i]).length < 8), box = el("div", "q-done");
-    box.append(face(SUBJECTS[s].who, 130), el("h3", "", `${got} out of 8 in ${SUBJECTS[s].name}.`), el("p", "", "That is every kind of question in Kaizen. The app has more than 26,000 of them."));
-    if (nextSubject >= 0) box.append(btn("q-next", "Try " + SUBJECTS[nextSubject].name, () => { s = nextSubject; t = TYPES.findIndex(([k]) => !(k in results[s])); open(true); }));
-    else { const a = el("a", "q-next", "Get the app"); a.href = "/download/"; box.append(a); }
+    box.append(face(SUBJECTS[s].who, 130), el("h3", "", AR ? AR.score(got, SUBJECTS[s].name) : `${got} out of 8 in ${SUBJECTS[s].name}.`), el("p", "", W.done));
+    if (nextSubject >= 0) box.append(btn("q-next", AR ? AR.tryNext(SUBJECTS[nextSubject].name) : "Try " + SUBJECTS[nextSubject].name, () => { s = nextSubject; t = TYPES.findIndex(([k]) => !(k in results[s])); open(true); }));
+    else { const a = el("a", "q-next", W.get); a.href = "/download/"; box.append(a); }
     card.replaceChildren(box); box.querySelector(".q-next").focus({ preventScroll: true });
   }
 

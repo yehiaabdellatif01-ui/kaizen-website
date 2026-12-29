@@ -1,5 +1,5 @@
 (() => {
-  const root = document.documentElement;
+  const root = document.documentElement, ar = root.lang === "ar";
   const savedTheme = localStorage.getItem("kaizen-site-theme");
   const preferredDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
@@ -7,7 +7,7 @@
     root.dataset.theme = theme;
     localStorage.setItem("kaizen-site-theme", theme);
     document.querySelectorAll(".theme-toggle").forEach((button) => {
-      button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      button.setAttribute("aria-label", ar ? (theme === "dark" ? "الوضع الفاتح" : "الوضع الداكن") : theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
     });
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = theme === "dark" ? "#18160F" : "#F6F1E6";
@@ -159,7 +159,7 @@
       const subject = encodeURIComponent(`[Kaizen] ${data.get("subject")}`);
       const body = encodeURIComponent(`Hello Kaizen,\n\n${data.get("message")}\n\nFrom: ${data.get("name")}\nEmail: ${data.get("email")}`);
       const status = form.querySelector("[data-form-status]");
-      if (status) status.textContent = "Your email app is opening with the message ready.";
+      if (status) status.textContent = ar ? "سيُفتح تطبيق البريد والرسالة جاهزة." : "Your email app is opening with the message ready.";
       window.location.href = `mailto:yehia.abdellatif01@gmail.com?subject=${subject}&body=${body}`;
     });
   }
