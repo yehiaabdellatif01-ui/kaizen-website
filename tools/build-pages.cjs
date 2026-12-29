@@ -176,13 +176,14 @@ const add = (p) => { if (!p.noindex) pages.push(p.url); const d = path.join(DIST
 // All fixed words of a subject page, one set per language.
 const SUBJECT = {
   en: {
-    bac: 'Egyptian Baccalaureate', subjects: 'Subjects', kicker: (s, isB, isI) => (s.soon ? 'COMING SOON' : isB ? '2ND SECONDARY · ENGLISH' : isI ? 'IGCSE REVISION' : 'EXAM PRACTICE'), h1: (n) => `${n} practice, one step at a time.`,
-    stats: ['practice questions', 'short levels', 'units'], course: (n) => `${n} practice`, tryIt: (n) => `Try these ${n} questions`, pick: 'Pick an answer and see why it is right.',
-    free: (n) => `Free ${n} questions by topic`, freeText: 'Notes, a worked example and questions with answers. No sign-up.', topics: (n) => `${n} topics in Kaizen`, topicsText: 'Each topic is a short level: learn the idea, practise it, then try harder questions.',
+    bac: 'Egyptian Baccalaureate', subjects: 'Subjects', kicker: (s, isB, isI) => (s.soon ? 'COMING SOON' : isB ? '2ND SECONDARY · ENGLISH' : isI ? 'IGCSE REVISION' : 'EXAM PRACTICE'), h1: (n) => `${n} questions by topic${n.length > 28 ? '' : ', one step at a time'}.`,
+    stats: ['practice questions', 'short levels', 'units'], course: (n) => `${n} practice`, tryIt: (n) => `${n} quiz: questions with answers`, pick: 'Pick an answer and see why it is right.',
+    free: (n) => `Free ${n} revision notes and topical questions`, freeText: 'Notes, a worked example and topical questions with answers. No sign-up.', topics: (n) => `${n} revision topics in Kaizen`, topicsText: 'Each topic is a short level: learn the idea, practise it, then try harder questions.',
     revise: (n) => `How to revise ${n}`, more: 'More subjects', start: (n) => `Start ${n} with one small level.`, soonStart: 'Start with Physics or Business today.', startText: 'A few minutes a day is enough to keep moving.',
     faq: (s, n) => [
       ...(s.soon ? [['When will it be in the app?', 'The course is written and is being prepared for release. Physics and Business Administration are already in the app.']] : []),
       [`Is Kaizen free for ${n}?`, 'Kaizen is free to download on iPhone and Android, and you can start learning right away.'],
+      ...(/IGCSE|AS Level/.test(n) ? [[`Does Kaizen have ${n} past papers?`, 'No. Kaizen has its own questions by topic, each with an answer and an explanation. Use them to fix one topic at a time, then practise full past papers from your exam board.']] : []),
       ['What happens when I get a question wrong?', 'You see a short explanation at once, and the question comes back later so you can fix it. You can also ask the AI tutor about the question on your screen.'],
       ['Does Kaizen replace my school or textbook?', 'No. It is practice. Use it next to your lessons and past papers to find weak topics and keep them fresh.'],
     ],
@@ -237,12 +238,12 @@ ${cta(s.soon ? w.soonStart : w.start(c.short), w.startText, lang)}`,
 // All fixed words of a topic page, one set per language.
 const TOPIC = {
   en: {
-    jump: 'Go to the questions', read: 'Read the notes', notes: 'What you need to know', example: 'Worked example', mistakes: 'Common mistakes',
-    questions: (name) => `${name} questions`, pick: 'Pick an answer and see why it is right.', more: (subject) => `More ${subject} topics`, all: (subject) => `Practise all of ${subject}`,
+    kicker: (name) => `${name} notes and questions`, jump: 'Go to the questions', read: 'Read the notes', notes: (name) => `${name} notes`, example: 'Worked example', mistakes: 'Common mistakes',
+    questions: (name) => `${name} questions and answers`, pick: 'Pick an answer and see why it is right.', more: (subject) => `More ${subject} topics`, all: (subject) => `Practise all of ${subject}`,
     ctaTitle: (name) => `Get more ${name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} practice in the app.`, ctaText: 'Short levels, instant explanations, and questions that come back before you forget.',
   },
   ar: {
-    jump: 'اذهب إلى الأسئلة', read: 'اقرأ الملخص', notes: 'ما تحتاج إلى معرفته', example: 'مثال محلول', mistakes: 'أخطاء شائعة',
+    kicker: (name) => name.toUpperCase(), jump: 'اذهب إلى الأسئلة', read: 'اقرأ الملخص', notes: () => 'ما تحتاج إلى معرفته', example: 'مثال محلول', mistakes: 'أخطاء شائعة',
     questions: (name) => `أسئلة على ${name}`, pick: 'السؤال بالإنجليزية كما في الامتحان، والشرح بالعربية. اختر إجابة لترى السبب.', more: (subject) => `موضوعات أخرى في ${subject}`, all: (subject) => `تدرّب على كل ${subject}`,
     ctaTitle: () => 'تدريب أكثر على هذا الموضوع في التطبيق.', ctaText: 'مستويات قصيرة وشرح فوري وأسئلة تعود إليك قبل أن تنسى.',
   },
@@ -252,15 +253,14 @@ const topicBody = (t, s, lang = 'en') => {
   return `      <article class="topic" style="--c:${s.color}">
       <header class="topic-hero section-shell">
         <div>
-          <span class="section-kicker">${e(name.toUpperCase())}</span>
-          <h1>${tx(t.name, lang)}</h1>
+          <h1><span class="section-kicker">${e(w.kicker(name))}</span> ${tx(t.name, lang)}</h1>
           <p class="hero-lede">${tx(t.lede, lang)}</p>
           <p class="topic-jump"><a class="button button-primary" href="#questions">${w.jump}</a><a class="button button-quiet" href="#notes">${w.read}</a></p>
         </div>
         ${faces(FACES[t.subject])}
       </header>
       <section class="topic-part section-shell" id="notes">
-        <h2>${w.notes}</h2>${t.table ? `\n          ${tableHtml(t.table, lang)}` : ''}${t.figure ? `\n          <div class="topic-figure-card">${t.figure()}</div>` : ''}
+        <h2>${tx(w.notes(t.name), lang)}</h2>${t.table ? `\n          ${tableHtml(t.table, lang)}` : ''}${t.figure ? `\n          <div class="topic-figure-card">${t.figure()}</div>` : ''}
         <dl class="topic-notes${t.notes.length % 2 ? ' is-odd' : ''}">${t.notes.map(([h, p]) => `<div><dt>${tx(h, lang)}</dt><dd>${v(p)}</dd></div>`).join('')}</dl>
       </section>
       <section class="topic-part section-shell">
@@ -339,17 +339,18 @@ fs.writeFileSync(path.join(DIST, '404.html'), shell({
 }));
 
 add({
-  url: '/igcse/', title: 'IGCSE Revision App: Practice Questions by Subject', desc: 'IGCSE revision in small steps: Physics, Chemistry, Biology, Maths, Economics, Business, Accounting and Computer Science practice with an AI tutor.',
+  url: '/igcse/', title: 'IGCSE Revision App: Topical Questions with Answers & Notes', desc: 'IGCSE revision by topic: free notes and questions with answers for Physics, Chemistry, Biology and Maths, plus Economics, Business, Accounting and CS in the app.',
   crumbs: [['IGCSE', '/igcse/']],
-  body: `${hero({ kicker: 'IGCSE REVISION', h1: 'IGCSE revision that fits in your day.', side: faces(['einstein', 'curie']), color: '#C73E26', lede: 'Choose a subject, learn one idea, answer a few questions, and see exactly which topics need more work.', stats: [['11,000+', 'practice questions'], [igcse.length, 'subjects'], [igcse.reduce((a, s) => a + s.levels, 0), 'short levels']] })}
+  body: `${hero({ kicker: 'IGCSE REVISION', h1: 'IGCSE questions by topic, for revision that fits in your day.', side: faces(['einstein', 'curie']), color: '#C73E26', lede: 'Choose a subject, read the short notes, answer topical questions, and see exactly which topics need more work.', stats: [['11,000+', 'practice questions'], [igcse.length, 'subjects'], [igcse.reduce((a, s) => a + s.levels, 0), 'short levels']] })}
       <section class="subject-block section-shell"><h2>Choose your IGCSE subject</h2><div class="subject-grid">${igcse.map((s) => card(s)).join('')}</div></section>
-      <section class="subject-block section-shell"><h2>Free questions by topic</h2><p class="block-lede">Notes, a worked example and questions with answers. No sign-up.</p>${[...new Set(practice.map((t) => t.subject))].map((id) => `<h3 class="topic-sub">${e(igcse.find((s) => s.id === id).short)}</h3><ul class="topic-links">${practice.filter((t) => t.subject === id).map((t) => `<li><a href="${topicUrl(t)}">${e(t.name)}</a></li>`).join('')}</ul>`).join('')}</section>
-      <section class="subject-block section-shell"><h2>A simple IGCSE revision plan</h2><div class="tip-grid">
+      <section class="subject-block section-shell"><h2>Free IGCSE notes and questions by topic</h2><p class="block-lede">Notes, a worked example and topical questions with answers. No sign-up.</p>${[...new Set(practice.map((t) => t.subject))].map((id) => `<h3 class="topic-sub">${e(igcse.find((s) => s.id === id).short)}</h3><ul class="topic-links">${practice.filter((t) => t.subject === id).map((t) => `<li><a href="${topicUrl(t)}">${e(t.name)}</a></li>`).join('')}</ul>`).join('')}</section>
+      <section class="subject-block section-shell"><h2>How to revise for IGCSE: a simple plan</h2><div class="tip-grid">
         <article><span>1</span><h3>Find the gaps</h3><p>Take the Diagnostic Check on a topic before you study it. Spend your time where the marks are missing.</p></article>
         <article><span>2</span><h3>Learn, then answer</h3><p>Read the short cards, then practise straight away. Recalling an answer teaches you more than reading it again.</p></article>
         <article><span>3</span><h3>Come back to it</h3><p>Smart review returns old questions just as you start to forget. Add full past papers in the last weeks before the exam.</p></article></div></section>
 ${faq([
   ['Which IGCSE exam boards does Kaizen cover?', 'The science, business and computing courses follow Cambridge topics. The Maths course follows Pearson Edexcel International GCSE Mathematics A (4MA1), Higher tier.'],
+  ['Does Kaizen have IGCSE past papers by topic?', 'No. Kaizen has its own topical questions, each with an answer and an explanation. Use them to fix one topic at a time, then practise full past papers from your exam board.'],
   ['When should I start IGCSE revision?', 'Earlier and smaller works better than late and long. One or two levels a day for a few months is easier to keep than whole weekends near the exam.'],
   ['Can I use Kaizen on Android and iPhone?', 'Yes. Kaizen is on the App Store and on Google Play.'],
 ])}
@@ -358,9 +359,9 @@ ${cta('Pick a subject. Do one level.', 'Small steps, every day.')}`,
 
 const live = bac.filter((s) => !s.soon);
 add({
-  url: '/egyptian-baccalaureate/', title: 'Egyptian Baccalaureate Study App – 2nd Secondary, English', desc: 'Study the Egyptian Baccalaureate (البكالوريا المصرية) in English: second secondary Physics and Business Administration, with Chemistry coming soon.',
+  url: '/egyptian-baccalaureate/', title: 'Egyptian Baccalaureate Subjects in English: 2nd Secondary', desc: 'Egyptian Baccalaureate (البكالوريا المصرية) subjects in English: 2nd secondary Physics and Business questions with answers, with Chemistry coming soon.',
   crumbs: [['Egyptian Baccalaureate', '/egyptian-baccalaureate/']],
-  body: `${hero({ kicker: '2ND SECONDARY · ENGLISH', h1: 'Egyptian Baccalaureate, one small step at a time.', side: faces(['alhaytham', 'ibnsina']), color: '#C73E26', lede: 'Second secondary subjects in English, split into short levels with practice, calculations and written answers.', stats: [['1,850+', 'practice questions live'], [live.reduce((a, s) => a + s.levels, 0), 'short levels live'], [bac.length, 'subjects built']] })}
+  body: `${hero({ kicker: '2ND SECONDARY · ENGLISH', h1: 'Egyptian Baccalaureate subjects in English, one small step at a time.', side: faces(['alhaytham', 'ibnsina']), color: '#C73E26', lede: 'Physics and Business Administration for the second secondary year, split into short levels with questions and answers, calculations and written practice.', stats: [['1,850+', 'practice questions live'], [live.reduce((a, s) => a + s.levels, 0), 'short levels live'], [bac.length, 'subjects built']] })}
       <section class="subject-block section-shell"><p class="arabic-line" lang="ar" dir="rtl">البكالوريا المصرية: الصف الثاني الثانوي، الفيزياء وإدارة الأعمال باللغة الإنجليزية، والكيمياء قريبًا.</p></section>
       <section class="subject-block section-shell"><h2>Choose your subject</h2><div class="subject-grid">${bac.map((s) => card(s, s.short)).join('')}</div></section>
       ${bac.map((s) => `<section class="subject-block section-shell"><h2><a href="${s.url}">${e(s.short)}</a>${s.soon ? ' <span class="soon-tag">Coming soon</span>' : ''}</h2><p class="block-lede">${topics[s.id].length} units, ${s.levels} short levels and ${s.count} questions.</p><div class="unit-grid">${topics[s.id].map((u) => `<article class="unit-card"><h3>${e(u.title)}</h3><ul>${u.topics.map((t) => `<li>${e(t)}</li>`).join('')}</ul></article>`).join('')}</div></section>`).join('\n      ')}
@@ -375,9 +376,9 @@ ${cta('Start with one level today.', 'Small steps, every day.')}`,
 
 const G = [1, 2, 3, 4, 5, 6];
 add({
-  url: '/primary-school/', title: 'Primary School Math, Science & English Practice', desc: 'Friendly practice for Grades 1 to 6 in Math, Science and English: short lessons, simple questions and progress parents can follow.',
+  url: '/primary-school/', title: 'Grade 1 to 6 Math, Science & English Questions for Kids', desc: 'Math, Science and English questions with answers for Grade 1, 2, 3, 4, 5 and 6: short lessons, friendly quizzes and progress parents can follow.',
   crumbs: [['Subjects', '/subjects/'], ['Primary school', '/primary-school/']],
-  body: `${hero({ kicker: 'GRADES 1 TO 6', h1: 'Math, Science and English for primary school.', side: faces(['skye', 'ace']), color: '#C77B2B', lede: 'Short, friendly levels that children can finish in minutes. Parents can see how their child is doing.', stats: [['3,300+', 'practice questions'], [6, 'grades'], [3, 'subjects']] })}
+  body: `${hero({ kicker: 'PRIMARY SCHOOL', h1: 'Math, Science and English questions for Grades 1 to 6.', side: faces(['skye', 'ace']), color: '#C77B2B', lede: 'Short, friendly levels that children can finish in minutes. Parents can see how their child is doing.', stats: [['3,300+', 'practice questions'], [6, 'grades'], [3, 'subjects']] })}
       <section class="subject-block section-shell"><h2>What each grade covers</h2><div class="unit-grid grade-grid">${G.map((g) => `<article class="unit-card"><h3>Grade ${g}</h3>${['Math', 'Science', 'English'].map((s) => `<h4>${s}</h4><p>${topics[`primary-${g}-${s}`].map((u) => e(u.title)).join(' · ')}</p>`).join('')}</article>`).join('')}</div></section>
       <section class="subject-block section-shell"><h2>Helping your child practise</h2><div class="tip-grid">
         <article><span>1</span><h3>Keep it short</h3><p>One level is enough for a day. Stop while it is still fun.</p></article>
@@ -391,9 +392,9 @@ ${cta('Five minutes. One small win.', 'Start with the grade that feels comfortab
 });
 
 add({
-  url: '/study-app/', title: 'AI Study App for Students: Lessons, Quizzes & Tutor', desc: 'Kaizen is an AI study app for iPhone and Android with short lessons, quizzes, smart review and an AI tutor for IGCSE, SAT, school and university.',
+  url: '/study-app/', title: 'AI Study App & Quiz App for Students: Free to Download', desc: 'AI study app for students on iPhone and Android: short lessons, quizzes, smart review and an AI tutor for IGCSE, SAT, school and university. Free to download.',
   crumbs: [['AI study app', '/study-app/']],
-  body: `${hero({ kicker: 'AI STUDY APP', h1: 'A study app that teaches, tests and reminds you what you forgot.', side: phone('tutor', 'The AI tutor in the Kaizen app, ready to explain the question on screen'), color: '#2D4A78', lede: 'Kaizen is an education app built on small steps. Learn one idea, practise it, get help from the AI tutor when you are stuck, and see your progress topic by topic.' })}
+  body: `${hero({ kicker: 'AI STUDY APP', h1: 'An AI study app that teaches, tests and reminds you what you forgot.', side: phone('tutor', 'The AI tutor in the Kaizen app, ready to explain the question on screen'), color: '#2D4A78', lede: 'Kaizen is a study app and quiz app for students, built on small steps. Learn one idea, practise it, get help from the AI tutor when you are stuck, and see your progress topic by topic.' })}
       <section class="subject-block section-shell"><h2>What the app does</h2><div class="tip-grid feature-grid">
         <article><span>💬</span><h3>AI tutor in the lesson</h3><p>Ask about the question on your screen. The tutor already knows what you are working on, so you do not have to type it out.</p></article>
         <article><span>🃏</span><h3>Short lessons first</h3><p>A few small cards teach the idea before you are asked about it.</p></article>
@@ -402,7 +403,7 @@ add({
         <article><span>📊</span><h3>Progress reports</h3><p>Accuracy for each topic shows where to study next.</p></article>
         <article><span>🔔</span><h3>Ding Mode</h3><p>A buzz-in quiz to play with friends. Teachers can run live quizzes with a class.</p></article></div></section>
       <section class="subject-block section-shell"><h2>What you can study</h2><div class="subject-grid">${[...igcse, ...live, as, sat].map((s) => card(s)).join('')}</div><p class="block-lede more-line">Also in the app: <a href="/primary-school/">primary school Math, Science and English</a>, university topics and general knowledge.</p></section>
-      <section class="subject-block section-shell"><h2>How to choose a study app</h2><div class="tip-grid">
+      <section class="subject-block section-shell"><h2>How to choose the best study app for you</h2><div class="tip-grid">
         <article><span>1</span><h3>It should make you answer</h3><p>Reading feels productive, but recalling is what builds memory. Look for an app that asks you questions early.</p></article>
         <article><span>2</span><h3>It should match your exam</h3><p>A general quiz app will not follow your course. Check that the topics are the ones you will be tested on.</p></article>
         <article><span>3</span><h3>AI should explain, not do it for you</h3><p>Use an AI tutor to understand a mistake. If it only hands you answers, you will miss them in the exam.</p></article></div></section>
@@ -415,7 +416,7 @@ ${cta('Try one level today.', 'Small steps, every day. That is kaizen.')}`,
 });
 
 add({
-  url: '/subjects/', title: 'All Subjects: IGCSE, SAT, AS Level & Primary School', desc: 'Every subject you can study in the Kaizen app: IGCSE, Egyptian Baccalaureate, AS Level Physics, Digital SAT, primary school and more.',
+  url: '/subjects/', title: 'Questions by Subject: IGCSE, AS Level, SAT & Primary', desc: 'Practice questions with answers by subject: IGCSE, AS Level Physics, Digital SAT, Egyptian Baccalaureate, primary school and more in the Kaizen app.',
   crumbs: [['Subjects', '/subjects/']],
   body: `${hero({ kicker: 'ALL SUBJECTS', h1: 'Choose what to learn next.', side: phone('subjects', 'IGCSE subjects in the Kaizen app, each with its own character'), color: '#3F7A52', lede: 'Every course is split into short levels, so there is always a next step you can finish today.' })}
       <section class="subject-block section-shell"><h2><a href="/igcse/">IGCSE</a></h2><div class="subject-grid">${igcse.map((s) => card(s)).join('')}</div></section>

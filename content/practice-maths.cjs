@@ -4,9 +4,9 @@ const { histogram, circleAngles } = require('./practice-figures.cjs');
 module.exports = [
   {
     subject: 'maths', slug: 'circle-theorems', name: 'Circle theorems',
-    title: 'Circle Theorems: IGCSE Maths Questions & Answers',
-    desc: 'All the circle theorems for IGCSE Maths in plain words, with a worked example, common mistakes and free practice questions with answers.',
-    lede: 'Seven short rules. The marks come from spotting which one applies and naming it.',
+    title: 'Circle Theorems: IGCSE Maths Notes, Questions & Answers',
+    desc: 'Circle theorems for IGCSE Maths: all seven rules in plain words, a worked example, common mistakes and free practice questions with answers.',
+    lede: 'Seven circle theorems, seven short rules. The marks come from spotting which one applies and naming it.',
     figure: () => circleAngles(),
     notes: [
       ['Angle at the centre', 'It is twice the angle at the circumference from the same arc.'],
@@ -34,12 +34,12 @@ module.exports = [
   },
   {
     subject: 'maths', slug: 'quadratic-equations', name: 'Quadratic equations',
-    title: 'Quadratic Equations: IGCSE Maths Questions & Answers',
-    desc: 'Solve quadratic equations for IGCSE Maths by factorising, completing the square or the formula, with a worked example and free questions with answers.',
-    lede: 'Three methods, one first step: make one side equal zero.',
+    title: 'Quadratic Equations: IGCSE Maths Notes, Questions & Answers',
+    desc: 'Quadratic equations for IGCSE Maths: factorising, completing the square and the quadratic formula, a worked example and free questions with answers.',
+    lede: 'Three ways to solve quadratic equations, one first step: make one side equal zero.',
     notes: [
       ['Factorising', 'Quickest when it works. If (x − 3)(x − 4) = 0, then x = 3 or x = 4.'],
-      ['The formula', 'For ax² + bx + c = 0, x = (−b ± √(b² − 4ac)) ÷ 2a. Use it when the question asks for decimal places.'],
+      ['The quadratic formula', 'For ax² + bx + c = 0, x = (−b ± √(b² − 4ac)) ÷ 2a. Use it when the question asks for decimal places.'],
       ['Completing the square', 'Halve the x coefficient: x² + 6x + 2 = (x + 3)² − 7. It also gives the turning point.'],
       ['Number of solutions', 'If b² − 4ac is positive there are two, if it is zero there is one, and if it is negative there are no real solutions.'],
     ],
@@ -61,12 +61,12 @@ module.exports = [
   },
   {
     subject: 'maths', slug: 'histograms', name: 'Histograms',
-    title: 'Histograms: IGCSE Maths Questions & Answers',
-    desc: 'Histograms with unequal class widths for IGCSE Maths: frequency density, reading bars, a worked example and free practice questions with answers.',
+    title: 'Histograms: IGCSE Maths Notes, Questions & Answers',
+    desc: 'Histograms for IGCSE Maths: frequency density formula, unequal class widths, reading bars, a worked example and free questions with answers.',
     lede: 'On a histogram, the area of a bar is the frequency, not its height.',
     figure: () => histogram(),
     notes: [
-      ['Frequency density', 'Frequency density = frequency ÷ class width. This is the vertical axis.'],
+      ['Frequency density formula', 'Frequency density = frequency ÷ class width. This is the vertical axis.'],
       ['Finding a frequency', 'Frequency = frequency density × class width, which is the area of the bar.'],
       ['No gaps', 'The data is continuous, so the bars touch.'],
       ['Part of a bar', 'Take the same fraction of the frequency. This assumes the data is spread evenly in the class.'],

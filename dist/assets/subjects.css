@@ -148,7 +148,8 @@ html[data-theme="dark"] .h-phone, html[data-theme="dark"] .hero-phone > div { bo
 
 /* Free topic pages */
 .topic-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 390px; align-items: center; gap: 72px; padding-block: 44px 72px; }
-.topic-hero h1 { margin: 16px 0 22px; font-size: clamp(40px, 5.6vw, 68px); line-height: 1.08; letter-spacing: -2px; text-wrap: balance; overflow-wrap: break-word; }
+.topic-hero h1 { margin: 0 0 22px; font-size: clamp(40px, 5.6vw, 68px); line-height: 1.08; letter-spacing: -2px; text-wrap: balance; overflow-wrap: break-word; }
+.topic-hero h1 .section-kicker { display: block; margin-bottom: 16px; line-height: 1.6; }
 .topic-hero .hero-lede { max-width: 600px; margin: 0; font-size: 21px; line-height: 1.65; }
 .topic-hero .hero-faces { position: relative; right: auto; top: auto; transform: none; }
 .topic-jump { display: flex; flex-wrap: wrap; gap: 14px; margin: 36px 0 0; }
@@ -198,7 +199,7 @@ html[data-theme="dark"] .h-phone, html[data-theme="dark"] .hero-phone > div { bo
 @media (max-width: 760px) {
   .topic-hero { grid-template-columns: minmax(0, 1fr); padding-block: 24px 36px; }
   .topic-hero .hero-faces { display: none; }
-  .topic-hero h1 { margin: 12px 0 16px; letter-spacing: -1.2px; }
+  .topic-hero h1 { margin: 0 0 16px; letter-spacing: -1.2px; }
   .topic-hero .hero-lede { margin-inline: 0; font-size: 19px; }
   .topic-jump { margin-top: 28px; }
   .topic-part { padding-block: 40px; }

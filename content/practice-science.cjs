@@ -7,11 +7,11 @@ module.exports = [
   /* ── Physics ── */
   {
     subject: 'physics', slug: 'moments', name: 'Moments',
-    title: 'Moments: IGCSE Physics Questions & Answers',
-    desc: 'Moments explained for IGCSE Physics: the equation, the principle of moments, a worked example, common mistakes and free practice questions with answers.',
-    lede: 'A moment is the turning effect of a force. Learn the equation, balance a beam, then test yourself.',
+    title: 'Moments: IGCSE Physics Notes, Questions & Answers',
+    desc: 'Moments for IGCSE Physics: definition, formula, the principle of moments, a worked example and free practice questions with answers.',
+    lede: 'A moment is the turning effect of a force. Learn the formula, balance a beam, then test yourself.',
     notes: [
-      ['The equation', 'Moment = force × perpendicular distance from the pivot. The unit is the newton metre (N m).'],
+      ['Moment formula', 'Moment = force × perpendicular distance from the pivot. The unit is the newton metre (N m).'],
       ['Perpendicular matters', 'Measure the distance at a right angle to the line of the force, not along the object.'],
       ['Principle of moments', 'When an object is balanced, the total clockwise moment about any point equals the total anticlockwise moment about that point.'],
       ['Equilibrium needs two things', 'There is no resultant force and no resultant moment.'],
@@ -35,9 +35,9 @@ module.exports = [
   },
   {
     subject: 'physics', slug: 'speed-time-graphs', name: 'Speed–time graphs',
-    title: 'Speed–Time Graphs: IGCSE Physics Questions & Answers',
-    desc: 'How to read speed–time graphs in IGCSE Physics: gradient for acceleration, area for distance, a worked example and free practice questions with answers.',
-    lede: 'Two ideas unlock almost every speed–time graph question: the gradient is the acceleration and the area is the distance.',
+    title: 'Speed–Time Graphs: IGCSE Physics Notes & Questions',
+    desc: 'Speed–time graph questions with answers for IGCSE Physics: find acceleration from the gradient and distance from the area, with notes and a worked example.',
+    lede: 'A speed–time graph shows how speed changes with time. The gradient is the acceleration and the area under the line is the distance.',
     figure: () => plot({ xmax: 20, ymax: 15, xstep: 5, ystep: 5, xlabel: 'time / s', ylabel: 'speed / m/s', path: [[0, 0], [6, 12], [16, 12], [20, 0]], fill: true, alt: 'Speed–time graph: speed rises from 0 to 12 m/s in 6 s, stays at 12 m/s until 16 s, then falls to 0 at 20 s' }),
     notes: [
       ['Flat line', 'The speed is constant. On a speed–time graph, a flat line only means “at rest” if it sits on zero.'],
@@ -64,11 +64,11 @@ module.exports = [
   },
   {
     subject: 'physics', slug: 'density', name: 'Density',
-    title: 'Density: IGCSE Physics Questions & Answers',
-    desc: 'Density for IGCSE Physics: the equation, how to measure irregular objects, floating and sinking, a worked example and free questions with answers.',
-    lede: 'Density tells you how much mass is packed into each unit of volume. It also decides what floats.',
+    title: 'Density: IGCSE Physics Notes, Questions & Answers',
+    desc: 'Density for IGCSE Physics: definition, formula, measuring irregular objects, floating and sinking, a worked example and free questions with answers.',
+    lede: 'Density is the mass per unit volume of a material. It also decides what floats.',
     notes: [
-      ['The equation', 'Density = mass ÷ volume, or ρ = m ÷ V. Units are kg/m³ or g/cm³.'],
+      ['Density formula', 'Density = mass ÷ volume, or ρ = m ÷ V. Units are kg/m³ or g/cm³.'],
       ['Converting units', '1 g/cm³ = 1000 kg/m³. Water is 1 g/cm³, which is 1000 kg/m³.'],
       ['Irregular solids', 'Lower the object into a measuring cylinder of water. The rise in the water level is its volume.'],
       ['Liquids', 'Find the mass of the empty cylinder, add the liquid, then weigh again and subtract.'],
@@ -91,11 +91,11 @@ module.exports = [
   },
   {
     subject: 'physics', slug: 'pressure', name: 'Pressure',
-    title: 'Pressure: IGCSE Physics Questions & Answers',
-    desc: 'Pressure in solids and liquids for IGCSE Physics: p = F ÷ A, p = ρgh, a worked example, common mistakes and free practice questions with answers.',
-    lede: 'The same force can sink into snow or rest on top of it. The difference is the area it acts on.',
+    title: 'Pressure: IGCSE Physics Notes, Questions & Answers',
+    desc: 'Pressure for IGCSE Physics: definition, the formulas p = F ÷ A and p = ρgh, a worked example, common mistakes and free questions with answers.',
+    lede: 'Pressure is the force per unit area. The same force can sink into snow or rest on top of it, depending on the area it acts on.',
     notes: [
-      ['Pressure on a surface', 'Pressure = force ÷ area, or p = F ÷ A. The unit is the pascal: 1 Pa = 1 N/m².'],
+      ['Pressure formula', 'Pressure = force ÷ area, or p = F ÷ A. The unit is the pascal: 1 Pa = 1 N/m².'],
       ['Large area, low pressure', 'Wide tyres and snowshoes spread the force. Knives and pins do the opposite.'],
       ['Pressure in a liquid', 'Change in pressure = density × g × change in depth, or p = ρgh. Use g = 9.8 N/kg.'],
       ['Depth is what counts', 'At the same depth in the same liquid, the pressure is the same. The width of the container does not matter.'],
@@ -117,12 +117,12 @@ module.exports = [
   },
   {
     subject: 'physics', slug: 'specific-heat-capacity', name: 'Specific heat capacity',
-    title: 'Specific Heat Capacity: IGCSE Physics Questions',
-    desc: 'Specific heat capacity for IGCSE Physics: what it means, the equation, why experiments read high, a worked example and free questions with answers.',
+    title: 'Specific Heat Capacity: IGCSE Physics Notes & Questions',
+    desc: 'Specific heat capacity for IGCSE Physics: definition, formula, the experiment, a worked example and free practice questions with answers.',
     lede: 'Some materials heat up quickly, others slowly. Specific heat capacity puts a number on it.',
     notes: [
       ['Definition', 'The energy needed per unit mass per unit temperature increase.'],
-      ['The equation', 'c = ΔE ÷ (m × Δθ), so ΔE = m × c × Δθ. The unit is J/(kg °C).'],
+      ['Specific heat capacity formula', 'c = ΔE ÷ (m × Δθ), so ΔE = m × c × Δθ. The unit is J/(kg °C).'],
       ['High c means slow to heat', 'Water has a high value, 4200 J/(kg °C). It takes a lot of energy to warm, and gives a lot out when it cools.'],
       ['Finding it by experiment', 'Heat a known mass with an electric heater. Energy = power × time. Measure the temperature rise.'],
       ['Why results come out too high', 'Some energy escapes to the surroundings, so the material warms less than it should. Insulation reduces the error.'],
@@ -146,8 +146,8 @@ module.exports = [
   {
     subject: 'physics', slug: 'refraction-total-internal-reflection', name: 'Refraction and total internal reflection',
     title: 'Refraction & Total Internal Reflection: IGCSE Questions',
-    desc: 'Refraction, refractive index, critical angle and total internal reflection for IGCSE Physics, with a worked example and free questions with answers.',
-    lede: 'Light bends when it changes speed. Past a certain angle, it cannot leave the glass at all.',
+    desc: 'Refraction, refractive index, critical angle and total internal reflection for IGCSE Physics: definitions, a worked example and free questions with answers.',
+    lede: 'Refraction is light bending when it changes speed. Past a certain angle, light cannot leave the glass at all: that is total internal reflection.',
     notes: [
       ['Into glass', 'Light slows down and bends towards the normal.'],
       ['Out of glass', 'Light speeds up and bends away from the normal.'],
@@ -173,9 +173,9 @@ module.exports = [
   },
   {
     subject: 'physics', slug: 'series-parallel-circuits', name: 'Series and parallel circuits',
-    title: 'Series & Parallel Circuits: IGCSE Physics Questions',
+    title: 'Series & Parallel Circuits: IGCSE Physics Questions & Notes',
     desc: 'Series and parallel circuits for IGCSE Physics: current, voltage and resistance rules, a worked example and free practice questions with answers.',
-    lede: 'Learn what current and potential difference do in each type of circuit, and most circuit questions become short sums.',
+    lede: 'Learn what current and potential difference do in series and parallel circuits, and most circuit questions become short sums.',
     table: { head: ['', 'Series', 'Parallel'], rows: [['Current', 'Same everywhere', 'Splits between branches'], ['Potential difference', 'Shared between components', 'Same across each branch'], ['Total resistance', 'R₁ + R₂', 'Less than the smallest branch']] },
     notes: [
       ['Ohm’s law calculations', 'R = V ÷ I. Use the voltage across that component and the current through it.'],
@@ -201,12 +201,12 @@ module.exports = [
   },
   {
     subject: 'physics', slug: 'half-life', name: 'Half-life',
-    title: 'Half-Life: IGCSE Physics Questions & Answers',
-    desc: 'Half-life for IGCSE Physics: the definition, reading decay curves, correcting for background radiation, a worked example and free questions with answers.',
-    lede: 'You cannot say when one nucleus will decay. With billions of them, the pattern becomes very predictable.',
+    title: 'Half-Life: IGCSE Physics Notes, Questions & Answers',
+    desc: 'Half-life for IGCSE Physics: definition, reading decay curves, background radiation, a worked example and free practice questions with answers.',
+    lede: 'Half-life is the time for half the nuclei of an isotope to decay. You cannot say when one nucleus will decay, but billions of them follow a pattern.',
     figure: () => plot({ xmax: 24, ymax: 800, xstep: 8, ystep: 200, xlabel: 'time / days', ylabel: 'count rate / counts per minute', curve: (x) => 800 * Math.pow(0.5, x / 8), guides: [[8, 400], [16, 200], [24, 100]], alt: 'Decay curve falling from 800 to 400 counts per minute after 8 days, 200 after 16 days and 100 after 24 days' }),
     notes: [
-      ['Definition', 'The time taken for half the nuclei of that isotope in any sample to decay.'],
+      ['Half-life definition', 'The time taken for half the nuclei of that isotope in any sample to decay.'],
       ['Decay is random', 'You cannot predict which nucleus will decay next or when.'],
       ['From a graph', 'Pick a starting value, halve it, and read the time between the two.'],
       ['Background radiation', 'Subtract the background count first. Halve the corrected value, then add the background back if the question asks for the meter reading.'],
@@ -230,9 +230,9 @@ module.exports = [
   /* ── Chemistry ── */
   {
     subject: 'chemistry', slug: 'moles', name: 'Moles',
-    title: 'Moles: IGCSE Chemistry Questions & Answers',
-    desc: 'Mole calculations for IGCSE Chemistry: mass, gas volume, concentration and titration, a worked example and free practice questions with answers.',
-    lede: 'A mole is a counting number for particles. Three short equations cover most of the questions.',
+    title: 'Moles: IGCSE Chemistry Notes, Questions & Answers',
+    desc: 'Moles and stoichiometry for IGCSE Chemistry: formulas for mass, gas volume and concentration, a worked example and free questions with answers.',
+    lede: 'A mole is a counting number for particles. Three short formulas cover most mole and stoichiometry questions.',
     table: { head: ['You know', 'Use'], rows: [['Mass', 'moles = mass ÷ molar mass'], ['Gas volume at r.t.p.', 'moles = volume in dm³ ÷ 24'], ['Solution', 'moles = concentration × volume in dm³']] },
     notes: [
       ['One mole', 'Contains 6.02 × 10²³ particles. This is the Avogadro constant.'],
@@ -257,8 +257,8 @@ module.exports = [
   },
   {
     subject: 'chemistry', slug: 'electrolysis', name: 'Electrolysis',
-    title: 'Electrolysis: IGCSE Chemistry Questions & Answers',
-    desc: 'Electrolysis for IGCSE Chemistry: predicting products at each electrode, half-equations, a worked example and free practice questions with answers.',
+    title: 'Electrolysis: IGCSE Chemistry Notes, Questions & Answers',
+    desc: 'Electrolysis for IGCSE Chemistry: definition, products at the cathode and anode, half-equations, a worked example and free questions with answers.',
     lede: 'Electrolysis uses electricity to split an ionic compound. The skill examiners test is predicting what forms at each electrode.',
     table: { head: ['Electrolyte', 'Cathode (−)', 'Anode (+)'], rows: [['Molten lead(II) bromide', 'Lead', 'Bromine'], ['Concentrated sodium chloride solution', 'Hydrogen', 'Chlorine'], ['Dilute sulfuric acid', 'Hydrogen', 'Oxygen'], ['Copper(II) sulfate, carbon electrodes', 'Copper', 'Oxygen']] },
     notes: [
@@ -286,9 +286,9 @@ module.exports = [
   },
   {
     subject: 'chemistry', slug: 'rates-of-reaction', name: 'Rates of reaction',
-    title: 'Rates of Reaction: IGCSE Chemistry Questions',
-    desc: 'Rates of reaction for IGCSE Chemistry: collision theory, rate graphs, catalysts, a worked example and free practice questions with answers.',
-    lede: 'Every rate question comes back to one idea: how often do particles collide with enough energy?',
+    title: 'Rate of Reaction: IGCSE Chemistry Notes, Questions & Answers',
+    desc: 'Rate of reaction for IGCSE Chemistry: collision theory, temperature, surface area, catalysts, rate graphs, a worked example and free questions with answers.',
+    lede: 'The rate of reaction depends on one idea: how often do particles collide with enough energy?',
     figure: () => plot({ xmax: 100, ymax: 60, xstep: 20, ystep: 20, xlabel: 'time / s', ylabel: 'volume of gas / cm³', curve: (x) => 50 * (1 - Math.exp(-x / 14)), curve2: (x) => 50 * (1 - Math.exp(-x / 32)), labels: [[18, 53, 'hotter'], [58, 36, 'cooler']], alt: 'Two curves of gas volume against time. The hotter reaction rises faster, and both level off at 50 cm³' }),
     notes: [
       ['Concentration', 'More particles in the same volume, so collisions are more frequent.'],
@@ -315,9 +315,9 @@ module.exports = [
   },
   {
     subject: 'chemistry', slug: 'ionic-covalent-bonding', name: 'Ionic and covalent bonding',
-    title: 'Ionic & Covalent Bonding: IGCSE Chemistry Questions',
-    desc: 'Ionic and covalent bonding for IGCSE Chemistry: how bonds form, properties explained, a worked example and free practice questions with answers.',
-    lede: 'Give electrons away or share them. That choice explains melting points, conductivity and much more.',
+    title: 'Ionic & Covalent Bonding: IGCSE Chemistry Questions & Notes',
+    desc: 'Ionic and covalent bonding for IGCSE Chemistry: definitions, the difference between them, properties, a worked example and free questions with answers.',
+    lede: 'In ionic bonding, atoms give and take electrons. In covalent bonding, they share them. That difference explains melting points, conductivity and much more.',
     table: { head: ['', 'Ionic', 'Simple covalent'], rows: [['Formed between', 'Metal and non-metal', 'Non-metals'], ['Electrons', 'Transferred', 'Shared in pairs'], ['Melting point', 'High', 'Low'], ['Conducts', 'When molten or dissolved', 'Usually no']] },
     notes: [
       ['Ionic bond', 'The strong electrostatic attraction between oppositely charged ions.'],
@@ -343,9 +343,9 @@ module.exports = [
   },
   {
     subject: 'chemistry', slug: 'equilibrium', name: 'Reversible reactions and equilibrium',
-    title: 'Equilibrium: IGCSE Chemistry Questions & Answers',
+    title: 'Reversible Reactions & Equilibrium: IGCSE Chemistry Questions',
     desc: 'Reversible reactions and equilibrium for IGCSE Chemistry: temperature, pressure, the Haber process, a worked example and free questions with answers.',
-    lede: 'When you change the conditions, the equilibrium shifts to oppose the change. Learn to predict which way.',
+    lede: 'A reversible reaction can go both ways. Change the conditions and the equilibrium shifts to oppose the change. Learn to predict which way.',
     notes: [
       ['What equilibrium means', 'The forward and reverse reactions happen at the same rate, so the concentrations stay constant.'],
       ['It needs a closed system', 'Nothing can enter or escape.'],
@@ -374,11 +374,11 @@ module.exports = [
   /* ── Biology ── */
   {
     subject: 'biology', slug: 'osmosis', name: 'Osmosis',
-    title: 'Osmosis: IGCSE Biology Questions & Answers',
-    desc: 'Osmosis for IGCSE Biology: water potential, plant and animal cells, the potato experiment, a worked example and free questions with answers.',
-    lede: 'Osmosis is about water only. Work out which side has the higher water potential and you know which way it moves.',
+    title: 'Osmosis: IGCSE Biology Notes, Questions & Answers',
+    desc: 'Osmosis for IGCSE Biology: definition, water potential, plant and animal cells, the potato experiment, a worked example and free questions with answers.',
+    lede: 'Osmosis is the net movement of water through a partially permeable membrane. Work out which side has the higher water potential and you know which way it moves.',
     notes: [
-      ['Definition', 'The net movement of water molecules from a region of higher water potential to a region of lower water potential, through a partially permeable membrane.'],
+      ['Osmosis definition', 'The net movement of water molecules from a region of higher water potential to a region of lower water potential, through a partially permeable membrane.'],
       ['Water potential', 'Pure water has the highest. Dissolving sugar or salt lowers it.'],
       ['Plant cell in water', 'Water enters, the vacuole swells and pushes on the cell wall. The cell becomes turgid, and the wall stops it bursting.'],
       ['Plant cell in strong solution', 'Water leaves, the cell becomes flaccid, and the membrane may pull away from the wall. That is plasmolysis.'],
@@ -402,11 +402,11 @@ module.exports = [
   },
   {
     subject: 'biology', slug: 'enzymes', name: 'Enzymes',
-    title: 'Enzymes: IGCSE Biology Questions & Answers',
-    desc: 'Enzymes for IGCSE Biology: active sites, temperature, pH and denaturation, a worked example, common mistakes and free questions with answers.',
-    lede: 'Enzymes make reactions fast enough for life. Their shape is the key to every answer.',
+    title: 'Enzymes: IGCSE Biology Notes, Questions & Answers',
+    desc: 'Enzymes for IGCSE Biology: definition, active site, temperature, pH and denaturation, a worked example, common mistakes and free questions with answers.',
+    lede: 'Enzymes are proteins that make reactions fast enough for life. Their shape is the key to every answer.',
     notes: [
-      ['What they are', 'Proteins that act as biological catalysts. They speed up reactions and are not used up.'],
+      ['What enzymes are', 'Proteins that act as biological catalysts. They speed up reactions and are not used up.'],
       ['Active site', 'The part where the substrate fits. Its shape is complementary to one substrate, so each enzyme is specific.'],
       ['Low temperature', 'Molecules have little kinetic energy, so there are few effective collisions. The enzyme is not damaged.'],
       ['High temperature', 'Above the optimum, the active site changes shape. The enzyme is denatured and the substrate no longer fits.'],
@@ -430,11 +430,11 @@ module.exports = [
   },
   {
     subject: 'biology', slug: 'photosynthesis', name: 'Photosynthesis',
-    title: 'Photosynthesis: IGCSE Biology Questions & Answers',
-    desc: 'Photosynthesis for IGCSE Biology: the equation, limiting factors, the starch test, a worked example and free practice questions with answers.',
-    lede: 'Plants build glucose from simple molecules using light. Know the equation, the limiting factors and the leaf test.',
+    title: 'Photosynthesis: IGCSE Biology Notes, Questions & Answers',
+    desc: 'Photosynthesis for IGCSE Biology: definition, word and balanced equations, limiting factors, the starch test and free practice questions with answers.',
+    lede: 'Photosynthesis is how plants make glucose from carbon dioxide and water, using light. Know the equation, the limiting factors and the leaf test.',
     notes: [
-      ['Word equation', 'Carbon dioxide + water → glucose + oxygen, in the presence of light and chlorophyll.'],
+      ['Photosynthesis word equation', 'Carbon dioxide + water → glucose + oxygen, in the presence of light and chlorophyll.'],
       ['Balanced equation', '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.'],
       ['Chlorophyll', 'Transfers energy from light into chemical energy in glucose.'],
       ['Limiting factor', 'Whatever is in shortest supply and holds back the rate: light intensity, carbon dioxide concentration or temperature.'],
@@ -459,9 +459,9 @@ module.exports = [
   },
   {
     subject: 'biology', slug: 'monohybrid-inheritance', name: 'Monohybrid inheritance',
-    title: 'Punnett Squares & Inheritance: IGCSE Biology Questions',
-    desc: 'Monohybrid inheritance for IGCSE Biology: genetic terms, Punnett squares, test crosses, a worked example and free practice questions with answers.',
-    lede: 'Learn five words, draw one square, and genetics questions become steady marks.',
+    title: 'Monohybrid Inheritance & Punnett Squares: IGCSE Questions',
+    desc: 'Monohybrid inheritance for IGCSE Biology: monohybrid crosses, Punnett squares, genetic terms, a worked example and free questions with answers.',
+    lede: 'Monohybrid inheritance follows one gene from parents to offspring. Learn five words, draw one Punnett square, and genetics questions become steady marks.',
     table: { head: ['Tt × Tt', 'T', 't'], rows: [['T', 'TT tall', 'Tt tall'], ['t', 'Tt tall', 'tt short']] },
     notes: [
       ['Allele', 'A version of a gene.'],

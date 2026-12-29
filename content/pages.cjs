@@ -3,9 +3,9 @@
 module.exports.subjects = [
   {
     id: 'physics', url: '/igcse/physics/', name: 'IGCSE Physics', short: 'Physics', icon: '⚛️', color: '#2D4A78', count: '1,800+', levels: 127,
-    title: 'IGCSE Physics 0625 Practice Questions & Revision',
-    desc: 'Revise IGCSE Physics 0625 topic by topic: short lessons, 1,800+ practice questions, instant explanations and an AI tutor in the Kaizen study app.',
-    lede: 'Work through IGCSE Physics (0625) one small idea at a time, from motion and forces to space physics, with practice that shows you why each answer is right.',
+    title: 'IGCSE Physics 0625 Questions by Topic with Answers & Notes',
+    desc: 'IGCSE Physics 0625 questions by topic with answers: motion, forces, energy, waves, electricity and more. Free notes, worked examples and 1,800+ questions in the app.',
+    lede: 'IGCSE Physics (0625) topical questions with answers, from motion and forces to waves, electricity and space physics. Learn one small idea, practise it, and see why each answer is right.',
     tips: [
       ['Learn the definitions exactly', 'Marks are often lost on wording. "Force per unit area" earns the mark for pressure. "How hard something pushes" does not.'],
       ['Write the equation before the numbers', 'In calculations, state the equation, substitute, then answer with a unit. You can still collect marks when the arithmetic goes wrong.'],
@@ -20,9 +20,9 @@ module.exports.subjects = [
   },
   {
     id: 'chemistry', url: '/igcse/chemistry/', name: 'IGCSE Chemistry', short: 'Chemistry', icon: '🧪', color: '#2E8B6F', count: '1,700+', levels: 132,
-    title: 'IGCSE Chemistry 0620 Practice Questions & Revision',
-    desc: 'Revise IGCSE Chemistry 0620 with short lessons and 1,700+ practice questions on moles, bonding, electrolysis, organic chemistry and more.',
-    lede: 'IGCSE Chemistry (0620) broken into short levels, so moles, electrolysis and organic chemistry stop feeling like one big wall.',
+    title: 'IGCSE Chemistry 0620 Questions by Topic with Answers & Notes',
+    desc: 'IGCSE Chemistry 0620 questions by topic with answers: stoichiometry, bonding, electrolysis, acids and organic chemistry. Free notes and 1,700+ questions in the app.',
+    lede: 'IGCSE Chemistry (0620) topical questions with answers, in short levels, so stoichiometry, electrolysis and organic chemistry stop feeling like one big wall.',
     tips: [
       ['Convert cm³ to dm³ first', 'Forgetting to divide by 1000 is one of the most common mistakes in concentration questions. Make it your first step.'],
       ['Learn tests as pairs', 'For ion and gas tests, learn the test and the result together. A test without its result rarely earns full marks.'],
@@ -37,9 +37,9 @@ module.exports.subjects = [
   },
   {
     id: 'biology', url: '/igcse/biology/', name: 'IGCSE Biology', short: 'Biology', icon: '🧬', color: '#3F7A52', count: '2,000+', levels: 158,
-    title: 'IGCSE Biology 0610 Practice Questions & Revision',
-    desc: 'Revise IGCSE Biology 0610 with short lessons and 2,000+ practice questions, from cells and enzymes to inheritance and ecosystems.',
-    lede: 'IGCSE Biology (0610) is a lot to remember. Kaizen splits it into short levels and brings topics back before you forget them.',
+    title: 'IGCSE Biology 0610 Questions by Topic with Answers & Notes',
+    desc: 'IGCSE Biology 0610 questions by topic with answers: cells, enzymes, plant and human nutrition, inheritance. Free notes and 2,000+ questions in the app.',
+    lede: 'IGCSE Biology (0610) is a lot to remember. Practise topical questions with answers in short levels, and get each topic back before you forget it.',
     tips: [
       ['Use the exact term', 'Biology rewards precise vocabulary. "Water moves by osmosis through a partially permeable membrane" beats "water goes in".'],
       ['Link structure to function', 'For every organ or cell, learn a feature and the reason it helps. Many longer questions are built this way.'],
@@ -54,9 +54,9 @@ module.exports.subjects = [
   },
   {
     id: 'maths', url: '/igcse/maths/', name: 'IGCSE Maths', short: 'Maths', icon: '📐', color: '#C73E26', count: '700+', levels: 46,
-    title: 'IGCSE Maths 4MA1 Higher Practice Questions',
-    desc: 'Practise Edexcel IGCSE Maths A (4MA1) Higher: algebra, geometry, graphs, statistics and probability, with worked explanations in the Kaizen app.',
-    lede: 'Practice for Edexcel International GCSE Mathematics A (4MA1), Higher tier. Learn the method, try it, and see where it went wrong.',
+    title: 'IGCSE Maths Edexcel 4MA1 Higher: Questions by Topic & Answers',
+    desc: 'Edexcel IGCSE Maths (4MA1) Higher questions by topic with answers: algebra, vectors, circle theorems, graphs and statistics. Free notes and worked examples.',
+    lede: 'Questions by topic for Edexcel International GCSE Maths A (4MA1), Higher tier, with worked answers. Learn the method, try it, and see where it went wrong.',
     tips: [
       ['Show every step', 'Method marks are real marks. A clear line of working can save a question even when the final answer is wrong.'],
       ['Know your common traps', 'Reverse percentages, bounds and negative indices catch students every year. Practise the wrong route as well as the right one.'],
@@ -71,9 +71,9 @@ module.exports.subjects = [
   },
   {
     id: 'economics', url: '/igcse/economics/', name: 'IGCSE Economics', short: 'Economics', icon: '📈', color: '#C77B2B', count: '800+', levels: 53,
-    title: 'IGCSE Economics 0455 Practice Questions & Revision',
-    desc: 'Revise IGCSE Economics 0455 with short lessons and 800+ practice questions on markets, elasticity, government policy, trade and development.',
-    lede: 'IGCSE Economics (0455) made clear: learn the term, see it in a real situation, then practise the reasoning examiners look for.',
+    title: 'IGCSE Economics 0455 Questions by Topic with Answers',
+    desc: 'IGCSE Economics 0455 topical questions with answers: demand and supply, elasticity, market failure, fiscal policy and trade. 800+ questions in the Kaizen app.',
+    lede: 'IGCSE Economics (0455) questions by topic, from demand and supply to market failure and fiscal policy. Learn the term, see it in a real situation, then practise the reasoning examiners look for.',
     tips: [
       ['Define, apply, explain', 'Start with a definition, use the example in the question, then explain the effect step by step.'],
       ['Label every diagram', 'Axes, curves, both equilibrium points. An unlabelled diagram loses easy marks.'],
@@ -88,9 +88,9 @@ module.exports.subjects = [
   },
   {
     id: 'business', url: '/igcse/business/', name: 'IGCSE Business', short: 'Business', icon: '💼', color: '#5B4A8F', count: '800+', levels: 66,
-    title: 'IGCSE Business Practice Questions & Revision',
-    desc: 'Revise IGCSE Business with short lessons and 800+ practice questions on people, marketing, operations, finance and external influences.',
-    lede: 'IGCSE Business is about decisions. Learn the ideas quickly, then practise using them on the kind of firms you meet in exam questions.',
+    title: 'IGCSE Business 0264 Questions by Topic (formerly 0450)',
+    desc: 'IGCSE Business 0264 topical questions with answers on people, marketing, operations and finance. Also for Business Studies 0450 topics. 800+ questions in the app.',
+    lede: 'Topical questions for IGCSE Business (0264), the course that was called Business Studies (0450) until 2026. Learn the ideas quickly, then use them on the kind of firms you meet in exam questions.',
     tips: [
       ['Use the business in the question', 'An answer about "a business" scores less than an answer about this bakery with its two shops.'],
       ['Finish the chain', 'Do not stop at "costs fall". Say what that means: lower prices, higher profit, or more money to invest.'],
@@ -105,9 +105,9 @@ module.exports.subjects = [
   },
   {
     id: 'accounting', url: '/igcse/accounting/', name: 'IGCSE Accounting', short: 'Accounting', icon: '🧾', color: '#826919', count: '1,000+', levels: 77,
-    title: 'IGCSE Accounting 0452 Practice Questions & Revision',
-    desc: 'Revise IGCSE Accounting 0452 with short lessons and 1,000+ practice questions: double entry, control accounts, financial statements and ratios.',
-    lede: 'IGCSE Accounting (0452) rewards practice more than reading. Build double entry first, and the financial statements start to make sense.',
+    title: 'IGCSE Accounting 0452 Questions by Topic with Answers',
+    desc: 'IGCSE Accounting 0452 topical questions with answers: double entry, depreciation, inventory valuation, control accounts and ratios. 1,000+ questions in the app.',
+    lede: 'IGCSE Accounting (0452) rewards practice more than reading. Work through topical questions with answers: build double entry first, and the financial statements start to make sense.',
     tips: [
       ['Master double entry early', 'Every later topic depends on it. If you are unsure which side to debit, go back before moving on.'],
       ['Learn the layouts', 'Knowing the format of an income statement or a control account saves time and collects presentation marks.'],
@@ -122,9 +122,9 @@ module.exports.subjects = [
   },
   {
     id: 'computer-science', url: '/igcse/computer-science/', name: 'IGCSE Computer Science', short: 'Computer Science', icon: '💻', color: '#27566B', count: '800+', levels: 62,
-    title: 'IGCSE Computer Science 0478 Practice Questions',
-    desc: 'Revise IGCSE Computer Science 0478 with short lessons and 800+ practice questions on binary, networks, pseudocode, SQL and logic gates.',
-    lede: 'IGCSE Computer Science (0478), from binary to pseudocode. Short levels for the theory, plus trace tables and code-reading practice.',
+    title: 'IGCSE Computer Science 0478 Questions by Topic & Answers',
+    desc: 'IGCSE Computer Science 0478 topical questions with answers: binary, networks, pseudocode, databases, SQL and logic gates. 800+ questions in the Kaizen app.',
+    lede: 'IGCSE Computer Science (0478) questions by topic with answers, from binary to databases. Short levels for the theory, plus trace tables and pseudocode practice.',
     tips: [
       ['Trace, do not guess', 'Write a trace table for every loop until it becomes automatic. It is the safest way to find an output.'],
       ['Show binary working', 'Write the place values above the bits. It prevents slips and shows the examiner your method.'],
@@ -139,9 +139,9 @@ module.exports.subjects = [
   },
   {
     id: 'combined-science', url: '/igcse/combined-science/', name: 'IGCSE Combined Science', short: 'Combined Science', icon: '🔬', color: '#2E8B6F', count: '1,200+', levels: 69,
-    title: 'IGCSE Combined Science 0653 Practice Questions',
-    desc: 'Revise IGCSE Combined Science 0653: biology, chemistry and physics in one course, with short lessons and 1,200+ practice questions.',
-    lede: 'IGCSE Combined Science (0653) puts three sciences in one exam. Kaizen keeps them in one path, so you can switch subjects without losing track.',
+    title: 'IGCSE Combined Science 0653 Questions by Topic & Answers',
+    desc: 'IGCSE Combined Science 0653 topical questions with answers: biology, chemistry and physics in one course, with short lessons and 1,200+ questions in the app.',
+    lede: 'IGCSE Combined Science (0653) puts three sciences in one exam. Practise biology, chemistry and physics questions by topic, all in one path.',
     tips: [
       ['Rotate the three sciences', 'Do a little biology, chemistry and physics each week. Leaving one science to the end is the usual regret.'],
       ['Start with your weakest', 'Use the Diagnostic Check to see which science needs time, then plan around it.'],
@@ -156,9 +156,9 @@ module.exports.subjects = [
   },
   {
     id: 'as-level-physics', url: '/as-level-physics/', name: 'AS Level Physics', short: 'AS Level Physics', icon: '🛰️', color: '#2D4A78', count: '1,400+', levels: 125,
-    title: 'AS Level Physics 9702 Practice Questions & Revision',
-    desc: 'Revise AS Level Physics 9702 with short lessons and 1,400+ practice questions, from kinematics and dynamics to quarks and practical skills.',
-    lede: 'AS Level Physics (9702) is a real step up from IGCSE. Kaizen builds each idea in small levels, then tests it the way the papers do.',
+    title: 'AS Level Physics 9702 Questions by Topic with Answers',
+    desc: 'AS Level Physics 9702 topical questions with answers: kinematics, dynamics, uncertainty, electricity, waves and quarks. 1,400+ questions in the Kaizen app.',
+    lede: 'AS Level Physics (9702) questions by topic, from uncertainty and kinematics to electricity and quarks. It is a real step up from IGCSE, so each idea is built in small levels first.',
     tips: [
       ['Learn definitions word for word', 'AS mark schemes are strict. Keep a short list for each topic and test yourself often.'],
       ['Resolve early', 'Most mechanics questions open up once you split forces or velocities into components.'],
@@ -173,9 +173,9 @@ module.exports.subjects = [
   },
   {
     id: 'sat', url: '/sat/', name: 'Digital SAT', short: 'Digital SAT', icon: '🇺🇸', color: '#C73E26', count: '950+', levels: 58,
-    title: 'Digital SAT Practice Questions: Math, Reading & Writing',
-    desc: 'Prepare for the Digital SAT with short lessons and 950+ practice questions in Math, Reading and Writing, plus an AI tutor and progress reports.',
-    lede: 'Digital SAT prep in small steps. Learn one skill, practise it, then mix skills together as you would on test day.',
+    title: 'Digital SAT Practice Questions with Answers: Math & English',
+    desc: 'Digital SAT practice questions with answers and explanations: 950+ in Math, Reading and Writing, in a SAT prep app with an AI tutor and progress reports.',
+    lede: 'Digital SAT practice questions with answers, one skill at a time. Learn a Math, Reading or Writing skill, practise it, then mix skills together as you would on test day.',
     tips: [
       ['Bank the early questions', 'Difficulty tends to rise through a Math module. Be quick and accurate at the start, then spend the time you saved.'],
       ['Read the question first', 'In Reading and Writing, know what you are looking for before you read the short passage.'],
@@ -190,9 +190,9 @@ module.exports.subjects = [
   },
   {
     id: 'bac-physics', url: '/egyptian-baccalaureate/physics/', name: 'Egyptian Baccalaureate Physics', short: 'Physics', icon: '⚛️', color: '#2D4A78', count: '960+', levels: 60,
-    title: 'Egyptian Baccalaureate Physics (English) – 2nd Secondary',
-    desc: 'Second secondary Physics in English for the Egyptian Baccalaureate: 7 units, 60 short levels and 960+ practice questions in the Kaizen study app.',
-    lede: 'Second secondary Physics in English, from projectile motion to quantum physics. Each lesson becomes a short level with practice, calculations and written answers.',
+    title: 'Egyptian Baccalaureate Physics in English: Questions & Answers',
+    desc: 'Egyptian Baccalaureate Physics in English (2nd secondary): questions with answers by lesson, 7 units, 60 short levels and 960+ questions in the Kaizen app.',
+    lede: 'Second secondary Physics in English, from projectile motion to quantum physics. Every lesson has questions with answers, calculations and written practice.',
     tips: [
       ['Draw it first', 'Projectiles, forces and circuits are easier once you have a labelled sketch. Mark directions before you write an equation.'],
       ['Write the law, then the numbers', 'State the equation, substitute with units, then answer. It keeps long calculations tidy and easy to check.'],
@@ -207,9 +207,9 @@ module.exports.subjects = [
   },
   {
     id: 'bac-business', url: '/egyptian-baccalaureate/business/', name: 'Egyptian Baccalaureate Business Administration', short: 'Business Administration', icon: '💼', color: '#5B4A8F', count: '890+', levels: 56,
-    title: 'Egyptian Baccalaureate Business Administration (English)',
-    desc: 'Second secondary Business Administration in English for the Egyptian Baccalaureate: 11 units, 56 short levels and 890+ practice questions.',
-    lede: 'Second secondary Business Administration in English. Learn the terms, apply them to real situations, and practise justifying a decision.',
+    title: 'Egyptian Baccalaureate Business Administration in English',
+    desc: 'Egyptian Baccalaureate Business Administration in English (2nd secondary): questions with answers by lesson, 11 units and 890+ questions in the Kaizen app.',
+    lede: 'Second secondary Business Administration in English, with questions and answers for every lesson. Learn the terms, apply them to real situations, and practise justifying a decision.',
     tips: [
       ['Learn terms in pairs', 'Fixed and variable costs, needs and wants, primary and secondary stakeholders. Knowing the difference is half the answer.'],
       ['Justify every choice', 'Give your judgement, the reason, and the evidence from the case. One without the others is an unfinished answer.'],
@@ -224,8 +224,8 @@ module.exports.subjects = [
   },
   {
     id: 'bac-chemistry', url: '/egyptian-baccalaureate/chemistry/', name: 'Egyptian Baccalaureate Chemistry', short: 'Chemistry', icon: '🧪', color: '#2E8B6F', count: '990+', levels: 64, soon: true,
-    title: 'Egyptian Baccalaureate Chemistry (English) – Coming Soon',
-    desc: 'Second secondary Chemistry in English for the Egyptian Baccalaureate, coming soon to Kaizen: 4 units, 64 short levels and 990+ practice questions.',
+    title: 'Egyptian Baccalaureate Chemistry in English – Coming Soon',
+    desc: 'Egyptian Baccalaureate Chemistry in English (2nd secondary), coming soon to Kaizen: see the topics and try questions with answers. 4 units, 990+ questions.',
     lede: 'Second secondary Chemistry in English is written and on its way to the app. See the full list of topics and try some questions now.',
     tips: [
       ['Start with the particles', 'Boiling points, vapour pressure and gas laws all make sense once you can picture what the particles are doing.'],
