@@ -1,4 +1,5 @@
 (() => {
+  const ar = document.documentElement.lang === "ar";
   // Sample questions: tap an option to answer. Without scripts the "Show the answer" text still works.
   document.querySelectorAll("[data-samples] > li").forEach((item) => {
     const right = Number(item.dataset.answer), options = [...item.querySelectorAll(":scope > ul > li")], details = item.querySelector("details");
@@ -10,7 +11,7 @@
         options[right].classList.add("ok");
         if (i !== right) option.classList.add("no");
         item.classList.add("is-answered"); details.open = true;
-        details.querySelector("summary").textContent = i === right ? "Correct!" : "Not quite, and that’s fine.";
+        details.querySelector("summary").textContent = i === right ? (ar ? "إجابة صحيحة!" : "Correct!") : (ar ? "إجابة غير صحيحة، لا بأس." : "Not quite, and that’s fine.");
       });
     });
   });

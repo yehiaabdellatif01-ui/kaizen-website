@@ -3,9 +3,12 @@
 const fs = require('fs'), path = require('path');
 const { subjects } = require('../content/pages.cjs');
 const topics = require('../content/topics.json');
+const practice = [...require('../content/practice-science.cjs'), ...require('../content/practice-maths.cjs')];
+const arabic = require('../content/arabic.cjs');
 const DIST = path.join(__dirname, '../dist'), SITE = 'https://thekaizenapp.com';
 const IOS = 'https://apps.apple.com/us/app/kaizen-learning-with-a-twist/id6792099629';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.kaizen.igcse';
+const twin = Object.fromEntries(arabic.flatMap((a) => [[a.url, a], [a.en, a]])); // pages that exist in both languages
 const today = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sat = subjects.find((s) => s.id === 'sat'), as = subjects.find((s) => s.id === 'as-level-physics');
@@ -16,18 +19,35 @@ const badges = (cls = '') => `<div class="store-row ${cls}">
             <a class="app-store-badge-link play-badge-link" href="${PLAY}" target="_blank" rel="noopener noreferrer" aria-label="Get Kaizen on Google Play"><img class="play-badge play-badge-hero" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="196" height="76" /></a>
           </div>`;
 
-function shell({ url, title, desc, crumbs, body, ld = [], noindex, script }) {
-  const trail = [['Home', '/'], ...crumbs];
+// Text around the page content, in both languages.
+const UI = {
+  en: { skip: 'Skip to content', home: 'Home', root: '/', menu: 'Open menu', motto: 'Improve a little, every day.', get: 'Get the app',
+    nav: [['/subjects/', 'Subjects'], ['/igcse/', 'IGCSE'], ['/sat/', 'SAT'], ['/study-app/', 'AI study app'], ['/contact/', 'Contact']],
+    foot: [['/subjects/', 'Subjects'], ['/igcse/', 'IGCSE'], ['/egyptian-baccalaureate/', 'Egyptian Baccalaureate'], ['/sat/', 'SAT'], ['/study-app/', 'AI study app'], ['/collaborations/', 'Collaborations'], ['/contact/', 'Contact'], ['/privacy/', 'Privacy']],
+    legal: 'Kaizen. All rights reserved. IGCSE, AS Level and SAT are trademarks of their owners, who are not affiliated with Kaizen and do not endorse it.' },
+  ar: { skip: 'انتقل إلى المحتوى', home: 'الرئيسية', root: '/ar/', menu: 'افتح القائمة', motto: 'تقدّم قليلًا كل يوم.', get: 'حمّل التطبيق',
+    nav: [['/ar/igcse/', 'IGCSE'], ['/ar/egyptian-baccalaureate/', 'البكالوريا المصرية'], ['/ar/sat/', 'SAT']],
+    foot: [['/ar/', 'الرئيسية'], ['/ar/igcse/', 'IGCSE'], ['/ar/egyptian-baccalaureate/', 'البكالوريا المصرية'], ['/ar/sat/', 'SAT'], ['/contact/', 'تواصل معنا'], ['/privacy/', 'الخصوصية']],
+    legal: 'كايزن. جميع الحقوق محفوظة. IGCSE وSAT علامتان تجاريتان لأصحابهما، ولا علاقة لهم بكايزن ولا يرعونه.' },
+};
+
+function shell({ url, title, desc, crumbs, body, ld = [], noindex, script, lang = 'en' }) {
+  const ui = UI[lang], pair = twin[url], other = pair && (lang === 'ar' ? pair.en : pair.url);
+  const here = (u) => (u === url || (u === '/igcse/' && url.startsWith('/igcse/')) ? ' aria-current="page"' : '');
+  const trail = url === '/ar/' ? [[ui.home, ui.root]] : [[ui.home, ui.root], ...crumbs];
   const graph = [{ '@type': 'BreadcrumbList', itemListElement: trail.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })) }, ...ld];
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}"${lang === 'ar' ? ' dir="rtl"' : ''}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#F6F1E6" />
     <title>${e(title)}</title>
     <meta name="description" content="${e(desc)}" />
-    ${noindex ? '<meta name="robots" content="noindex" />\n    <meta name="referrer" content="no-referrer" />' : `<link rel="canonical" href="${SITE}${url}" />`}
+    ${noindex ? '<meta name="robots" content="noindex" />\n    <meta name="referrer" content="no-referrer" />' : `<link rel="canonical" href="${SITE}${url}" />`}${pair ? `
+    <link rel="alternate" hreflang="en" href="${SITE}${pair.en}" />
+    <link rel="alternate" hreflang="ar" href="${SITE}${pair.url}" />
+    <link rel="alternate" hreflang="x-default" href="${SITE}${pair.en}" />` : ''}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kaizen" />
     <meta property="og:title" content="${e(title)}" />
@@ -42,7 +62,7 @@ function shell({ url, title, desc, crumbs, body, ld = [], noindex, script }) {
     <link rel="apple-touch-icon" href="/assets/kaizen-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900${lang === 'ar' ? '&family=Cairo:wght@400;600;700;800;900' : ''}&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/styles.css" />
     <link rel="stylesheet" href="/assets/subjects.css" />
     <script>document.documentElement.classList.add("js")</script>
@@ -51,17 +71,13 @@ function shell({ url, title, desc, crumbs, body, ld = [], noindex, script }) {
     <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">${ui.skip}</a>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Kaizen home"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">Kaizen</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><span class="sr-only">Open menu</span></button>
+      <a class="brand" href="${ui.root}" aria-label="Kaizen"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">Kaizen</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><span class="sr-only">${ui.menu}</span></button>
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="/subjects/"${url === '/subjects/' ? ' aria-current="page"' : ''}>Subjects</a>
-        <a href="/igcse/"${url.startsWith('/igcse/') ? ' aria-current="page"' : ''}>IGCSE</a>
-        <a href="/sat/"${url === '/sat/' ? ' aria-current="page"' : ''}>SAT</a>
-        <a href="/study-app/"${url === '/study-app/' ? ' aria-current="page"' : ''}>AI study app</a>
-        <a href="/contact/">Contact</a>
-        <a class="button button-primary nav-get" href="/download/">Get the app</a>
+        ${ui.nav.map(([u, n]) => `<a href="${u}"${here(u)}>${n}</a>`).join('\n        ')}
+        ${other ? `<a href="${other}" lang="${lang === 'ar' ? 'en' : 'ar'}" hreflang="${lang === 'ar' ? 'en' : 'ar'}">${lang === 'ar' ? 'English' : 'العربية'}</a>\n        ` : ''}<a class="button button-primary nav-get" href="/download/">${ui.get}</a>
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme"><span class="theme-icon" aria-hidden="true">◐</span></button>
       </nav>
     </header>
@@ -70,10 +86,10 @@ function shell({ url, title, desc, crumbs, body, ld = [], noindex, script }) {
 ${body}
     </main>
     <footer class="site-footer section-shell">
-      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">Kaizen</span></a>
-      <p>Improve a little, every day.</p>
-      <nav aria-label="Footer navigation"><a href="/subjects/">Subjects</a><a href="/igcse/">IGCSE</a><a href="/egyptian-baccalaureate/">Egyptian Baccalaureate</a><a href="/sat/">SAT</a><a href="/study-app/">AI study app</a><a href="/collaborations/">Collaborations</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav>
-      <small>© <span data-year></span> Kaizen. All rights reserved. IGCSE, AS Level and SAT are trademarks of their owners, who are not affiliated with Kaizen and do not endorse it.</small>
+      <a class="brand" href="${ui.root}"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">Kaizen</span></a>
+      <p>${ui.motto}</p>
+      <nav aria-label="Footer navigation">${ui.foot.map(([u, n]) => `<a href="${u}">${n}</a>`).join('')}${lang === 'ar' ? '<a href="/" lang="en" hreflang="en">English</a>' : '<a href="/ar/" lang="ar" hreflang="ar">العربية</a>'}</nav>
+      <small>© <span data-year></span> ${ui.legal}</small>
     </footer>
   </body>
 </html>
@@ -97,6 +113,8 @@ const hero = ({ kicker, h1, lede, stats, side, color }) => `      <section class
         ${badges()}
         ${stats ? `<dl class="subject-stats">${stats.map(([n, l]) => `<div><dt>${e(l)}</dt><dd>${e(n)}</dd></div>`).join('')}</dl>` : ''}
       </section>`;
+// Arabic pages keep the question in English (the exam language) and explain it in Arabic.
+const samples = (qs, ar) => `<ol class="sample-list" data-samples${ar ? ' dir="ltr"' : ''}>${qs.map(([q, o, a, x]) => `<li data-answer="${a}"><h3${ar ? ' lang="en"' : ''}>${e(q)}</h3><ul${ar ? ' lang="en"' : ''}>${o.map((t, i) => `<li><b>${'ABCD'[i]}</b> ${e(t)}</li>`).join('')}</ul><details${ar ? ' dir="rtl"' : ''}><summary>${ar ? 'اعرض الإجابة' : 'Show the answer'}</summary><p><strong${ar ? ' dir="ltr" lang="en"' : ''}>${'ABCD'[a]}. ${e(o[a])}</strong><br />${e(x)}</p></details></li>`).join('')}</ol>`;
 const cta = (h, p) => `      <section class="closing-cta section-shell">
         <div><span class="section-kicker">START TODAY</span><h2>${e(h)}</h2><p>${e(p)}</p></div>
         <a class="button button-light" href="/download/">Get Kaizen <span aria-hidden="true">↗</span></a>
@@ -107,6 +125,16 @@ const faq = (items) => `      <section class="subject-block section-shell">
         <h2>Common questions</h2>
         <div class="faq">${items.map(([q, a]) => `<details><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</div>
       </section>`;
+
+const topicUrl = (t) => `/igcse/${t.subject}/${t.slug}/`;
+const topicLinks = (id, h, p, not) => {
+  const list = practice.filter((t) => t.subject === id && t !== not);
+  return list.length ? `      <section class="subject-block section-shell">
+        <h2>${e(h)}</h2>${p ? `\n        <p class="block-lede">${e(p)}</p>` : ''}
+        <ul class="topic-links">${list.map((t) => `<li><a href="${topicUrl(t)}">${e(t.name)}</a></li>`).join('')}</ul>
+      </section>` : '';
+};
+const tableHtml = (t) => `<div class="table-scroll"><table class="topic-table"><thead><tr>${t.head.map((c) => `<th scope="col">${e(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${e(c)}</td>` : `<th scope="row">${e(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 const pages = [];
 const add = (p) => { if (!p.noindex) pages.push(p.url); const d = path.join(DIST, p.url); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), shell(p)); };
@@ -122,8 +150,9 @@ for (const s of subjects) {
       <section class="subject-block section-shell">
         <h2>Try these ${e(s.name)} questions</h2>
         <p class="block-lede">Pick an answer and see why it is right.</p>
-        <ol class="sample-list" data-samples>${s.qs.map(([q, o, a, x]) => `<li data-answer="${a}"><h3>${e(q)}</h3><ul>${o.map((t, i) => `<li><b>${'ABCD'[i]}</b> ${e(t)}</li>`).join('')}</ul><details><summary>Show the answer</summary><p><strong>${'ABCD'[a]}. ${e(o[a])}</strong><br />${e(x)}</p></details></li>`).join('')}</ol>
+        ${samples(s.qs)}
       </section>
+${topicLinks(s.id, `Free ${s.name} questions by topic`, 'Notes, a worked example and questions with answers. No sign-up.')}
       <section class="subject-block section-shell">
         <h2>${e(s.name)} topics in Kaizen</h2>
         <p class="block-lede">Each topic is a short level: learn the idea, practise it, then try harder questions.</p>
@@ -147,11 +176,65 @@ ${cta(s.soon ? 'Start with Physics or Business today.' : `Start ${s.short} with 
   });
 }
 
+// Free topic pages: /igcse/<subject>/<topic>/
+for (const t of practice) {
+  const s = igcse.find((x) => x.id === t.subject), url = topicUrl(t);
+  add({
+    url, title: t.title, desc: t.desc,
+    crumbs: [['IGCSE', '/igcse/'], [s.short, s.url], [t.name, url]],
+    ld: [{ '@type': 'LearningResource', name: t.title, description: t.desc, url: SITE + url, inLanguage: 'en', isAccessibleForFree: true, learningResourceType: 'Practice questions', educationalLevel: 'IGCSE', about: t.name, provider: { '@type': 'Organization', name: 'Kaizen', url: SITE + '/' } }],
+    body: `      <article class="topic section-shell" style="--c:${s.color}">
+        <span class="section-kicker">${e(s.name.toUpperCase())}</span>
+        <h1>${e(t.name)}</h1>
+        <p class="hero-lede">${e(t.lede)}</p>
+        <p class="topic-jump"><a class="button button-primary" href="#questions">Go to the questions</a></p>
+        <h2>What you need to know</h2>${t.table ? `\n        ${tableHtml(t.table)}` : ''}${t.figure ? `\n        ${t.figure()}` : ''}
+        <dl class="topic-notes">${t.notes.map(([h, p]) => `<div><dt>${e(h)}</dt><dd>${e(p)}</dd></div>`).join('')}</dl>
+        <h2>Worked example</h2>
+        <div class="topic-example"><p><strong>${e(t.example[0])}</strong></p><ol>${t.example[1].map((l) => `<li>${e(l)}</li>`).join('')}</ol></div>
+        <h2>Common mistakes</h2>
+        <ul class="topic-mistakes">${t.mistakes.map((m) => `<li>${e(m)}</li>`).join('')}</ul>
+      </article>
+      <section class="subject-block section-shell" id="questions">
+        <h2>${e(t.name)} questions</h2>
+        <p class="block-lede">Pick an answer and see why it is right.</p>
+        ${samples(t.qs)}
+      </section>
+${topicLinks(t.subject, `More ${s.name} topics`, '', t)}
+      <section class="subject-block section-shell"><h2>Practise all of ${e(s.name)}</h2><div class="subject-grid">${card(s)}</div></section>
+${cta(`Get more ${t.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} practice in the app.`, 'Short levels, instant explanations, and questions that come back before you forget.').replace('/download/', `/download/?utm_source=website&utm_medium=topic&utm_campaign=${t.slug}`)}`,
+  });
+}
+
+// Arabic pages
+for (const a of arabic) {
+  const block = (b) => `      <section class="subject-block section-shell"><h2>${e(b.h)}</h2>${b.note ? `<p class="block-lede">${e(b.note)}</p>` : ''}${b.tips ? `<div class="tip-grid">${b.tips.map(([h, p], i) => `<article><span>${i + 1}</span><h3>${e(h)}</h3><p>${e(p)}</p></article>`).join('')}</div>` : ''}${b.links ? `<div class="subject-grid">${b.links.map(([u, i, n, d]) => `<a class="subject-card" href="${u}" style="--c:${a.color}"><span class="subject-icon" aria-hidden="true">${i}</span><span class="subject-card-text"><strong>${e(n)}</strong><small>${e(d)}</small></span><span class="subject-go" aria-hidden="true">←</span></a>`).join('')}</div>` : ''}${b.qs ? samples(b.qs, true) : ''}</section>`;
+  add({
+    url: a.url, title: a.title, desc: a.desc, lang: 'ar', crumbs: [[a.crumb, a.url]],
+    body: `${hero({ kicker: a.kicker, h1: a.h1, lede: a.lede, side: faces(a.faces), color: a.color })}
+${a.blocks.map(block).join('\n')}
+${faq(a.faq).replace('Common questions', 'أسئلة شائعة')}
+${cta(a.cta[0], a.cta[1]).replace('START TODAY', 'ابدأ اليوم').replace('Get Kaizen', 'حمّل كايزن').replace('↗', '↖')}`,
+  });
+}
+
+// Shown by the host with status 404 for any address that does not exist.
+fs.writeFileSync(path.join(DIST, '404.html'), shell({
+  url: '/404.html', title: 'Page not found | Kaizen', desc: 'This page does not exist.', crumbs: [['Page not found', '/404.html']], noindex: true,
+  body: `      <section class="reset section-shell"><div>
+        <h1>This page does not exist</h1>
+        <p>The link may be old or mistyped. Try one of these instead.</p>
+        <p lang="ar" dir="rtl" style="text-align:left">هذه الصفحة غير موجودة. جرّب أحد الروابط التالية.</p>
+        <ul class="topic-links"><li><a href="/">Home</a></li><li><a href="/subjects/">All subjects</a></li><li><a href="/igcse/">IGCSE</a></li><li><a href="/download/">Get the app</a></li><li><a href="/ar/" lang="ar">العربية</a></li></ul>
+      </div></section>`,
+}));
+
 add({
   url: '/igcse/', title: 'IGCSE Revision App: Practice Questions by Subject', desc: 'IGCSE revision in small steps: Physics, Chemistry, Biology, Maths, Economics, Business, Accounting and Computer Science practice with an AI tutor.',
   crumbs: [['IGCSE', '/igcse/']],
   body: `${hero({ kicker: 'IGCSE REVISION', h1: 'IGCSE revision that fits in your day.', side: faces(['einstein', 'curie']), color: '#C73E26', lede: 'Choose a subject, learn one idea, answer a few questions, and see exactly which topics need more work.', stats: [['11,000+', 'practice questions'], [igcse.length, 'subjects'], [igcse.reduce((a, s) => a + s.levels, 0), 'short levels']] })}
       <section class="subject-block section-shell"><h2>Choose your IGCSE subject</h2><div class="subject-grid">${igcse.map((s) => card(s)).join('')}</div></section>
+      <section class="subject-block section-shell"><h2>Free questions by topic</h2><p class="block-lede">Notes, a worked example and questions with answers. No sign-up.</p>${[...new Set(practice.map((t) => t.subject))].map((id) => `<h3 class="topic-sub">${e(igcse.find((s) => s.id === id).short)}</h3><ul class="topic-links">${practice.filter((t) => t.subject === id).map((t) => `<li><a href="${topicUrl(t)}">${e(t.name)}</a></li>`).join('')}</ul>`).join('')}</section>
       <section class="subject-block section-shell"><h2>A simple IGCSE revision plan</h2><div class="tip-grid">
         <article><span>1</span><h3>Find the gaps</h3><p>Take the Diagnostic Check on a topic before you study it. Spend your time where the marks are missing.</p></article>
         <article><span>2</span><h3>Learn, then answer</h3><p>Read the short cards, then practise straight away. Recalling an answer teaches you more than reading it again.</p></article>

@@ -1,0 +1,90 @@
+// Free topic pages: maths. Same format and rules as practice-science.cjs.
+const { histogram, circleAngles } = require('./practice-figures.cjs');
+
+module.exports = [
+  {
+    subject: 'maths', slug: 'circle-theorems', name: 'Circle theorems',
+    title: 'Circle Theorems: IGCSE Maths Questions & Answers',
+    desc: 'All the circle theorems for IGCSE Maths in plain words, with a worked example, common mistakes and free practice questions with answers.',
+    lede: 'Seven short rules. The marks come from spotting which one applies and naming it.',
+    figure: () => circleAngles(),
+    notes: [
+      ['Angle at the centre', 'It is twice the angle at the circumference from the same arc.'],
+      ['Angle in a semicircle', 'It is always 90°. Look for a diameter.'],
+      ['Same segment', 'Angles at the circumference from the same arc are equal.'],
+      ['Cyclic quadrilateral', 'Opposite angles add up to 180°.'],
+      ['Tangent and radius', 'They meet at 90°.'],
+      ['Two tangents from a point', 'They are equal in length.'],
+      ['Alternate segment', 'The angle between a tangent and a chord equals the angle in the opposite segment.'],
+    ],
+    example: ['A, B and C lie on a circle, centre O. Angle AOB = 130° and C is on the major arc. Find angle ACB, then the acute angle between chord AB and the tangent at A.', [
+      'The angle at the centre is twice the angle at the circumference, so ACB = 130 ÷ 2 = 65°.',
+      'By the alternate segment theorem, the tangent–chord angle equals ACB, so it is 65°.',
+      'Check: triangle OAB is isosceles, so OAB = (180 − 130) ÷ 2 = 25°, and 90 − 25 = 65°.',
+    ]],
+    mistakes: ['Doubling when you should halve.', 'Writing “circle theorem” as the reason. Name the exact rule.', 'Using the cyclic quadrilateral rule when one corner is the centre. All four must be on the circle.'],
+    qs: [
+      ['The angle at the centre is 140°. What is the angle at the circumference from the same arc?', ['40°', '70°', '140°', '280°'], 1, 'Halve the angle at the centre.'],
+      ['One angle of a cyclic quadrilateral is 112°. What is the opposite angle?', ['56°', '112°', '248°', '68°'], 3, '180 − 112 = 68°.'],
+      ['A triangle is drawn in a circle with a diameter as one side. One angle is 35°. What is the other acute angle?', ['55°', '35°', '90°', '145°'], 0, 'The angle in a semicircle is 90°, so 180 − 90 − 35 = 55°.'],
+      ['Tangents from P touch a circle, centre O, at A and B. Angle APB = 50°. What is angle AOB?', ['50°', '100°', '130°', '310°'], 2, 'The tangents meet the radii at 90°, so AOB = 360 − 90 − 90 − 50 = 130°.'],
+      ['A circle has radius 5 cm. P is 13 cm from the centre. How long is the tangent from P?', ['8 cm', '12 cm', '13.9 cm', '18 cm'], 1, 'The tangent and radius make a right angle: √(13² − 5²) = 12 cm.'],
+      ['Angles ACB and ADB stand on the same arc AB, on the same side. ACB = 42°. What is ADB?', ['21°', '84°', '42°', '138°'], 2, 'Angles in the same segment are equal.'],
+    ],
+  },
+  {
+    subject: 'maths', slug: 'quadratic-equations', name: 'Quadratic equations',
+    title: 'Quadratic Equations: IGCSE Maths Questions & Answers',
+    desc: 'Solve quadratic equations for IGCSE Maths by factorising, completing the square or the formula, with a worked example and free questions with answers.',
+    lede: 'Three methods, one first step: make one side equal zero.',
+    notes: [
+      ['Factorising', 'Quickest when it works. If (x − 3)(x − 4) = 0, then x = 3 or x = 4.'],
+      ['The formula', 'For ax² + bx + c = 0, x = (−b ± √(b² − 4ac)) ÷ 2a. Use it when the question asks for decimal places.'],
+      ['Completing the square', 'Halve the x coefficient: x² + 6x + 2 = (x + 3)² − 7. It also gives the turning point.'],
+      ['Number of solutions', 'If b² − 4ac is positive there are two, if it is zero there is one, and if it is negative there are no real solutions.'],
+    ],
+    example: ['Solve 2x² + 5x − 3 = 0 by factorising.', [
+      'Find two numbers that multiply to 2 × (−3) = −6 and add to 5. They are 6 and −1.',
+      'Split the middle term: 2x² + 6x − x − 3 = 0.',
+      'Factorise in pairs: 2x(x + 3) − 1(x + 3) = 0, so (2x − 1)(x + 3) = 0.',
+      'So x = ½ or x = −3.',
+    ]],
+    mistakes: ['Dividing both sides by x. You lose the solution x = 0.', 'Dropping the minus sign on b in the formula.', 'Keeping a negative length in a geometry question.'],
+    qs: [
+      ['Solve x² − 7x + 12 = 0.', ['x = −3 or −4', 'x = 2 or 6', 'x = 3 or 4', 'x = 1 or 12'], 2, '(x − 3)(x − 4) = 0.'],
+      ['Solve x² = 5x.', ['x = 5 only', 'x = 0 or 5', 'x = 0 only', 'x = ±√5'], 1, 'Rearrange to x(x − 5) = 0. Dividing by x would lose x = 0.'],
+      ['How many real solutions does x² + 4x + 5 = 0 have?', ['None', 'One', 'Two', 'Four'], 0, 'b² − 4ac = 16 − 20 = −4, which is negative.'],
+      ['Write x² + 6x + 2 in the form (x + p)² + q.', ['(x + 6)² − 34', '(x + 3)² + 2', '(x + 3)² + 11', '(x + 3)² − 7'], 3, '(x + 3)² = x² + 6x + 9, so take away 7.'],
+      ['Solve x² − 4x − 3 = 0, to 2 decimal places.', ['x = 4.65 or −0.65', 'x = 3.00 or 1.00', 'x = 0.65 or −4.65', 'x = 6.65 or −2.65'], 0, 'x = (4 ± √28) ÷ 2, which gives 4.65 and −0.65.'],
+      ['A rectangle is x cm by (x + 3) cm. Its area is 40 cm². What is x?', ['4', '−8', '8', '5'], 3, 'x² + 3x − 40 = 0 gives (x + 8)(x − 5) = 0. A length must be positive, so x = 5.'],
+    ],
+  },
+  {
+    subject: 'maths', slug: 'histograms', name: 'Histograms',
+    title: 'Histograms: IGCSE Maths Questions & Answers',
+    desc: 'Histograms with unequal class widths for IGCSE Maths: frequency density, reading bars, a worked example and free practice questions with answers.',
+    lede: 'On a histogram, the area of a bar is the frequency, not its height.',
+    figure: () => histogram(),
+    notes: [
+      ['Frequency density', 'Frequency density = frequency ÷ class width. This is the vertical axis.'],
+      ['Finding a frequency', 'Frequency = frequency density × class width, which is the area of the bar.'],
+      ['No gaps', 'The data is continuous, so the bars touch.'],
+      ['Part of a bar', 'Take the same fraction of the frequency. This assumes the data is spread evenly in the class.'],
+      ['Modal class', 'With unequal widths, it is the class with the highest frequency density.'],
+    ],
+    example: ['The histogram shows the waiting times of 45 people. Estimate how many waited between 10 and 18 minutes.', [
+      'From 10 to 15 minutes: density 2.4 × width 5 = 12 people.',
+      'From 15 to 18 minutes: density 3 × width 3 = 9 people.',
+      'Total: 12 + 9 = 21 people. It is an estimate, because the last part uses only some of a class.',
+    ]],
+    mistakes: ['Plotting frequency on the vertical axis.', 'Reading the class width from the wrong boundary.', 'Choosing the bar with the largest frequency as the modal class when the widths differ.'],
+    qs: [
+      ['A class has width 10 and frequency 24. What is its frequency density?', ['0.42', '2.4', '14', '240'], 1, '24 ÷ 10 = 2.4.'],
+      ['A bar has width 5 and frequency density 3.6. What is the frequency?', ['0.72', '1.39', '8.6', '18'], 3, '3.6 × 5 = 18.'],
+      ['What does the area of a bar show?', ['The frequency', 'The class width', 'The mean', 'The range'], 0, 'Width × frequency density gives the frequency.'],
+      ['The class 20 to 40 has frequency density 0.5. Estimate the number between 20 and 30.', ['0.5', '10', '5', '20'], 2, '0.5 × 10 = 5, which is half the class.'],
+      ['Why do the bars of a histogram touch?', ['To save space', 'The data is continuous', 'The widths are equal', 'The frequencies are equal'], 1, 'There are no gaps between the classes, so there are no gaps between the bars.'],
+      ['A bar 4 cm tall stands for frequency 20 and width 10. Another is 6 cm tall with width 5. What is its frequency?', ['30', '10', '12', '15'], 3, '4 cm is a density of 2, so 6 cm is a density of 3. Then 3 × 5 = 15.'],
+    ],
+  },
+];
